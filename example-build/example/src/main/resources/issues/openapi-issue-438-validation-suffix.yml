@@ -1,0 +1,24 @@
+openapi: "3.0.0"
+
+info: { }
+
+paths: { }
+
+# The json getter and the validation getter are both anchors resolved in the scope of the dto, so
+# they have to avoid each other too. Kept in its own specification because it needs a
+# validationMethods.getterSuffix of 'Json' to make the two anchor the same plain name.
+components:
+  schemas:
+    # Both anchors of 'name' plainly resolve to getNameJson(), the api getter of the sibling.
+    JsonAndValidationAnchorCollision:
+      type: object
+      required:
+        - name
+        - nameJson
+      properties:
+        name:
+          type: string
+          minLength: 2
+        nameJson:
+          type: string
+          minLength: 3
