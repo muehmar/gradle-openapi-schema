@@ -2,14 +2,18 @@ package com.github.muehmar.gradle.openapi.generator.java.model.pojo;
 
 import static com.github.muehmar.gradle.openapi.util.Booleans.not;
 
+import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMemberBuilder;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMemberXml;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.MethodSignature;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.QualifiedClassNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaType;
 import com.github.muehmar.gradle.openapi.generator.model.Necessity;
 import com.github.muehmar.gradle.openapi.generator.model.name.Name;
+import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import lombok.Value;
 
 @Value
@@ -35,6 +39,24 @@ public class JavaRequiredAdditionalProperty {
         .type(JavaPojoMember.MemberType.ALL_OF_MEMBER)
         .memberXml(JavaPojoMemberXml.noDefinition())
         .build();
+  }
+
+  /** The public getter of the property, part of the api of the dto. */
+  public MethodSignature getContractGetter() {
+    return MethodSignature.noArguments(name.startUpperCase().prefix("get"));
+  }
+
+  /**
+   * The setters of the property in the builder, overloaded with one taking an {@code Optional} if
+   * the property is nullable.
+   */
+  public PList<MethodSignature> getContractSetters(PojoSettings settings) {
+    final JavaName setterName = name.prefixedMethodName(settings.getBuilderMethodPrefix());
+    final MethodSignature setter =
+        MethodSignature.singleArgument(setterName, javaType.getApiErasure());
+    return isNullable()
+        ? PList.of(setter, MethodSignature.singleArgument(setterName, QualifiedClassNames.OPTIONAL))
+        : PList.single(setter);
   }
 
   public boolean hasApiType() {

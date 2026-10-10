@@ -1,8 +1,6 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.validation;
 
-import static com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties.additionalPropertiesName;
 import static com.github.muehmar.gradle.openapi.util.Booleans.not;
-import static io.github.muehmar.codegenerator.Generator.constant;
 
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.Filters;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.SettingsFunctions;
@@ -33,7 +31,7 @@ public class NoAdditionalPropertiesValidationMethodGenerator {
         .methodName("hasNoAdditionalProperties")
         .noArguments()
         .doesNotThrow()
-        .content(constant("return %s.size() == 0;", additionalPropertiesName()))
+        .content(props -> String.format("return %s.size() == 0;", props.getFieldName()))
         .build();
   }
 }

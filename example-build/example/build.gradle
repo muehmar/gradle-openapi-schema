@@ -140,6 +140,10 @@ def jacksonMajorVersions = ['jackson2', 'jackson3']
 
 specifications.addAll(issueNumbers.collect { issueNumber -> [name: "Issue${issueNumber}", file: "issues/openapi-issue-${issueNumber}.yml"] })
 
+// Emits a NAME_COLLISION warning by design, hence it is not part of issueNumbers: the warning would
+// let the build fail everywhere the schema is generated.
+specifications.add([name: "Issue438FrameworkMethod", file: "issues/openapi-issue-438-framework-method.yml", allowNameCollision: true])
+
 // Needs a validationMethods.getterSuffix of its own, which the issueNumbers loop cannot configure.
 specifications.add([name: "Issue438ValidationSuffix", file: "issues/openapi-issue-438-validation-suffix.yml"])
 
@@ -459,6 +463,19 @@ openApiGenerator {
                 }
             }
 
+            "${jacksonMajorVersion}Issue438FrameworkMethod" {
+                sourceSet = targetSourceSet
+                outputDir = targetOutputDir
+                inputSpec = "$projectDir/src/main/resources/issues/openapi-issue-438-framework-method.yml"
+                packageName = "com.github.muehmar.gradle.openapi.issues.issue438frameworkmethod"
+                jsonSupport = jsonSupportValue
+
+                // The collision is the point of this schema.
+                warnings {
+                    failOnNameCollision = false
+                }
+            }
+
             "${jacksonMajorVersion}Issue340Mapping" {
                 sourceSet = targetSourceSet
                 outputDir = targetOutputDir
@@ -652,6 +669,12 @@ openApiGenerator {
                     validation {
                         enabled = false
                     }
+
+                    if (spec.allowNameCollision) {
+                        warnings {
+                            failOnNameCollision = false
+                        }
+                    }
                 }
             }
         }
@@ -664,6 +687,12 @@ openApiGenerator {
                     inputSpec = "$projectDir/src/main/resources/${spec.file}"
                     packageName = "${project.group}.${project.name}.api.nojsonsupport.${spec.name}.model"
                     jsonSupport = "none"
+
+                    if (spec.allowNameCollision) {
+                        warnings {
+                            failOnNameCollision = false
+                        }
+                    }
                 }
             }
         }
@@ -679,6 +708,12 @@ openApiGenerator {
 
                     validation {
                         enabled = false
+                    }
+
+                    if (spec.allowNameCollision) {
+                        warnings {
+                            failOnNameCollision = false
+                        }
                     }
                 }
             }

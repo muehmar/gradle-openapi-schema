@@ -3,10 +3,7 @@ package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter.d
 import static com.github.muehmar.gradle.openapi.generator.java.GeneratorUtil.noSettingsGen;
 import static io.github.muehmar.codegenerator.java.JavaDocGenerator.javaDoc;
 
-import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.MemberNameScope;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
 import io.github.muehmar.codegenerator.java.JavaModifier;
@@ -19,7 +16,6 @@ import lombok.Value;
  */
 @Value
 public class AccessorProfile {
-
   public enum Shape {
     STANDARD,
     OPTIONAL,
@@ -143,30 +139,5 @@ public class AccessorProfile {
    */
   public boolean hasCrossDtoFlagAccessor() {
     return hasCrossDtoValueAccessor() && shape != Shape.STANDARD;
-  }
-
-  /**
-   * The names of the accessors this profile actually emits which are part of the api of the
-   * generated dto: they are referenced from outside the declaration and must therefore never be
-   * renamed, as opposed to the anchors. See {@link MemberNameScope}.
-   */
-  public PList<JavaName> contractGetterNames(JavaPojoMember member, PojoSettings settings) {
-    final PList<JavaName> apiGetterNames =
-        shape == Shape.OPTIONAL && !isPackagePrivate()
-            ? PList.of(
-                member.getGetterNameWithSuffix(settings), member.getGetterName().append("Or"))
-            : PList.single(member.getGetterNameWithSuffix(settings));
-    return apiGetterNames;
-  }
-
-  /**
-   * The names of the builder setters which are part of the api of the generated builder. The {@code
-   * _} variant is the setter of a container with a nullable value type.
-   */
-  public PList<JavaName> contractSetterNames(JavaPojoMember member, PojoSettings settings) {
-    final JavaName setterName = member.prefixedMethodName(settings.getBuilderMethodPrefix());
-    return rendering == Rendering.CONTAINER && member.getJavaType().isNullableContainerValueType()
-        ? PList.of(setterName, setterName.append("_"))
-        : PList.single(setterName);
   }
 }

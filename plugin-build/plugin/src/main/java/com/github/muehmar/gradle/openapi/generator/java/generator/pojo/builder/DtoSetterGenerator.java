@@ -9,6 +9,7 @@ import static io.github.muehmar.codegenerator.writer.Writer.javaWriter;
 import ch.bluecare.commons.data.NonEmptyList;
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.exception.OpenApiGeneratorException;
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNames;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.builder.setter.FlagAssignments;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter.definition.AccessorProfile;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ConversionGenerationMode;
@@ -103,7 +104,7 @@ public class DtoSetterGenerator {
   private static Generator<PojosAndMember, PojoSettings> assignSingleCrossDtoMember() {
     final Generator<PojosAndMember, PojoSettings> assignments =
         (member, s, w) ->
-            member.crossDtoAssignments().foldLeft(w, (writer, line) -> writer.println(line));
+            member.crossDtoAssignments(s).foldLeft(w, (writer, line) -> writer.println(line));
     final Generator<PojosAndMember, PojoSettings> conditionalAssignments =
         Generator.<PojosAndMember, PojoSettings>emptyGen()
             .append(
@@ -132,7 +133,8 @@ public class DtoSetterGenerator {
   }
 
   private static <B> Generator<ParentPojoAndComposedPojo, B> setNotNullableAdditionalProperties() {
-    return Generator.<ParentPojoAndComposedPojo, B>constant("dto.getAdditionalProperties()")
+    return Generator.<ParentPojoAndComposedPojo, B>constant(
+            String.format("dto.%s()", MethodNames.Framework.additionalProperties()))
         .append(
             constant(".forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue()));"),
             2)
@@ -141,7 +143,8 @@ public class DtoSetterGenerator {
   }
 
   private static <B> Generator<ParentPojoAndComposedPojo, B> setNullableAdditionalProperties() {
-    return Generator.<ParentPojoAndComposedPojo, B>constant("dto.getAdditionalProperties()")
+    return Generator.<ParentPojoAndComposedPojo, B>constant(
+            String.format("dto.%s()", MethodNames.Framework.additionalProperties()))
         .append(
             constant(
                 ".forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));"),
@@ -289,16 +292,17 @@ public class DtoSetterGenerator {
 
     /**
      * The assignment of the internal value to the field of the builder, followed by the assignment
-     * of the companion flag. The flag is the one of the parent's member, which may be less
-     * restrictive than the member of {@code composedPojo} if several composed dtos declare the
-     * property.
+     * of the companion flag. Both use the names resolved for the parent, and the flag is the one of
+     * the parent's member, which may be less restrictive than the member of {@code composedPojo} if
+     * several composed dtos declare the property.
      */
-    private PList<String> crossDtoAssignments() {
-      final JavaPojoMember target = parentMember();
+    private PList<String> crossDtoAssignments(PojoSettings settings) {
+      final MemberAndNames target =
+          new MemberAndNames(parentMember(), parentPojo.getNames(settings));
       final String valueAssignment =
           String.format(
               "this.%s = dto.%s();",
-              target.getName(), MethodNames.CrossDto.valueAccessorName(member));
+              target.getMember().getName(), MethodNames.CrossDto.valueAccessorName(member));
       return PList.single(valueAssignment)
           .concat(PList.fromOptional(FlagAssignments.forAssignedField(target)));
     }

@@ -23,8 +23,6 @@ import io.github.muehmar.codegenerator.java.MethodGenBuilder;
 public class FrameworkAdditionalPropertiesGetter {
   private FrameworkAdditionalPropertiesGetter() {}
 
-  public static String METHOD_NAME = "getAdditionalProperties_";
-
   static Generator<JavaObjectPojo, PojoSettings> frameworkAdditionalPropertiesGetterGenerator() {
     return getter().filter(pojo -> pojo.getAdditionalProperties().isAllowed());
   }
@@ -39,7 +37,9 @@ public class FrameworkAdditionalPropertiesGetter {
                     .contraMap(
                         FrameworkAdditionalPropertiesGetter
                             ::createPropertyTypeForAdditionalProperties))
-            .methodName(METHOD_NAME)
+            .methodName(
+                (pojo, settings) ->
+                    pojo.getNames(settings).getAdditionalPropertiesGetter().asString())
             .noArguments()
             .doesNotThrow()
             .content(getterContent().contraMap(JavaObjectPojo::getAdditionalProperties))
@@ -66,8 +66,8 @@ public class FrameworkAdditionalPropertiesGetter {
   }
 
   private static Generator<JavaAdditionalProperties, PojoSettings> getterContentForAnyType() {
-    return Generator.<JavaAdditionalProperties, PojoSettings>constant(
-            "return %s;", additionalPropertiesName())
+    return Generator.<JavaAdditionalProperties, PojoSettings>of(
+            (props, s, w) -> w.println("return %s;", props.getFieldName()))
         .filter(props -> props.getType().isAnyType());
   }
 
@@ -78,7 +78,7 @@ public class FrameworkAdditionalPropertiesGetter {
                 w.println(
                     "final Map<String, %s> props = new HashMap<>();",
                     p.getType().getParameterizedClassName()))
-        .append(constant("%s.forEach(", additionalPropertiesName()))
+        .append((props, s, w) -> w.println("%s.forEach(", props.getFieldName()))
         .append(getterContentForSpecificNullableTypeLambda())
         .append(getterContentForSpecificNotNullableTypeLambda())
         .append(constant("return props;"))

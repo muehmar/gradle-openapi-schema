@@ -1,6 +1,6 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.builder;
 
-import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNameScope;
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNames;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.builder.definition.SetterGroupsDefinition;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
@@ -14,17 +14,14 @@ public class SetterGenerator {
    * as the anchors must not collide with them, see issue #438.
    */
   public static Generator<JavaObjectPojo, PojoSettings> setterGenerator() {
-    final Generator<MemberAndNameScope, PojoSettings> memberSetterGenerator =
-        memberSetterGenerator();
+    final Generator<MemberAndNames, PojoSettings> memberSetterGenerator = memberSetterGenerator();
     return (pojo, settings, writer) ->
         Generator.<JavaObjectPojo, PojoSettings>emptyGen()
-            .appendList(
-                memberSetterGenerator,
-                ignore -> MemberAndNameScope.forMembers(pojo.getAllMembers(), settings))
+            .appendList(memberSetterGenerator, ignore -> MemberAndNames.forPojo(pojo, settings))
             .generate(pojo, settings, writer);
   }
 
-  public static Generator<MemberAndNameScope, PojoSettings> memberSetterGenerator() {
+  public static Generator<MemberAndNames, PojoSettings> memberSetterGenerator() {
     return SetterGroupsDefinition.create().generator();
   }
 }

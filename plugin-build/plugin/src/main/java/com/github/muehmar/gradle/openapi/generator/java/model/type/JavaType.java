@@ -65,6 +65,15 @@ public interface JavaType {
    */
   Optional<ApiType> getApiType();
 
+  /**
+   * The erasure of this type as it is rendered for an argument of the api: the api type if the type
+   * is mapped to one, the type itself otherwise. Two methods of the same name clash if and only if
+   * the erasures of their parameter types are equal.
+   */
+  default QualifiedClassName getApiErasure() {
+    return getApiType().map(ApiType::getClassName).orElse(getQualifiedClassName());
+  }
+
   /** Returns true if the {@link JavaType} or any possible generics have an {@link ApiType}. */
   default boolean hasApiTypeDeep() {
     return fold(

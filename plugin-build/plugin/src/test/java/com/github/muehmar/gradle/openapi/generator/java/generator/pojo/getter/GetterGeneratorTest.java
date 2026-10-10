@@ -23,7 +23,7 @@ import static io.github.muehmar.codegenerator.writer.Writer.javaWriter;
 import au.com.origin.snapshots.Expect;
 import au.com.origin.snapshots.annotations.SnapshotName;
 import ch.bluecare.commons.data.PList;
-import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNameScope;
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaPojos;
@@ -46,11 +46,11 @@ class GetterGeneratorTest {
   @MethodSource("pojoMembers")
   @SnapshotName("pojoMembers")
   void generate_when_pojoMembers_then_matchSnapshot(JavaPojoMember member) {
-    final Generator<MemberAndNameScope, PojoSettings> generator = getterGenerator();
+    final Generator<MemberAndNames, PojoSettings> generator = getterGenerator();
 
     final Writer writer =
         generator.generate(
-            MemberAndNameScope.singleMember(member, defaultTestSettings()),
+            MemberAndNames.singleMember(member, defaultTestSettings()),
             defaultTestSettings(),
             javaWriter());
 

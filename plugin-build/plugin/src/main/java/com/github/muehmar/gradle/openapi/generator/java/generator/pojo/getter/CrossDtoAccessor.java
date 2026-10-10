@@ -1,5 +1,6 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter;
 
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNames;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames;
@@ -16,17 +17,17 @@ public class CrossDtoAccessor {
   private CrossDtoAccessor() {}
 
   /** Reads the value of the property in its internal representation. */
-  public static Generator<JavaPojoMember, PojoSettings> valueAccessorGenerator() {
-    return JavaGenerators.<JavaPojoMember, PojoSettings>methodGen()
+  public static Generator<MemberAndNames, PojoSettings> valueAccessorGenerator() {
+    return JavaGenerators.<MemberAndNames, PojoSettings>methodGen()
         .modifiers()
         .noGenericTypes()
-        .returnType(member -> member.getJavaType().getParameterizedClassName().asString())
-        .methodName(member -> MethodNames.CrossDto.valueAccessorName(member).asString())
+        .returnType(mas -> mas.getMember().getJavaType().getParameterizedClassName().asString())
+        .methodName(mas -> MethodNames.CrossDto.valueAccessorName(mas.getMember()).asString())
         .noArguments()
         .doesNotThrow()
-        .content(member -> String.format("return %s;", member.getName()))
+        .content(mas -> String.format("return %s;", mas.getMember().getName()))
         .build()
-        .append(RefsGenerator.fieldRefs());
+        .append(RefsGenerator.fieldRefs(), MemberAndNames::getMember);
   }
 
   /**
@@ -34,17 +35,17 @@ public class CrossDtoAccessor {
    * alone cannot express: absent and explicitly {@code null} both hold {@code null}. The parent
    * skips the assignment if unset.
    */
-  public static Generator<JavaPojoMember, PojoSettings> flagAccessorGenerator() {
-    return JavaGenerators.<JavaPojoMember, PojoSettings>methodGen()
+  public static Generator<MemberAndNames, PojoSettings> flagAccessorGenerator() {
+    return JavaGenerators.<MemberAndNames, PojoSettings>methodGen()
         .modifiers()
         .noGenericTypes()
         .returnType("boolean")
-        .methodName(member -> MethodNames.CrossDto.flagAccessorName(member).asString())
+        .methodName(mas -> MethodNames.CrossDto.flagAccessorName(mas.getMember()).asString())
         .noArguments()
         .doesNotThrow()
         .content(CrossDtoAccessor::flagAccessorContent)
         .build()
-        .append(RefsGenerator.fieldRefs());
+        .append(RefsGenerator.fieldRefs(), MemberAndNames::getMember);
   }
 
   /**
@@ -52,15 +53,15 @@ public class CrossDtoAccessor {
    * an optional and not nullable property, as its flag holds whether it is not {@code null}, which
    * is true for an absent property too.
    */
-  private static String flagAccessorContent(JavaPojoMember member) {
+  private static String flagAccessorContent(MemberAndNames mas) {
+    final JavaPojoMember member = mas.getMember();
     if (member.isRequiredAndNullable()) {
-      return String.format("return %s;", member.getIsPresentFlagName());
+      return String.format("return %s;", mas.getIsPresentFlagName());
     } else if (member.isOptionalAndNotNullable()) {
       return String.format(
-          "return %s != null || !%s;", member.getName(), member.getIsNotNullFlagName());
+          "return %s != null || !%s;", member.getName(), mas.getIsNotNullFlagName());
     } else {
-      return String.format(
-          "return %s != null || %s;", member.getName(), member.getIsNullFlagName());
+      return String.format("return %s != null || %s;", member.getName(), mas.getIsNullFlagName());
     }
   }
 }

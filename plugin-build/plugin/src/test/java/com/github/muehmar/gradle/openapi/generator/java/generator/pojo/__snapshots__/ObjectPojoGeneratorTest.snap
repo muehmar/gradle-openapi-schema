@@ -113,7 +113,7 @@ public class PersonDto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -124,7 +124,7 @@ public class PersonDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -337,14 +337,14 @@ public class PersonDto {
 
     private Builder setAdminDto(AdminDto dto) {
       setBirthdate(dto.getBirthdate());
-      dto.getAdditionalProperties()
+      dto.additionalProperties()
           .forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));
       return this;
     }
 
     private Builder setUserDto(UserDto dto) {
       setUsername(dto.getUsername());
-      dto.getAdditionalProperties()
+      dto.additionalProperties()
           .forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));
       return this;
     }
@@ -724,7 +724,7 @@ public class PersonDto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -735,7 +735,7 @@ public class PersonDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -803,10 +803,10 @@ public class PersonDto {
    */
   public <T> List<T> foldAnyOf(Function<AdminDto, T> onAdminDto, Function<UserDto, T> onUserDto) {
     final List<T> result = new ArrayList<>();
-    if (isValidAgainstAdminDto()) {
+    if (validAgainstAdminDto()) {
       result.add(onAdminDto.apply(asAdminDto()));
     }
-    if (isValidAgainstUserDto()) {
+    if (validAgainstUserDto()) {
       result.add(onUserDto.apply(asUserDto()));
     }
     return result;
@@ -843,35 +843,35 @@ public class PersonDto {
   @Valid
   private Map<String, Object> getInvalidAnyOf() {
     final Map<String, Object> dtos = new HashMap<>();
-    if(getAnyOfValidCount() == 0) {
+    if(anyOfValidCount() == 0) {
       dtos.put("Admin", asAdminDto());
       dtos.put("User", asUserDto());
     }
     return dtos;
   }
 
-  private boolean isValidAgainstAdminDto() {
+  private boolean validAgainstAdminDto() {
     return asAdminDto().isValid();
   }
 
-  private boolean isValidAgainstUserDto() {
+  private boolean validAgainstUserDto() {
     return asUserDto().isValid();
   }
 
-  private int getAnyOfValidCount() {
+  private int anyOfValidCount() {
     return
-      (isValidAgainstAdminDto() ? 1 : 0) +
-      (isValidAgainstUserDto() ? 1 : 0);
+      (validAgainstAdminDto() ? 1 : 0) +
+      (validAgainstUserDto() ? 1 : 0);
   }
 
   @AssertFalse(message = "Is not valid against one of the schemas [Admin, User]")
   private boolean isValidAgainstNoAnyOfSchema() {
-    return getAnyOfValidCount() == 0;
+    return anyOfValidCount() == 0;
   }
 
   @Valid
   private Object getAnyOf() {
-    if (getAnyOfValidCount() == 0) {
+    if (anyOfValidCount() == 0) {
       return null;
     }
     return foldAnyOf(dto -> dto, dto -> dto);
@@ -904,7 +904,7 @@ public class PersonDto {
 
     private boolean isValid() {
       return isRequiredStringValValid()
-          && getAnyOfValidCount() >= 1
+          && anyOfValidCount() >= 1
           && isAdditionalPropertiesValid();
     }
   }
@@ -1001,14 +1001,14 @@ public class PersonDto {
 
     private Builder setAdminDto(AdminDto dto) {
       setBirthdate(dto.getBirthdate());
-      dto.getAdditionalProperties()
+      dto.additionalProperties()
           .forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));
       return this;
     }
 
     private Builder setUserDto(UserDto dto) {
       setUsername(dto.getUsername());
-      dto.getAdditionalProperties()
+      dto.additionalProperties()
           .forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));
       return this;
     }
@@ -1366,6 +1366,10 @@ public class AnyOfPojo1Dto {
   private Integer getIntValJson() {
     return intVal;
   }
+
+  Integer getIntValInternal2741988768() {
+    return intVal;
+  }
 .
 .
   Double getDoubleVal() {
@@ -1377,6 +1381,10 @@ public class AnyOfPojo1Dto {
   private Double getDoubleValJson() {
     return doubleVal;
   }
+
+  Double getDoubleValInternal2741988768() {
+    return doubleVal;
+  }
 .
 .
   LocalDate getBirthdate() {
@@ -1386,6 +1394,10 @@ public class AnyOfPojo1Dto {
   @JsonProperty("birthdate")
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private LocalDate getBirthdateJson() {
+    return birthdate;
+  }
+
+  LocalDate getBirthdateInternal2741988768() {
     return birthdate;
   }
 .
@@ -1400,13 +1412,17 @@ public class AnyOfPojo1Dto {
     return email;
   }
 
+  String getEmailInternal2741988768() {
+    return email;
+  }
+
   @Valid
   @JsonAnyGetter
   private Map<String, Object> getAdditionalProperties_() {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -1417,7 +1433,7 @@ public class AnyOfPojo1Dto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -1475,10 +1491,10 @@ public class AnyOfPojo1Dto {
    * returned.
    */
   public <T> T foldAnyOf(Function<SampleObjectPojo1Dto, T> onSampleObjectPojo1Dto, Function<SampleObjectPojo2Dto, T> onSampleObjectPojo2Dto, Supplier<T> onInvalid) {
-    if ("SampleObjectPojo1".equals(stringVal) && isValidAgainstSampleObjectPojo1Dto()) {
+    if ("SampleObjectPojo1".equals(stringVal) && validAgainstSampleObjectPojo1Dto()) {
       return onSampleObjectPojo1Dto.apply(asSampleObjectPojo1Dto());
     }
-    else if ("SampleObjectPojo2".equals(stringVal) && isValidAgainstSampleObjectPojo2Dto()) {
+    else if ("SampleObjectPojo2".equals(stringVal) && validAgainstSampleObjectPojo2Dto()) {
       return onSampleObjectPojo2Dto.apply(asSampleObjectPojo2Dto());
     }
     else {
@@ -1544,7 +1560,7 @@ public class AnyOfPojo1Dto {
   @Valid
   private Map<String, Object> getInvalidAnyOf() {
     final Map<String, Object> dtos = new HashMap<>();
-    if(getAnyOfValidCount() == 0 || !isValidAgainstTheCorrectAnyOfSchema()) {
+    if(anyOfValidCount() == 0 || !isValidAgainstTheCorrectAnyOfSchema()) {
       if(stringVal != null) {
         switch(stringVal) {
           case "SampleObjectPojo1":
@@ -1561,28 +1577,28 @@ public class AnyOfPojo1Dto {
     return dtos;
   }
 
-  private boolean isValidAgainstSampleObjectPojo1Dto() {
+  private boolean validAgainstSampleObjectPojo1Dto() {
     return asSampleObjectPojo1Dto().isValid();
   }
 
-  private boolean isValidAgainstSampleObjectPojo2Dto() {
+  private boolean validAgainstSampleObjectPojo2Dto() {
     return asSampleObjectPojo2Dto().isValid();
   }
 
-  private int getAnyOfValidCount() {
+  private int anyOfValidCount() {
     return
-      (isValidAgainstSampleObjectPojo1Dto() ? 1 : 0) +
-      (isValidAgainstSampleObjectPojo2Dto() ? 1 : 0);
+      (validAgainstSampleObjectPojo1Dto() ? 1 : 0) +
+      (validAgainstSampleObjectPojo2Dto() ? 1 : 0);
   }
 
   @AssertFalse(message = "Is not valid against one of the schemas [SampleObjectPojo1, SampleObjectPojo2]")
   private boolean isValidAgainstNoAnyOfSchema() {
-    return getAnyOfValidCount() == 0;
+    return anyOfValidCount() == 0;
   }
 
   @Valid
   private Object getAnyOf() {
-    if (getAnyOfValidCount() == 0) {
+    if (anyOfValidCount() == 0) {
       return null;
     }
     return foldAnyOf(dto -> dto, dto -> dto);
@@ -1594,8 +1610,8 @@ public class AnyOfPojo1Dto {
       return false;
     }
     switch(stringVal) {
-      case "SampleObjectPojo1": return isValidAgainstSampleObjectPojo1Dto();
-      case "SampleObjectPojo2": return isValidAgainstSampleObjectPojo2Dto();
+      case "SampleObjectPojo1": return validAgainstSampleObjectPojo1Dto();
+      case "SampleObjectPojo2": return validAgainstSampleObjectPojo2Dto();
     }
     return false;
   }
@@ -1619,7 +1635,7 @@ public class AnyOfPojo1Dto {
     }
 
     private boolean isValid() {
-      return getAnyOfValidCount() >= 1
+      return anyOfValidCount() >= 1
           && isValidAgainstTheCorrectAnyOfSchema()
           && isAdditionalPropertiesValid();
     }
@@ -1755,7 +1771,7 @@ public class AnyOfPojo1Dto {
       setStringVal("SampleObjectPojo1");
       setIntVal(dto.getIntVal());
       setDoubleVal(dto.getDoubleVal());
-      dto.getAdditionalProperties()
+      dto.additionalProperties()
           .forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));
       return this;
     }
@@ -1764,7 +1780,7 @@ public class AnyOfPojo1Dto {
       setStringVal("SampleObjectPojo2");
       setBirthdate(dto.getBirthdate());
       setEmail(dto.getEmail());
-      dto.getAdditionalProperties()
+      dto.additionalProperties()
           .forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));
       return this;
     }
@@ -2009,7 +2025,7 @@ public class ObjectPojo1Dto {
     return additionalProperties;
   }
 
-  public List<AdditionalProperty<Object>> getAdditionalProperties() {
+  public List<AdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> new AdditionalProperty<>(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -2019,7 +2035,7 @@ public class ObjectPojo1Dto {
    * Returns the additional property with {@code key} wrapped in an {@link Optional}
    * if present, {@link Optional#empty()} otherwise
    */
-  public Optional<Object> getAdditionalProperty(String key) {
+  public Optional<Object> additionalProperty(String key) {
     return Optional.ofNullable(additionalProperties.get(key));
   }
 
@@ -2477,7 +2493,7 @@ public class UserDto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -2488,7 +2504,7 @@ public class UserDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -3494,7 +3510,7 @@ public class UserDto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -3505,7 +3521,7 @@ public class UserDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -4356,7 +4372,7 @@ public class UserDto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -4367,7 +4383,7 @@ public class UserDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -4905,7 +4921,7 @@ public class Illegal_IdentifierDto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -4916,7 +4932,7 @@ public class Illegal_IdentifierDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -5469,7 +5485,7 @@ public class ObjectPojo1Dto {
     return props;
   }
 
-  public List<AdditionalProperty<ColorEnum>> getAdditionalProperties() {
+  public List<AdditionalProperty<ColorEnum>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .flatMap(
             entry -> 
@@ -5485,7 +5501,7 @@ public class ObjectPojo1Dto {
    * Returns the additional property with {@code key} wrapped in an {@link Optional}
    * if present, {@link Optional#empty()} otherwise
    */
-  public Optional<ColorEnum> getAdditionalProperty(String key) {
+  public Optional<ColorEnum> additionalProperty(String key) {
     return Optional.ofNullable(additionalProperties.get(key))
         .flatMap(this::castAdditionalProperty).map(val -> ColorEnum.fromValue(val));
   }
@@ -5755,7 +5771,7 @@ public class ObjectPojo1Dto {
     return props;
   }
 
-  public List<AdditionalProperty<Integer>> getAdditionalProperties() {
+  public List<AdditionalProperty<Integer>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .flatMap(
             entry -> 
@@ -5770,7 +5786,7 @@ public class ObjectPojo1Dto {
    * Returns the additional property with {@code key} wrapped in an {@link Optional}
    * if present, {@link Optional#empty()} otherwise
    */
-  public Optional<Integer> getAdditionalProperty(String key) {
+  public Optional<Integer> additionalProperty(String key) {
     return Optional.ofNullable(additionalProperties.get(key))
         .flatMap(this::castAdditionalProperty);
   }
@@ -6137,7 +6153,7 @@ public class UserDto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -6148,7 +6164,7 @@ public class UserDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -6526,7 +6542,7 @@ public class UserDto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -6537,7 +6553,7 @@ public class UserDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -7405,7 +7421,7 @@ public class NecessityAndNullabilityDto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -7416,7 +7432,7 @@ public class NecessityAndNullabilityDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -11174,7 +11190,7 @@ public class ObjectPojo1Dto {
     return props;
   }
 
-  public List<AdditionalProperty<HelloDto>> getAdditionalProperties() {
+  public List<AdditionalProperty<HelloDto>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .flatMap(
             entry -> 
@@ -11189,7 +11205,7 @@ public class ObjectPojo1Dto {
    * Returns the additional property with {@code key} wrapped in an {@link Optional}
    * if present, {@link Optional#empty()} otherwise
    */
-  public Optional<HelloDto> getAdditionalProperty(String key) {
+  public Optional<HelloDto> additionalProperty(String key) {
     return Optional.ofNullable(additionalProperties.get(key))
         .flatMap(this::castAdditionalProperty);
   }
@@ -11449,7 +11465,7 @@ public class ObjectPojo1Dto {
     return props;
   }
 
-  public List<AdditionalProperty<HelloDto>> getAdditionalProperties() {
+  public List<AdditionalProperty<HelloDto>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .flatMap(
             entry -> 
@@ -11464,7 +11480,7 @@ public class ObjectPojo1Dto {
    * Returns the additional property with {@code key} wrapped in an {@link Optional}
    * if present, {@link Optional#empty()} otherwise
    */
-  public Optional<HelloDto> getAdditionalProperty(String key) {
+  public Optional<HelloDto> additionalProperty(String key) {
     return Optional.ofNullable(additionalProperties.get(key))
         .flatMap(this::castAdditionalProperty);
   }
@@ -11714,7 +11730,7 @@ public class ObjectPojo1Dto {
     return props;
   }
 
-  public List<AdditionalProperty<HelloDto>> getAdditionalProperties() {
+  public List<AdditionalProperty<HelloDto>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .flatMap(
             entry -> 
@@ -11729,7 +11745,7 @@ public class ObjectPojo1Dto {
    * Returns the additional property with {@code key} wrapped in an {@link Optional}
    * if present, {@link Optional#empty()} otherwise
    */
-  public Optional<HelloDto> getAdditionalProperty(String key) {
+  public Optional<HelloDto> additionalProperty(String key) {
     return Optional.ofNullable(additionalProperties.get(key))
         .flatMap(this::castAdditionalProperty);
   }
@@ -12005,7 +12021,7 @@ public class ObjectPojo1Dto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -12016,7 +12032,7 @@ public class ObjectPojo1Dto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -12448,7 +12464,7 @@ public class ObjectPojo1Dto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -12459,7 +12475,7 @@ public class ObjectPojo1Dto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -12925,7 +12941,7 @@ public class PersonDto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -12936,7 +12952,7 @@ public class PersonDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -13001,10 +13017,10 @@ public class PersonDto {
    * returned.
    */
   public <T> T foldOneOf(Function<AdminDto, T> onAdminDto, Function<UserDto, T> onUserDto, Supplier<T> onInvalid) {
-    if (isValidAgainstAdminDto()) {
+    if (validAgainstAdminDto()) {
       return onAdminDto.apply(asAdminDto());
     }
-    else if (isValidAgainstUserDto()) {
+    else if (validAgainstUserDto()) {
       return onUserDto.apply(asUserDto());
     }
     else {
@@ -13064,40 +13080,40 @@ public class PersonDto {
   @Valid
   private Map<String, Object> getInvalidOneOf() {
     final Map<String, Object> dtos = new HashMap<>();
-    if(getOneOfValidCount() != 1) {
+    if(oneOfValidCount() != 1) {
       dtos.put("Admin", asAdminDto());
       dtos.put("User", asUserDto());
     }
     return dtos;
   }
 
-  private boolean isValidAgainstAdminDto() {
+  private boolean validAgainstAdminDto() {
     return asAdminDto().isValid();
   }
 
-  private boolean isValidAgainstUserDto() {
+  private boolean validAgainstUserDto() {
     return asUserDto().isValid();
   }
 
-  private int getOneOfValidCount() {
+  private int oneOfValidCount() {
     return
-      (isValidAgainstAdminDto() ? 1 : 0) +
-      (isValidAgainstUserDto() ? 1 : 0);
+      (validAgainstAdminDto() ? 1 : 0) +
+      (validAgainstUserDto() ? 1 : 0);
   }
 
   @AssertFalse(message = "Is not valid against one of the schemas [Admin, User]")
   private boolean isValidAgainstNoOneOfSchema() {
-    return getOneOfValidCount() == 0;
+    return oneOfValidCount() == 0;
   }
 
   @AssertFalse(message = "Is valid against more than one of the schemas [Admin, User]")
   private boolean isValidAgainstMoreThanOneSchema() {
-    return getOneOfValidCount() > 1;
+    return oneOfValidCount() > 1;
   }
 
   @Valid
   private Object getOneOf() {
-    if (getOneOfValidCount() != 1) {
+    if (oneOfValidCount() != 1) {
       return null;
     }
     return foldOneOf(dto -> dto, dto -> dto, () -> null);
@@ -13130,7 +13146,7 @@ public class PersonDto {
 
     private boolean isValid() {
       return isRequiredStringValValid()
-          && getOneOfValidCount() == 1
+          && oneOfValidCount() == 1
           && isAdditionalPropertiesValid();
     }
   }
@@ -13227,14 +13243,14 @@ public class PersonDto {
 
     private Builder setAdminDto(AdminDto dto) {
       setBirthdate(dto.getBirthdate());
-      dto.getAdditionalProperties()
+      dto.additionalProperties()
           .forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));
       return this;
     }
 
     private Builder setUserDto(UserDto dto) {
       setUsername(dto.getUsername());
-      dto.getAdditionalProperties()
+      dto.additionalProperties()
           .forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));
       return this;
     }
@@ -13524,6 +13540,10 @@ public class OneOfDto {
   private String getStringValJson() {
     return stringVal;
   }
+
+  String getStringValInternal2741988768() {
+    return stringVal;
+  }
 .
 .
   /**
@@ -13550,13 +13570,17 @@ public class OneOfDto {
     return birthdate;
   }
 
+  LocalDate getBirthdateInternal2741988768() {
+    return birthdate;
+  }
+
   @Valid
   @JsonAnyGetter
   private Map<String, Object> getAdditionalProperties_() {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -13567,7 +13591,7 @@ public class OneOfDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -13620,10 +13644,10 @@ public class OneOfDto {
    * schema described by the discriminator and its value is returned.
    */
   public <T> T foldOneOf(Function<YellowDto, T> onYellowDto, Function<OrangeDto, T> onOrangeDto, Supplier<T> onInvalid) {
-    if ("yellow".equals(color) && isValidAgainstYellowDto()) {
+    if ("yellow".equals(color) && validAgainstYellowDto()) {
       return onYellowDto.apply(asYellowDto());
     }
-    else if ("orange".equals(color) && isValidAgainstOrangeDto()) {
+    else if ("orange".equals(color) && validAgainstOrangeDto()) {
       return onOrangeDto.apply(asOrangeDto());
     }
     else {
@@ -13681,7 +13705,7 @@ public class OneOfDto {
   @Valid
   private Map<String, Object> getInvalidOneOf() {
     final Map<String, Object> dtos = new HashMap<>();
-    if(getOneOfValidCount() != 1 || !isValidAgainstTheCorrectOneOfSchema()) {
+    if(oneOfValidCount() != 1 || !isValidAgainstTheCorrectOneOfSchema()) {
       if(color != null) {
         switch(color) {
           case "yellow":
@@ -13698,33 +13722,33 @@ public class OneOfDto {
     return dtos;
   }
 
-  private boolean isValidAgainstYellowDto() {
+  private boolean validAgainstYellowDto() {
     return asYellowDto().isValid();
   }
 
-  private boolean isValidAgainstOrangeDto() {
+  private boolean validAgainstOrangeDto() {
     return asOrangeDto().isValid();
   }
 
-  private int getOneOfValidCount() {
+  private int oneOfValidCount() {
     return
-      (isValidAgainstYellowDto() ? 1 : 0) +
-      (isValidAgainstOrangeDto() ? 1 : 0);
+      (validAgainstYellowDto() ? 1 : 0) +
+      (validAgainstOrangeDto() ? 1 : 0);
   }
 
   @AssertFalse(message = "Is not valid against one of the schemas [Yellow, Orange]")
   private boolean isValidAgainstNoOneOfSchema() {
-    return getOneOfValidCount() == 0;
+    return oneOfValidCount() == 0;
   }
 
   @AssertFalse(message = "Is valid against more than one of the schemas [Yellow, Orange]")
   private boolean isValidAgainstMoreThanOneSchema() {
-    return getOneOfValidCount() > 1;
+    return oneOfValidCount() > 1;
   }
 
   @Valid
   private Object getOneOf() {
-    if (getOneOfValidCount() != 1) {
+    if (oneOfValidCount() != 1) {
       return null;
     }
     return foldOneOf(dto -> dto, dto -> dto, () -> null);
@@ -13736,8 +13760,8 @@ public class OneOfDto {
       return false;
     }
     switch(color) {
-      case "yellow": return isValidAgainstYellowDto();
-      case "orange": return isValidAgainstOrangeDto();
+      case "yellow": return validAgainstYellowDto();
+      case "orange": return validAgainstOrangeDto();
     }
     return false;
   }
@@ -13761,7 +13785,7 @@ public class OneOfDto {
     }
 
     private boolean isValid() {
-      return getOneOfValidCount() == 1
+      return oneOfValidCount() == 1
           && isValidAgainstTheCorrectOneOfSchema()
           && isAdditionalPropertiesValid();
     }
@@ -13860,7 +13884,7 @@ public class OneOfDto {
     private Builder setYellowDto(YellowDto dto) {
       setStringVal(dto.getStringVal());
       setColor(BaseDto.Color.fromValue("yellow"));
-      dto.getAdditionalProperties()
+      dto.additionalProperties()
           .forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));
       return this;
     }
@@ -13868,7 +13892,7 @@ public class OneOfDto {
     private Builder setOrangeDto(OrangeDto dto) {
       setBirthdate(dto.getBirthdate());
       setColor(BaseDto.Color.fromValue("orange"));
-      dto.getAdditionalProperties()
+      dto.additionalProperties()
           .forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));
       return this;
     }
@@ -14187,7 +14211,7 @@ public class UserDto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -14198,7 +14222,7 @@ public class UserDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -14517,7 +14541,7 @@ public class UserDto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -14528,7 +14552,7 @@ public class UserDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -14837,7 +14861,7 @@ public class ObjectPojo1Dto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -14848,7 +14872,7 @@ public class ObjectPojo1Dto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)
@@ -15452,7 +15476,7 @@ public class UserDto {
     return additionalProperties;
   }
 
-  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+  public List<NullableAdditionalProperty<Object>> additionalProperties() {
     return additionalProperties.entrySet().stream()
         .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
         .collect(Collectors.toList());
@@ -15463,7 +15487,7 @@ public class UserDto {
    * class represents the possible three states of the property: present and
    * non-null, present and null, absent.
    */
-  public Tristate<Object> getAdditionalProperty(String key) {
+  public Tristate<Object> additionalProperty(String key) {
     if (additionalProperties.containsKey(key)) {
       return Optional.ofNullable(additionalProperties.get(key))
           .map(Tristate::ofValue)

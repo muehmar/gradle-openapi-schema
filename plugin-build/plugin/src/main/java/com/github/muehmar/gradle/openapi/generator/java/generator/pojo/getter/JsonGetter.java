@@ -5,7 +5,7 @@ import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.
 import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.jackson.JacksonAnnotationGenerator.*;
 import static io.github.muehmar.codegenerator.java.JavaModifier.PRIVATE;
 
-import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNameScope;
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNames;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.Filters;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
@@ -17,28 +17,28 @@ import io.github.muehmar.codegenerator.java.JavaGenerators;
 public class JsonGetter {
   private JsonGetter() {}
 
-  public static Generator<MemberAndNameScope, PojoSettings> jsonGetterGenerator() {
-    return Generator.<MemberAndNameScope, PojoSettings>emptyGen()
-        .append(jsonProperty(), MemberAndNameScope::getMember)
-        .append(jsonFormat(), MemberAndNameScope::getMember)
-        .append(jsonIncludeNonNull(), MemberAndNameScope::getMember)
-        .append(jacksonXmlProperty(), MemberAndNameScope::getMember)
-        .append(jacksonXmlElementWrapper(), MemberAndNameScope::getMember)
+  public static Generator<MemberAndNames, PojoSettings> jsonGetterGenerator() {
+    return Generator.<MemberAndNames, PojoSettings>emptyGen()
+        .append(jsonProperty(), MemberAndNames::getMember)
+        .append(jsonFormat(), MemberAndNames::getMember)
+        .append(jsonIncludeNonNull(), MemberAndNames::getMember)
+        .append(jacksonXmlProperty(), MemberAndNames::getMember)
+        .append(jacksonXmlElementWrapper(), MemberAndNames::getMember)
         .append(getterMethod())
-        .filter(Filters.<MemberAndNameScope>isJacksonJson().or(isJacksonXml()));
+        .filter(Filters.<MemberAndNames>isJacksonJson().or(isJacksonXml()));
   }
 
-  private static Generator<MemberAndNameScope, PojoSettings> getterMethod() {
-    return JavaGenerators.<MemberAndNameScope, PojoSettings>methodGen()
+  private static Generator<MemberAndNames, PojoSettings> getterMethod() {
+    return JavaGenerators.<MemberAndNames, PojoSettings>methodGen()
         .modifiers(PRIVATE)
         .noGenericTypes()
         .returnType(m -> methodReturnType(m.getMember()))
-        .methodName(MemberAndNameScope::getJsonGetterName)
+        .methodName(MemberAndNames::getJsonGetterName)
         .noArguments()
         .doesNotThrow()
-        .content(methodContent().contraMap(MemberAndNameScope::getMember))
+        .content(methodContent())
         .build()
-        .append(RefsGenerator.fieldRefs(), MemberAndNameScope::getMember);
+        .append(RefsGenerator.fieldRefs(), MemberAndNames::getMember);
   }
 
   private static String methodReturnType(JavaPojoMember member) {
@@ -47,37 +47,37 @@ public class JsonGetter {
         : member.getJavaType().getParameterizedClassName().asString();
   }
 
-  private static Generator<JavaPojoMember, PojoSettings> methodContent() {
+  private static Generator<MemberAndNames, PojoSettings> methodContent() {
     return notNullableMethodContent()
         .append(requiredNullableMethodContent())
         .append(optionalNullableMethodContent());
   }
 
-  private static Generator<JavaPojoMember, PojoSettings> notNullableMethodContent() {
-    return Generator.<JavaPojoMember, PojoSettings>emptyGen()
-        .append((m, s, w) -> w.println("return %s;", m.getName()))
-        .filter(JavaPojoMember::isNotNullable);
+  private static Generator<MemberAndNames, PojoSettings> notNullableMethodContent() {
+    return Generator.<MemberAndNames, PojoSettings>emptyGen()
+        .append((mas, s, w) -> w.println("return %s;", mas.getMember().getName()))
+        .filter(mas -> mas.getMember().isNotNullable());
   }
 
-  private static Generator<JavaPojoMember, PojoSettings> requiredNullableMethodContent() {
-    return Generator.<JavaPojoMember, PojoSettings>emptyGen()
+  private static Generator<MemberAndNames, PojoSettings> requiredNullableMethodContent() {
+    return Generator.<MemberAndNames, PojoSettings>emptyGen()
         .append(
-            (m, s, w) ->
+            (mas, s, w) ->
                 w.println(
                     "return %s ? new JacksonNullContainer<>(%s) : null;",
-                    m.getIsPresentFlagName(), m.getName()))
+                    mas.getIsPresentFlagName(), mas.getMember().getName()))
         .append(ref(OpenApiUtilRefs.JACKSON_NULL_CONTAINER))
-        .filter(JavaPojoMember::isRequiredAndNullable);
+        .filter(mas -> mas.getMember().isRequiredAndNullable());
   }
 
-  private static Generator<JavaPojoMember, PojoSettings> optionalNullableMethodContent() {
-    return Generator.<JavaPojoMember, PojoSettings>emptyGen()
+  private static Generator<MemberAndNames, PojoSettings> optionalNullableMethodContent() {
+    return Generator.<MemberAndNames, PojoSettings>emptyGen()
         .append(
-            (m, s, w) ->
+            (mas, s, w) ->
                 w.println(
                     "return %s ? new JacksonNullContainer<>(%s) : %s;",
-                    m.getIsNullFlagName(), m.getName(), m.getName()))
+                    mas.getIsNullFlagName(), mas.getMember().getName(), mas.getMember().getName()))
         .append(ref(OpenApiUtilRefs.JACKSON_NULL_CONTAINER))
-        .filter(JavaPojoMember::isOptionalAndNullable);
+        .filter(mas -> mas.getMember().isOptionalAndNullable());
   }
 }

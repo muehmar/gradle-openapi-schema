@@ -1,13 +1,11 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.pojo;
 
-import static com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties.additionalPropertiesName;
-import static com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames.getPropertyCountMethodName;
-import static io.github.muehmar.codegenerator.Generator.constant;
 import static io.github.muehmar.codegenerator.java.JavaModifier.PUBLIC;
 
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.validation.ValidationAnnotationGenerator;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
@@ -27,7 +25,7 @@ public class PojoPropertyCountMethod {
             .modifiers(PUBLIC)
             .noGenericTypes()
             .returnType("int")
-            .methodName(getPropertyCountMethodName().asString())
+            .methodName((pojo, settings) -> pojo.getNames(settings).getPropertyCount().asString())
             .noArguments()
             .doesNotThrow()
             .content(propertyCountMethodContent())
@@ -62,7 +60,7 @@ public class PojoPropertyCountMethod {
 
   private static Generator<PojoAndMember, PojoSettings> requiredNullablePropertyCount() {
     return Generator.<PojoAndMember, PojoSettings>emptyGen()
-        .append((pam, s, w) -> w.println("(%s ? 1 : 0) +", pam.getMember().getIsPresentFlagName()))
+        .append((pam, s, w) -> w.println("(%s ? 1 : 0) +", pam.getIsPresentFlagName()))
         .filter(pam -> pam.getMember().isRequiredAndNullable());
   }
 
@@ -78,13 +76,15 @@ public class PojoPropertyCountMethod {
             (pam, s, w) ->
                 w.println(
                     "((%s || %s != null) ? 1 : 0) +",
-                    pam.getMember().getIsNullFlagName(), pam.getMember().getName()))
+                    pam.getIsNullFlagName(), pam.getMember().getName()))
         .filter(pam -> pam.getMember().isOptionalAndNullable());
   }
 
   private static Generator<JavaObjectPojo, PojoSettings> additionalPropertiesCount() {
     return Generator.<JavaObjectPojo, PojoSettings>emptyGen()
-        .append(constant("%s.size();", additionalPropertiesName()));
+        .append(
+            (pojo, settings, writer) ->
+                writer.println("%s.size();", pojo.getAdditionalProperties().getFieldName()));
   }
 
   @Value
@@ -94,6 +94,14 @@ public class PojoPropertyCountMethod {
 
     private static PList<PojoAndMember> fromPojo(JavaObjectPojo pojo) {
       return pojo.getAllMembers().map(member -> new PojoAndMember(pojo, member));
+    }
+
+    private JavaName getIsPresentFlagName() {
+      return pojo.getFieldNames().isPresentFlag(member);
+    }
+
+    private JavaName getIsNullFlagName() {
+      return pojo.getFieldNames().isNullFlag(member);
     }
   }
 }

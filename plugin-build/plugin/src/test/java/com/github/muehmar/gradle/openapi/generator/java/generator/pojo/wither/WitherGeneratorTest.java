@@ -17,6 +17,7 @@ import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMemberXml;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMembers;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.FieldNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaPojos;
@@ -47,6 +48,7 @@ class WitherGeneratorTest {
             .className(witherContent.getClassName())
             .membersForWithers(PList.single(member))
             .technicalPojoMembers(witherContent.getTechnicalPojoMembers())
+            .fieldNames(witherContent.getFieldNames())
             .build();
 
     final Writer writer =
@@ -87,7 +89,8 @@ class WitherGeneratorTest {
                 .membersForWithers(PList.single(requiredString()))
                 .technicalPojoMembers(
                     PList.of(requiredString(), requiredBirthdate())
-                        .flatMap(JavaPojoMember::getTechnicalMembers))
+                        .flatMap(m -> m.getTechnicalMembers(FieldNames.empty())))
+                .fieldNames(FieldNames.empty())
                 .build(),
             defaultTestSettings(),
             javaWriter());

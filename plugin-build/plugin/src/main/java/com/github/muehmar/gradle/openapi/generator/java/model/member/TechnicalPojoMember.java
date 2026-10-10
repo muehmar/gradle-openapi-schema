@@ -1,7 +1,5 @@
 package com.github.muehmar.gradle.openapi.generator.java.model.member;
 
-import static com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties.additionalPropertiesName;
-
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaBooleanType;
@@ -23,10 +21,10 @@ public class TechnicalPojoMember {
   JavaName name;
   JavaType javaType;
 
-  public static TechnicalPojoMember additionalProperties(JavaType valueType) {
+  public static TechnicalPojoMember additionalProperties(JavaName fieldName, JavaType valueType) {
     final JavaMapType javaMapType =
         JavaMapType.ofKeyAndValueType(JavaStringType.noFormat(), valueType);
-    return new TechnicalPojoMember(additionalPropertiesName(), javaMapType);
+    return new TechnicalPojoMember(fieldName, javaMapType);
   }
 
   public static TechnicalPojoMember isPresentFlagMember(JavaName name) {

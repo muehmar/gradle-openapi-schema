@@ -1,7 +1,5 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.shared.misc;
 
-import static com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties.additionalPropertiesName;
-
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.ConstructorGeneratorBuilder;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator;
@@ -64,7 +62,7 @@ public class PojoConstructorGenerator {
 
   private static PList<String> createAdditionalPropertyArgument(ConstructorContent content) {
     return PList.fromOptional(content.getAdditionalProperties())
-        .map(props -> String.format("Map<String, Object> %s", additionalPropertiesName()));
+        .map(props -> String.format("Map<String, Object> %s", props.getFieldName()));
   }
 
   private static Generator<ConstructorContent, PojoSettings> constructorContent() {
@@ -88,7 +86,7 @@ public class PojoConstructorGenerator {
             props ->
                 String.format(
                     "this.%s = Collections.unmodifiableMap(%s);",
-                    additionalPropertiesName(), additionalPropertiesName()));
+                    props.getFieldName(), props.getFieldName()));
   }
 
   @Value

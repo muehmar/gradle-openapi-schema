@@ -1,8 +1,5 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.pojo;
 
-import static com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties.additionalPropertiesName;
-import static io.github.muehmar.codegenerator.Generator.constant;
-
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.jackson.JacksonAnnotationGenerator;
 import com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties;
@@ -36,7 +33,9 @@ public class MemberGenerator {
 
   private static Generator<JavaAdditionalProperties, PojoSettings> additionalPropertiesMember() {
     return Generator.<JavaAdditionalProperties, PojoSettings>emptyGen()
-        .append(constant("private final Map<String, Object> %s;", additionalPropertiesName()))
+        .append(
+            (props, settings, writer) ->
+                writer.println("private final Map<String, Object> %s;", props.getFieldName()))
         .append(RefsGenerator.ref(JavaRefs.JAVA_UTIL_MAP));
   }
 

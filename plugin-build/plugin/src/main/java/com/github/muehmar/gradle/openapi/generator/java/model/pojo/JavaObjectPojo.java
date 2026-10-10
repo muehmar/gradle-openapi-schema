@@ -34,6 +34,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaOn
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMembers;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.TechnicalPojoMember;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.FieldNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.QualifiedClassNames;
@@ -44,13 +45,17 @@ import com.github.muehmar.gradle.openapi.generator.java.model.promotion.Promotab
 import com.github.muehmar.gradle.openapi.generator.model.constraints.Constraints;
 import com.github.muehmar.gradle.openapi.generator.model.name.SchemaName;
 import com.github.muehmar.gradle.openapi.generator.model.pojo.ObjectPojo;
+import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import com.github.muehmar.gradle.openapi.generator.settings.TypeMappings;
+import io.github.muehmar.pojobuilder.annotations.Ignore;
 import io.github.muehmar.pojobuilder.annotations.PojoBuilder;
 import java.util.Comparator;
 import java.util.Optional;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+import lombok.Value;
 import lombok.With;
 
 @PojoBuilder(packagePrivateBuilder = true)
@@ -70,6 +75,12 @@ public class JavaObjectPojo implements JavaPojo {
   private final JavaAdditionalProperties additionalProperties;
   private final JavaPojoXml pojoXml;
   private final Constraints constraints;
+
+  /**
+   * Derived from the fields above, hence not part of the builder, equals, hashCode and toString.
+   */
+  @Ignore @EqualsAndHashCode.Exclude @ToString.Exclude
+  private final DerivedNames derivedNames = new DerivedNames();
 
   JavaObjectPojo(
       JavaPojoName name,
@@ -395,10 +406,66 @@ public class JavaObjectPojo implements JavaPojo {
     return members.add(getComposedMembers()).asList();
   }
 
+  /**
+   * The private fields of this pojo, resolved against each other. They do not depend on the
+   * settings, hence they are resolved here and not in {@code PojoNames}.
+   */
+  public FieldNames getFieldNames() {
+    return derivedNames.fieldNames(() -> FieldNames.ofMembers(getAllMembers()));
+  }
+
+  /**
+   * The names of this pojo resolved for {@code settings}, see {@link PojoNames}. Many generators
+   * look them up, hence they are resolved once per settings.
+   *
+   * @throws com.github.muehmar.gradle.openapi.exception.OpenApiGeneratorException if two contract
+   *     names collide
+   */
+  public PojoNames getNames(PojoSettings settings) {
+    return derivedNames.names(settings, () -> PojoNames.resolve(this, settings));
+  }
+
+  /**
+   * Memoizes the names derived from an immutable pojo. Concurrent calls at worst compute the same
+   * names twice, as each value is published as a whole.
+   */
+  private static class DerivedNames {
+    private volatile FieldNames fieldNames;
+    private volatile NamesForSettings names;
+
+    private FieldNames fieldNames(Supplier<FieldNames> resolve) {
+      FieldNames resolved = fieldNames;
+      if (resolved == null) {
+        resolved = resolve.get();
+        fieldNames = resolved;
+      }
+      return resolved;
+    }
+
+    private PojoNames names(PojoSettings settings, Supplier<PojoNames> resolve) {
+      final NamesForSettings cached = names;
+      if (cached != null && cached.settings.equals(settings)) {
+        return cached.names;
+      }
+      final PojoNames resolved = resolve.get();
+      names = new NamesForSettings(settings, resolved);
+      return resolved;
+    }
+  }
+
+  @Value
+  private static class NamesForSettings {
+    PojoSettings settings;
+    PojoNames names;
+  }
+
   public PList<TechnicalPojoMember> getTechnicalMembers() {
-    return getAllMembers()
-        .flatMap(JavaPojoMember::getTechnicalMembers)
-        .add(additionalProperties.asTechnicalPojoMember());
+    return getMemberTechnicalMembers().add(getAdditionalProperties().asTechnicalPojoMember());
+  }
+
+  private PList<TechnicalPojoMember> getMemberTechnicalMembers() {
+    final FieldNames fieldNames = getFieldNames();
+    return getAllMembers().flatMap(member -> member.getTechnicalMembers(fieldNames));
   }
 
   public Optional<JavaAllOfComposition> getAllOfComposition() {
@@ -445,8 +512,9 @@ public class JavaObjectPojo implements JavaPojo {
         .concat(requiredAdditionalProperties);
   }
 
+  /** The additional properties, carrying the name of their field within this pojo. */
   public JavaAdditionalProperties getAdditionalProperties() {
-    return additionalProperties;
+    return additionalProperties.withFieldName(getFieldNames().additionalProperties());
   }
 
   public JavaPojoXml getPojoXml() {
@@ -460,8 +528,8 @@ public class JavaObjectPojo implements JavaPojo {
   public MemberGenerator.MemberContent getMemberContent() {
     return fullMemberContentBuilder()
         .isArrayPojo(false)
-        .members(getAllMembers().flatMap(JavaPojoMember::getTechnicalMembers))
-        .additionalProperties(additionalProperties)
+        .members(getMemberTechnicalMembers())
+        .additionalProperties(getAdditionalProperties())
         .build();
   }
 
@@ -487,9 +555,9 @@ public class JavaObjectPojo implements JavaPojo {
     return fullConstructorContentBuilder()
         .isArray(false)
         .className(getClassName())
-        .members(getAllMembers().flatMap(JavaPojoMember::getTechnicalMembers))
+        .members(getMemberTechnicalMembers())
         .modifier(Optional.empty())
-        .additionalProperties(additionalProperties)
+        .additionalProperties(getAdditionalProperties())
         .build();
   }
 
@@ -501,6 +569,7 @@ public class JavaObjectPojo implements JavaPojo {
         .className(getClassName())
         .membersForWithers(membersForWithers)
         .technicalPojoMembers(getTechnicalMembers())
+        .fieldNames(getFieldNames())
         .build();
   }
 

@@ -6,6 +6,7 @@ import static io.github.muehmar.codegenerator.writer.Writer.javaWriter;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ConversionGenerationMode;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ToApiTypeConversionRenderer;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.FieldNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaArrayType;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.api.ApiType;
 import com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs;
@@ -28,14 +29,15 @@ public class ListMemberMappingWriter {
   private final Function<JavaPojoMember, Writer> wrapList;
   private final boolean trailingSemicolon;
 
-  public static Writer fullAutoListMemberMappingWriter(JavaPojoMember member, String prefix) {
+  public static Writer fullAutoListMemberMappingWriter(
+      JavaPojoMember member, FieldNames fieldNames, String prefix) {
     return fullListMemberMappingWriterBuilder()
         .member(member)
         .prefix(prefix)
         .autoMapListItemType()
         .autoWrapListItem()
         .autoMapListType()
-        .autoWrapList()
+        .autoWrapList(fieldNames)
         .trailingSemicolon()
         .build();
   }
@@ -134,21 +136,21 @@ public class ListMemberMappingWriter {
       return ignore -> javaWriter().print("Optional::ofNullable").ref(JavaRefs.JAVA_UTIL_OPTIONAL);
     }
 
-    static Function<JavaPojoMember, Writer> wrapTristateList() {
+    static Function<JavaPojoMember, Writer> wrapTristateList(FieldNames fieldNames) {
       return member ->
           javaWriter()
-              .print("l -> Tristate.ofNullableAndNullFlag(l, %s)", member.getIsNullFlagName())
+              .print("l -> Tristate.ofNullableAndNullFlag(l, %s)", fieldNames.isNullFlag(member))
               .ref(OpenApiUtilRefs.TRISTATE);
     }
 
-    static Function<JavaPojoMember, Writer> autoWrapList() {
+    static Function<JavaPojoMember, Writer> autoWrapList(FieldNames fieldNames) {
       return member -> {
         if (member.isRequiredAndNotNullable()) {
           return wrapListNotNecessary().apply(member);
         } else if (member.isRequiredAndNullable() || member.isOptionalAndNotNullable()) {
           return wrapOptionalList().apply(member);
         } else {
-          return wrapTristateList().apply(member);
+          return wrapTristateList(fieldNames).apply(member);
         }
       };
     }

@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import au.com.origin.snapshots.Expect;
 import au.com.origin.snapshots.annotations.SnapshotName;
-import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNameScope;
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.TestJavaPojoMembers;
 import com.github.muehmar.gradle.openapi.generator.settings.JsonSupport;
@@ -32,11 +32,11 @@ class JsonGetterTest {
   @MethodSource("members")
   @SnapshotName("members")
   void generate_when_generatorSettings_then_matchSnapshot(JavaPojoMember member) {
-    final Generator<MemberAndNameScope, PojoSettings> generator = jsonGetterGenerator();
+    final Generator<MemberAndNames, PojoSettings> generator = jsonGetterGenerator();
 
     final Writer writer =
         generator.generate(
-            MemberAndNameScope.singleMember(member, defaultTestSettings()),
+            MemberAndNames.singleMember(member, defaultTestSettings()),
             defaultTestSettings(),
             javaWriter());
 
@@ -51,11 +51,11 @@ class JsonGetterTest {
 
   @Test
   void generate_when_noJson_then_noOutput() {
-    final Generator<MemberAndNameScope, PojoSettings> generator = jsonGetterGenerator();
+    final Generator<MemberAndNames, PojoSettings> generator = jsonGetterGenerator();
 
     final Writer writer =
         generator.generate(
-            MemberAndNameScope.singleMember(
+            MemberAndNames.singleMember(
                 optionalString(), defaultTestSettings().withJsonSupport(JsonSupport.NONE)),
             defaultTestSettings().withJsonSupport(JsonSupport.NONE),
             javaWriter());

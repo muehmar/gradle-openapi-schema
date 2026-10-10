@@ -38,6 +38,7 @@ public class QualifiedClassNames {
   public static final QualifiedClassName MAP = ofPackageAndName(JAVA_UTIL, "Map");
   public static final QualifiedClassName SET = ofPackageAndName(JAVA_UTIL, "Set");
   public static final QualifiedClassName HASH_SET = ofPackageAndName(JAVA_UTIL, "HashSet");
+  public static final QualifiedClassName OPTIONAL = ofPackageAndName(JAVA_UTIL, "Optional");
 
   public static final PList<QualifiedClassName> ALL_LIST_CLASSNAMES =
       PList.of(

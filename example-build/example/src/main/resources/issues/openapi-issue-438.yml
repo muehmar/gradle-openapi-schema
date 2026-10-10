@@ -51,6 +51,80 @@ components:
         nameJson:
           type: string
 
+    # A required and nullable property carries the companion flag field isNamePresent, which is also
+    # the field of the sibling property of that name. The flag field is private and only ever read
+    # within its own class, hence the collision is resolved by renaming the flag.
+    PresenceFlagFieldCollision:
+      type: object
+      required:
+        - name
+        - isNamePresent
+      properties:
+        name:
+          type: string
+          nullable: true
+        isNamePresent:
+          type: string
+
+    # An optional and not-nullable property carries the companion flag isNameNotNull. The @AssertTrue
+    # method of that flag keeps its own name, which is what the violation property path is derived
+    # from.
+    NotNullFlagFieldCollision:
+      type: object
+      required:
+        - isNameNotNull
+      properties:
+        name:
+          type: string
+        isNameNotNull:
+          type: string
+
+    # An optional and nullable property carries the companion flag isNameNull, which has no
+    # @AssertTrue method of its own.
+    NullFlagFieldCollision:
+      type: object
+      required:
+        - isNameNull
+      properties:
+        name:
+          type: string
+          nullable: true
+        isNameNull:
+          type: string
+
+    # Only the parent has both properties, hence only the parent renames the flag field of 'name'.
+    # Its as<Member>Dto() reads that field, so the name must be resolved in the parent's scope.
+    FlagFieldCollisionAcrossBranchesAllOf:
+      allOf:
+        - $ref: '#/components/schemas/BranchWithName'
+        - $ref: '#/components/schemas/BranchWithNotNullFlag'
+
+    FlagFieldCollisionAcrossBranchesOneOf:
+      oneOf:
+        - $ref: '#/components/schemas/BranchWithName'
+        - $ref: '#/components/schemas/BranchWithNotNullFlag'
+
+    FlagFieldCollisionAcrossBranchesAnyOf:
+      anyOf:
+        - $ref: '#/components/schemas/BranchWithName'
+        - $ref: '#/components/schemas/BranchWithNotNullFlag'
+
+    # Optional and not-nullable, hence 'name' carries the companion flag isNameNotNull.
+    BranchWithName:
+      type: object
+      properties:
+        name:
+          type: string
+
+    # Supplies the sibling colliding with the flag field of 'name' in the parent.
+    BranchWithNotNullFlag:
+      type: object
+      required:
+        - isNameNotNull
+      properties:
+        isNameNotNull:
+          type: string
+
     # The validation getter of 'name' (getName_() for the default suffix '_') is the api getter of
     # the sibling 'name_', hence the validation getter of 'name' is renamed to getName_1().
     ValidationGetterCollision:
@@ -65,6 +139,81 @@ components:
         name_:
           type: string
           minLength: 3
+
+    # Both properties end up in the anyOf dto FlagAccessorCollisionBranch, whose getters of composed
+    # properties are package-private: the presence flag accessor of the optional 'name' was
+    # getIsNameNotNull(), which is also the getter of the sibling 'isNameNotNull'. The root reads
+    # both properties of the branch across classes when it is built from it, hence the accessors
+    # must be named the same at the declaration and at the call site.
+    FlagAccessorCollisionRoot:
+      oneOf:
+        - $ref: '#/components/schemas/FlagAccessorCollisionBranch'
+
+    FlagAccessorCollisionBranch:
+      anyOf:
+        - $ref: '#/components/schemas/FlagAccessorCollisionLeaf'
+
+    FlagAccessorCollisionLeaf:
+      type: object
+      required:
+        - isNameNotNull
+      properties:
+        name:
+          type: string
+        isNameNotNull:
+          type: string
+
+    # The flag of the optional 'name' is isNameNotNull, the flag of the optional and nullable
+    # 'nameNot' is isNameNotNull too. Both flag fields are private, hence one of them is renamed.
+    FlagFieldCollisionBetweenFlags:
+      type: object
+      properties:
+        name:
+          type: string
+        nameNot:
+          type: string
+          nullable: true
+
+    # A property named after the additional properties. It collides with the private field holding
+    # them, with the private validation method of that field and - through its validation getter
+    # getAdditionalProperties_() - with the @Valid getter of the additional properties. All of them
+    # are private, hence they have to give way to the property.
+    AdditionalPropertiesFieldCollision:
+      type: object
+      required:
+        - additionalProperties
+      properties:
+        additionalProperties:
+          type: string
+
+    # Like AdditionalPropertiesFieldCollision, but the additional properties carry a type, which
+    # lets the dto validate the type of each of them - reading the renamed field holding them.
+    TypedAdditionalPropertiesFieldCollision:
+      type: object
+      required:
+        - additionalProperties
+      properties:
+        additionalProperties:
+          type: string
+      additionalProperties:
+        type: integer
+
+    # The builder of a list with nullable items carries the setter setName_(List<Optional<String>>)
+    # next to setName(List<String>), the property 'name_' the setter setName_(String). The two
+    # setters named setName_ are legal overloads and must not let the generation fail.
+    ContainerSetterOverload:
+      type: object
+      required:
+        - name
+        - name_
+      properties:
+        name:
+          type: array
+          items:
+            type: string
+            nullable: true
+        name_:
+          type: string
 
     # A composed dto built from a member dto which is itself a oneOf dto reads the properties of
     # the member across classes, in their internal representation. The values must be assigned to

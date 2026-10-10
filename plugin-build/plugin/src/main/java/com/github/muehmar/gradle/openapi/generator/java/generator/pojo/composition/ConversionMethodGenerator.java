@@ -1,7 +1,6 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.composition;
 
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.ref;
-import static com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties.additionalPropertiesName;
 import static com.github.muehmar.gradle.openapi.util.Booleans.not;
 import static io.github.muehmar.codegenerator.Generator.constant;
 import static io.github.muehmar.codegenerator.Generator.newLine;
@@ -58,7 +57,10 @@ public class ConversionMethodGenerator {
     final Generator<JavaName, PojoSettings> memberGen = (name, s, w) -> w.println("%s,", name);
     return Generator.<ParentAndComposedPojo, PojoSettings>emptyGen()
         .append(
-            constant("Map<String, Object> props = new HashMap<>(%s);", additionalPropertiesName()))
+            (pc, s, w) ->
+                w.println(
+                    "Map<String, Object> props = new HashMap<>(%s);",
+                    pc.getParentPojo().getAdditionalProperties().getFieldName()))
         .appendList(addPropertyToMap(), ParentAndComposedPojo::getAdditionalPropertiesMembers)
         .append((pc, s, w) -> w.println("return new %s(", pc.getComposedPojo().getClassName()))
         .appendList(
@@ -70,41 +72,45 @@ public class ConversionMethodGenerator {
         .append(ref(JavaRefs.JAVA_UTIL_HASH_MAP));
   }
 
-  private static Generator<JavaPojoMember, PojoSettings> addPropertyToMap() {
-    return Generator.<JavaPojoMember, PojoSettings>emptyGen()
+  private static Generator<PojoAndMember, PojoSettings> addPropertyToMap() {
+    return Generator.<PojoAndMember, PojoSettings>emptyGen()
         .append(addPropertyToMapCondition())
         .append(
-            (m, s, w) ->
-                w.println("props.put(\"%s\", %s);", m.getName().getOriginalName(), m.getName()),
+            (pam, s, w) ->
+                w.println(
+                    "props.put(\"%s\", %s);",
+                    pam.getMember().getName().getOriginalName(), pam.getMember().getName()),
             1)
         .append(constant("}"));
   }
 
-  private static Generator<JavaPojoMember, PojoSettings> addPropertyToMapCondition() {
-    return addPropertyToMapNotNullableCondition()
+  private static Generator<PojoAndMember, PojoSettings> addPropertyToMapCondition() {
+    return ConversionMethodGenerator.addPropertyToMapNotNullableCondition()
         .append(addPropertyToMapRequiredNullableCondition())
         .append(addPropertyToMapOptionalNullableCondition());
   }
 
-  private static Generator<JavaPojoMember, PojoSettings> addPropertyToMapNotNullableCondition() {
-    return Generator.<JavaPojoMember, PojoSettings>emptyGen()
-        .append((m, s, w) -> w.println("if (%s != null) {", m.getName()))
-        .filter(JavaPojoMember::isNotNullable);
+  private static Generator<PojoAndMember, PojoSettings> addPropertyToMapNotNullableCondition() {
+    return Generator.<PojoAndMember, PojoSettings>emptyGen()
+        .append((pam, s, w) -> w.println("if (%s != null) {", pam.getMember().getName()))
+        .filter(pam -> pam.getMember().isNotNullable());
   }
 
-  private static Generator<JavaPojoMember, PojoSettings>
+  private static Generator<PojoAndMember, PojoSettings>
       addPropertyToMapRequiredNullableCondition() {
-    return Generator.<JavaPojoMember, PojoSettings>emptyGen()
-        .append((m, s, w) -> w.println("if (%s) {", m.getIsPresentFlagName()))
-        .filter(JavaPojoMember::isRequiredAndNullable);
+    return Generator.<PojoAndMember, PojoSettings>emptyGen()
+        .append((pam, s, w) -> w.println("if (%s) {", pam.getIsPresentFlagName()))
+        .filter(pam -> pam.getMember().isRequiredAndNullable());
   }
 
-  private static Generator<JavaPojoMember, PojoSettings>
+  private static Generator<PojoAndMember, PojoSettings>
       addPropertyToMapOptionalNullableCondition() {
-    return Generator.<JavaPojoMember, PojoSettings>emptyGen()
+    return Generator.<PojoAndMember, PojoSettings>emptyGen()
         .append(
-            (m, s, w) -> w.println("if (%s != null || %s) {", m.getName(), m.getIsNullFlagName()))
-        .filter(JavaPojoMember::isOptionalAndNullable);
+            (pam, s, w) ->
+                w.println(
+                    "if (%s != null || %s) {", pam.getMember().getName(), pam.getIsNullFlagName()))
+        .filter(pam -> pam.getMember().isOptionalAndNullable());
   }
 
   @Value
@@ -112,19 +118,21 @@ public class ConversionMethodGenerator {
     JavaObjectPojo parentPojo;
     JavaObjectPojo composedPojo;
 
-    PList<JavaPojoMember> getAdditionalPropertiesMembers() {
+    PList<PojoAndMember> getAdditionalPropertiesMembers() {
       return parentPojo
           .getAllMembers()
           .filter(
               m1 ->
-                  not(
-                      composedPojo
-                          .getAllMembers()
-                          .exists(m2 -> m1.getName().equals(m2.getName()))));
+                  not(composedPojo.getAllMembers().exists(m2 -> m1.getName().equals(m2.getName()))))
+          .map(m -> new PojoAndMember(parentPojo, m));
     }
 
+    /**
+     * Paired with the parent, not the composed pojo: the names are rendered inside the parent's
+     * conversion method and therefore name the parent's own fields.
+     */
     PList<PojoAndMember> getComposedPojoAndMembers() {
-      return composedPojo.getAllMembers().map(m -> new PojoAndMember(composedPojo, m));
+      return composedPojo.getAllMembers().map(m -> new PojoAndMember(parentPojo, m));
     }
   }
 
@@ -134,7 +142,15 @@ public class ConversionMethodGenerator {
     JavaPojoMember member;
 
     private PList<JavaName> getFieldNames() {
-      return member.getTechnicalMembers().map(TechnicalPojoMember::getName);
+      return member.getTechnicalMembers(pojo.getFieldNames()).map(TechnicalPojoMember::getName);
+    }
+
+    private JavaName getIsPresentFlagName() {
+      return pojo.getFieldNames().isPresentFlag(member);
+    }
+
+    private JavaName getIsNullFlagName() {
+      return pojo.getFieldNames().isNullFlag(member);
     }
   }
 }

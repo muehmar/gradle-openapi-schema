@@ -3,7 +3,6 @@ package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter.a
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.javaTypeRefs;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.ref;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ConversionGenerationMode.NO_NULL_CHECK;
-import static com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties.additionalPropertiesName;
 import static com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs.JAVA_UTIL_OPTIONAL;
 import static com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs.TRISTATE;
 import static io.github.muehmar.codegenerator.Generator.constant;
@@ -11,6 +10,7 @@ import static io.github.muehmar.codegenerator.java.JavaModifier.PUBLIC;
 
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ToApiTypeConversionRenderer;
 import com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
@@ -40,7 +40,7 @@ class SingleAdditionalPropertyGetter {
         .modifiers(PUBLIC)
         .noGenericTypes()
         .returnType(SingleAdditionalPropertyGetter::methodReturnType)
-        .methodName("getAdditionalProperty")
+        .methodName(MethodNames.Framework.additionalProperty().asString())
         .singleArgument(ignore -> new MethodGen.Argument("String", "key"))
         .doesNotThrow()
         .content(getterMethodContent())
@@ -77,8 +77,9 @@ class SingleAdditionalPropertyGetter {
 
   private static Generator<JavaAdditionalProperties, PojoSettings> nullablePropertyGetterContent() {
     final Generator<JavaAdditionalProperties, PojoSettings> anyTypeConversion =
-        Generator.<JavaAdditionalProperties, PojoSettings>constant(
-                "return Optional.ofNullable(%s.get(key))", additionalPropertiesName())
+        Generator.<JavaAdditionalProperties, PojoSettings>of(
+                (props, s, w) ->
+                    w.println("return Optional.ofNullable(%s.get(key))", props.getFieldName()))
             .append(constant(".map(Tristate::ofValue)"), 2)
             .append(constant(".orElseGet(Tristate::ofNull);"), 2)
             .append(ref(JAVA_UTIL_OPTIONAL))
@@ -90,11 +91,11 @@ class SingleAdditionalPropertyGetter {
                     w.println(
                         "return %s(%s.get(key))%s;",
                         AdditionalPropertiesCastMethod.METHOD_NAME,
-                        additionalPropertiesName(),
+                        props.getFieldName(),
                         apiTypeMapping(props)))
             .filter(JavaAdditionalProperties::isNotValueAnyType);
-    return Generator.<JavaAdditionalProperties, PojoSettings>constant(
-            "if (%s.containsKey(key)) {", additionalPropertiesName())
+    return Generator.<JavaAdditionalProperties, PojoSettings>of(
+            (props, s, w) -> w.println("if (%s.containsKey(key)) {", props.getFieldName()))
         .append(anyTypeConversion.append(specificTypeConversion), 1)
         .append(constant("} else {"))
         .append(constant("return Tristate.ofAbsent();"), 1)
@@ -106,13 +107,15 @@ class SingleAdditionalPropertyGetter {
   private static Generator<JavaAdditionalProperties, PojoSettings>
       notNullablePropertyGetterContent() {
     final Generator<JavaAdditionalProperties, PojoSettings> anyTypeConversion =
-        Generator.<JavaAdditionalProperties, PojoSettings>constant(
-                "return Optional.ofNullable(%s.get(key));", additionalPropertiesName())
+        Generator.<JavaAdditionalProperties, PojoSettings>of(
+                (props, s, w) ->
+                    w.println("return Optional.ofNullable(%s.get(key));", props.getFieldName()))
             .append(ref(JAVA_UTIL_OPTIONAL))
             .filter(JavaAdditionalProperties::isValueAnyType);
     final Generator<JavaAdditionalProperties, PojoSettings> specificTypeConversion =
-        Generator.<JavaAdditionalProperties, PojoSettings>constant(
-                "return Optional.ofNullable(%s.get(key))", additionalPropertiesName())
+        Generator.<JavaAdditionalProperties, PojoSettings>of(
+                (props, s, w) ->
+                    w.println("return Optional.ofNullable(%s.get(key))", props.getFieldName()))
             .append(
                 (props, s, w) ->
                     w.println(

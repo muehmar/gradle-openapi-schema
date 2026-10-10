@@ -1,6 +1,5 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.builder;
 
-import static com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties.additionalPropertiesName;
 import static io.github.muehmar.codegenerator.java.JavaModifier.PUBLIC;
 
 import com.github.muehmar.gradle.openapi.generator.java.model.member.TechnicalPojoMember;
@@ -26,12 +25,16 @@ public class BuildMethodGenerator {
 
   private static Generator<JavaObjectPojo, PojoSettings> buildMethodContent() {
     return Generator.<JavaObjectPojo, PojoSettings>emptyGen()
-        .appendList(
-            (m, s, w) ->
-                w.println(
-                    "%s.remove(\"%s\");",
-                    additionalPropertiesName(), m.getName().getOriginalName()),
-            JavaObjectPojo::getAllMembers)
+        .append(
+            (pojo, settings, writer) ->
+                pojo.getAllMembers()
+                    .foldLeft(
+                        writer,
+                        (w, m) ->
+                            w.println(
+                                "%s.remove(\"%s\");",
+                                pojo.getAdditionalProperties().getFieldName(),
+                                m.getName().getOriginalName())))
         .append(
             Generator.<JavaObjectPojo, PojoSettings>newLine()
                 .filter(p -> p.getAllMembers().nonEmpty()))

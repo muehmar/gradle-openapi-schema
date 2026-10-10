@@ -2,7 +2,6 @@ package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter.a
 
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.ref;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ConversionGenerationMode.NO_NULL_CHECK;
-import static com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties.additionalPropertiesName;
 import static com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs.JAVA_UTIL_LIST;
 import static com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs.JAVA_UTIL_STREAM_COLLECTORS;
 import static com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs.JAVA_UTIL_STREAM_STREAM;
@@ -15,6 +14,7 @@ import com.github.muehmar.gradle.openapi.generator.java.generator.shared.additio
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.additionalproperties.NullableAdditionalPropertyClassGenerator;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ToApiTypeConversionRenderer;
 import com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
@@ -34,7 +34,7 @@ class GetAdditionalPropertiesList {
         .modifiers(PUBLIC)
         .noGenericTypes()
         .returnType(GetAdditionalPropertiesList::className)
-        .methodName("getAdditionalProperties")
+        .methodName(MethodNames.Framework.additionalProperties().asString())
         .noArguments()
         .doesNotThrow()
         .content(methodContent())
@@ -84,8 +84,8 @@ class GetAdditionalPropertiesList {
             .append(ref(JAVA_UTIL_STREAM_STREAM))
             .filter(JavaAdditionalProperties::isNotValueAnyType);
 
-    return Generator.<JavaAdditionalProperties, PojoSettings>constant(
-            "return %s.entrySet().stream()", additionalPropertiesName())
+    return Generator.<JavaAdditionalProperties, PojoSettings>of(
+            (props, s, w) -> w.println("return %s.entrySet().stream()", props.getFieldName()))
         .append(anyTypeMap.append(specificTypeMap), 2)
         .append(constant(".collect(Collectors.toList());"), 2)
         .append(ref(JAVA_UTIL_STREAM_COLLECTORS))
@@ -117,8 +117,8 @@ class GetAdditionalPropertiesList {
             .append(ref(JAVA_UTIL_STREAM_STREAM))
             .filter(JavaAdditionalProperties::isNotValueAnyType);
 
-    return Generator.<JavaAdditionalProperties, PojoSettings>constant(
-            "return %s.entrySet().stream()", additionalPropertiesName())
+    return Generator.<JavaAdditionalProperties, PojoSettings>of(
+            (props, s, w) -> w.println("return %s.entrySet().stream()", props.getFieldName()))
         .append(anyTypeMap.append(specificTypeMap), 2)
         .append(constant(".collect(Collectors.toList());"), 2)
         .append(ref(JAVA_UTIL_STREAM_COLLECTORS))

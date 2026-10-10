@@ -5,7 +5,6 @@ import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.
 import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.validation.ValidationAnnotationGenerator.assertTrue;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.validation.ValidationAnnotationGenerator.notNullAnnotation;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.validation.ValidationAnnotationGenerator.validAnnotationForType;
-import static com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties.additionalPropertiesName;
 import static com.github.muehmar.gradle.openapi.util.Booleans.not;
 import static io.github.muehmar.codegenerator.Generator.newLine;
 import static io.github.muehmar.codegenerator.java.JavaModifier.PRIVATE;
@@ -18,6 +17,7 @@ import com.github.muehmar.gradle.openapi.generator.java.generator.shared.Setting
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ConversionGenerationMode;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ToApiTypeConversionRenderer;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.validation.ValidationAnnotationGenerator;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaRequiredAdditionalProperty;
@@ -28,12 +28,22 @@ import io.github.muehmar.codegenerator.java.MethodGenBuilder;
 public class RequiredAdditionalPropertiesGetter {
   private RequiredAdditionalPropertiesGetter() {}
 
+  /**
+   * The getters read the field holding the additional properties, which is named as resolved for
+   * the pojo.
+   */
   public static Generator<JavaObjectPojo, PojoSettings> requiredAdditionalPropertiesGetter() {
-    return Generator.<JavaObjectPojo, PojoSettings>emptyGen()
-        .appendList(annotatedGetter(), JavaObjectPojo::getRequiredAdditionalProperties, newLine());
+    return (pojo, settings, writer) ->
+        Generator.<JavaObjectPojo, PojoSettings>emptyGen()
+            .appendList(
+                annotatedGetter(pojo.getAdditionalProperties().getFieldName()),
+                JavaObjectPojo::getRequiredAdditionalProperties,
+                newLine())
+            .generate(pojo, settings, writer);
   }
 
-  private static Generator<JavaRequiredAdditionalProperty, PojoSettings> annotatedGetter() {
+  private static Generator<JavaRequiredAdditionalProperty, PojoSettings> annotatedGetter(
+      JavaName mapField) {
     return Generator.<JavaRequiredAdditionalProperty, PojoSettings>emptyGen()
         .append(
             Generator.<JavaRequiredAdditionalProperty, PojoSettings>emptyGen()
@@ -45,15 +55,15 @@ public class RequiredAdditionalPropertiesGetter {
                 .filter(JavaRequiredAdditionalProperty::isNotNullable))
         .append(getter())
         .appendSingleBlankLine()
-        .append(internalValueGetter())
+        .append(internalValueGetter(mapField))
         .appendSingleBlankLine()
-        .append(notNullValidationGetterForSpecificType())
+        .append(notNullValidationGetterForSpecificType(mapField))
         .appendSingleBlankLine()
-        .append(presenceValidationGetterForNullableType())
+        .append(presenceValidationGetterForNullableType(mapField))
         .appendSingleBlankLine()
         .append(deepValidationGetter())
         .appendSingleBlankLine()
-        .append(correctTypeValidationGetterForSpecificType());
+        .append(correctTypeValidationGetterForSpecificType(mapField));
   }
 
   /**
@@ -68,7 +78,7 @@ public class RequiredAdditionalPropertiesGetter {
   }
 
   private static Generator<JavaRequiredAdditionalProperty, PojoSettings>
-      presenceValidationGetterForNullableType() {
+      presenceValidationGetterForNullableType(JavaName mapField) {
     return DeprecatedMethodGenerator
         .<JavaRequiredAdditionalProperty>deprecatedJavaDocAndAnnotationForValidationMethod()
         .append(assertTrue(prop -> String.format("Is required but missing: %s", prop.getName())))
@@ -82,9 +92,7 @@ public class RequiredAdditionalPropertiesGetter {
                 .doesNotThrow()
                 .content(
                     (prop, s, w) ->
-                        w.println(
-                            "return %s.containsKey(\"%s\");",
-                            additionalPropertiesName(), prop.getName()))
+                        w.println("return %s.containsKey(\"%s\");", mapField, prop.getName()))
                 .build())
         .filter(JavaRequiredAdditionalProperty::isNullable)
         .filter(Filters.isValidationEnabled());
@@ -115,9 +123,9 @@ public class RequiredAdditionalPropertiesGetter {
    * Expression reading the internal value of the required additional property from the properties
    * map: null for absent values as well as for values of the wrong type, so callers never throw.
    */
-  private static String internalValueReadExpression(JavaRequiredAdditionalProperty prop) {
-    final String mapAccess =
-        String.format("%s.get(\"%s\")", additionalPropertiesName(), prop.getName());
+  private static String internalValueReadExpression(
+      JavaRequiredAdditionalProperty prop, JavaName mapField) {
+    final String mapAccess = String.format("%s.get(\"%s\")", mapField, prop.getName());
     if (prop.isAnyType()) {
       return mapAccess;
     }
@@ -141,7 +149,8 @@ public class RequiredAdditionalPropertiesGetter {
    * Accessor for the internal value of the required additional property, used by the public getter
    * as well as by all validation code.
    */
-  private static Generator<JavaRequiredAdditionalProperty, PojoSettings> internalValueGetter() {
+  private static Generator<JavaRequiredAdditionalProperty, PojoSettings> internalValueGetter(
+      JavaName mapField) {
     return Generator.<JavaRequiredAdditionalProperty, PojoSettings>emptyGen()
         .append(
             MethodGenBuilder.<JavaRequiredAdditionalProperty, PojoSettings>create()
@@ -154,7 +163,9 @@ public class RequiredAdditionalPropertiesGetter {
                             .asString())
                 .noArguments()
                 .doesNotThrow()
-                .content((prop, s, w) -> w.println("return %s;", internalValueReadExpression(prop)))
+                .content(
+                    (prop, s, w) ->
+                        w.println("return %s;", internalValueReadExpression(prop, mapField)))
                 .build());
   }
 
@@ -240,7 +251,7 @@ public class RequiredAdditionalPropertiesGetter {
   }
 
   private static Generator<JavaRequiredAdditionalProperty, PojoSettings>
-      notNullValidationGetterForSpecificType() {
+      notNullValidationGetterForSpecificType(JavaName mapField) {
     return DeprecatedMethodGenerator
         .<JavaRequiredAdditionalProperty>deprecatedJavaDocAndAnnotationForValidationMethod()
         .append(notNullAnnotation())
@@ -253,9 +264,7 @@ public class RequiredAdditionalPropertiesGetter {
                 .noArguments()
                 .doesNotThrow()
                 .content(
-                    (prop, s, w) ->
-                        w.println(
-                            "return %s.get(\"%s\");", additionalPropertiesName(), prop.getName()))
+                    (prop, s, w) -> w.println("return %s.get(\"%s\");", mapField, prop.getName()))
                 .build())
         .append(RefsGenerator.javaTypeRefs(), JavaRequiredAdditionalProperty::getJavaType)
         .filter(JavaRequiredAdditionalProperty::isNotAnyType)
@@ -264,7 +273,7 @@ public class RequiredAdditionalPropertiesGetter {
   }
 
   private static Generator<JavaRequiredAdditionalProperty, PojoSettings>
-      correctTypeValidationGetterForSpecificType() {
+      correctTypeValidationGetterForSpecificType(JavaName mapField) {
     return DeprecatedMethodGenerator
         .<JavaRequiredAdditionalProperty>deprecatedJavaDocAndAnnotationForValidationMethod()
         .append(
@@ -287,8 +296,7 @@ public class RequiredAdditionalPropertiesGetter {
                         .append(
                             (prop, s, w) ->
                                 w.println(
-                                    "Object value = %s.get(\"%s\");",
-                                    additionalPropertiesName(), prop.getName()))
+                                    "Object value = %s.get(\"%s\");", mapField, prop.getName()))
                         .append(
                             (prop, s, w) ->
                                 w.println(

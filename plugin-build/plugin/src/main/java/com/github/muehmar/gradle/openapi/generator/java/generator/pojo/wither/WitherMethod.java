@@ -3,6 +3,7 @@ package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.wither;
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.TechnicalPojoMember;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.FieldNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.WriteableParameterizedClassName;
 import io.github.muehmar.codegenerator.java.MethodGen;
@@ -97,13 +98,14 @@ abstract class WitherMethod {
   }
 
   private StringOrWriter companionFlagReplacementForConstructorCall(JavaName propertyName) {
-    if (propertyName.equals(pojoMember.getIsPresentFlagName())
+    final FieldNames fieldNames = witherContent.getFieldNames();
+    if (propertyName.equals(fieldNames.isPresentFlag(pojoMember))
         && pojoMember.isRequiredAndNullable()) {
       return StringOrWriter.ofString("true");
-    } else if (propertyName.equals(pojoMember.getIsNotNullFlagName())
+    } else if (propertyName.equals(fieldNames.isNotNullFlag(pojoMember))
         && pojoMember.isOptionalAndNotNullable()) {
       return StringOrWriter.ofString("true");
-    } else if (propertyName.equals(pojoMember.getIsNullFlagName())
+    } else if (propertyName.equals(fieldNames.isNullFlag(pojoMember))
         && pojoMember.isOptionalAndNullable()) {
       if (isOverloadedWither()) {
         final String flagValue =

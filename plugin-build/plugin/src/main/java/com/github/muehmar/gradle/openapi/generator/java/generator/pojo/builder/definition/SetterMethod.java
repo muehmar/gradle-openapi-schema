@@ -7,7 +7,7 @@ import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.bu
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.builder.setter.generator.JsonSetter.jsonSetterGenerator;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.builder.setter.generator.StandardSetter.setterGenerator;
 
-import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNameScope;
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
@@ -25,39 +25,20 @@ enum SetterMethod {
   CONTAINER_TRISTATE_SETTER(containerSetterGenerator(S_TRISTATE_SETTER)),
   CONTAINER_NULLABLE_VALUE_TRISTATE_SETTER(
       containerSetterGenerator(S_TRISTATE_SETTER, S_NULLABLE_CONTAINER_VALUE)),
-  JSON_SETTER(SetterMethod.NameScopeAware.JSON);
+  JSON_SETTER(jsonSetterGenerator());
 
-  private final Generator<MemberAndNameScope, PojoSettings> generator;
-
-  /**
-   * The setters which are derived from the member alone. Only the anchor whose name has to avoid
-   * the names of its siblings needs the whole {@link MemberAndNameScope}.
-   */
-  SetterMethod(Generator<JavaPojoMember, PojoSettings> generator) {
-    this.generator = generator.contraMap(MemberAndNameScope::getMember);
-  }
-
-  SetterMethod(NameScopeAware nameScopeAware) {
-    this.generator = nameScopeAware.generator;
-  }
+  private final Generator<MemberAndNames, PojoSettings> generator;
 
   /**
-   * Holder for the setters needing the sibling names: an enum constant cannot reference a generator
-   * of its own enum before the enum is initialised.
+   * Every setter takes the member together with the names resolved for the pojo, as it assigns the
+   * companion flag field.
    */
-  private enum NameScopeAware {
-    JSON(jsonSetterGenerator());
-
-    private final Generator<MemberAndNameScope, PojoSettings> generator;
-
-    NameScopeAware(Generator<MemberAndNameScope, PojoSettings> generator) {
-      this.generator = generator;
-    }
+  SetterMethod(Generator<MemberAndNames, PojoSettings> generator) {
+    this.generator = generator;
   }
 
-  public Generator<MemberAndNameScope, PojoSettings> createGenerator(
+  public Generator<MemberAndNames, PojoSettings> createGenerator(
       Predicate<JavaPojoMember> memberFilter) {
-    return generator.filter(
-        memberAndNameScope -> memberFilter.test(memberAndNameScope.getMember()));
+    return generator.filter(memberAndNames -> memberFilter.test(memberAndNames.getMember()));
   }
 }

@@ -16,12 +16,30 @@ import com.github.muehmar.gradle.openapi.generator.model.type.AnyType;
 import com.github.muehmar.gradle.openapi.generator.settings.TypeMappings;
 import java.util.Optional;
 import lombok.Value;
+import lombok.With;
 
 @Value
 public class JavaAdditionalProperties {
   private static final JavaName MAP_PROPERTY_NAME = JavaName.fromString("additionalProperties");
   boolean allowed;
   NonGenericJavaType type;
+
+  /**
+   * The private field holding the additional properties, and the constructor parameter assigning
+   * it. It is named {@link #additionalPropertiesName()} unless a property of the pojo carries this
+   * name, see {@link com.github.muehmar.gradle.openapi.generator.java.model.name.FieldNames}.
+   */
+  @With JavaName fieldName;
+
+  private JavaAdditionalProperties(boolean allowed, NonGenericJavaType type) {
+    this(allowed, type, MAP_PROPERTY_NAME);
+  }
+
+  private JavaAdditionalProperties(boolean allowed, NonGenericJavaType type, JavaName fieldName) {
+    this.allowed = allowed;
+    this.type = type;
+    this.fieldName = fieldName;
+  }
 
   public static JavaAdditionalProperties wrap(
       AdditionalProperties additionalProperties, TypeMappings typeMappings) {
@@ -41,6 +59,7 @@ public class JavaAdditionalProperties {
     return new JavaAdditionalProperties(false, javaAnyType(AnyType.create(NULLABLE)));
   }
 
+  /** The plain name of the field holding the additional properties. */
   public static JavaName additionalPropertiesName() {
     return MAP_PROPERTY_NAME;
   }
@@ -63,7 +82,7 @@ public class JavaAdditionalProperties {
   }
 
   public TechnicalPojoMember asTechnicalPojoMember() {
-    return TechnicalPojoMember.additionalProperties(type);
+    return TechnicalPojoMember.additionalProperties(fieldName, type);
   }
 
   /**

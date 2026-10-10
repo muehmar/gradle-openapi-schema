@@ -1,15 +1,21 @@
 package com.github.muehmar.gradle.openapi.generator.java.model.member;
 
+import static com.github.muehmar.gradle.openapi.util.Booleans.not;
+
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.generator.enumpojo.EnumGenerator.EnumContent;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.FieldNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.IsNotNullFlagName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.IsNullFlagName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.IsPresentFlagName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoName;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.MemberNameScope;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.MethodSignature;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyInfoName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.QualifiedClassName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.QualifiedClassNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaType;
+import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
 import com.github.muehmar.gradle.openapi.generator.model.Necessity;
 import com.github.muehmar.gradle.openapi.generator.model.Nullability;
 import com.github.muehmar.gradle.openapi.generator.model.PojoMember;
@@ -40,6 +46,9 @@ public class JavaPojoMember {
   private final Necessity necessity;
   private final MemberType type;
   private final JavaPojoMemberXml memberXml;
+
+  private static final QualifiedClassName TRISTATE =
+      QualifiedClassName.ofQualifiedClassName(OpenApiUtilRefs.TRISTATE);
 
   private static final String TRISTATE_TO_PROPERTY =
       "onValue(val -> val).onNull(() -> null).onAbsent(() -> null)";
@@ -168,6 +177,10 @@ public class JavaPojoMember {
     return prefixedMethodName("with");
   }
 
+  /**
+   * The plain name of the companion flag, which is the name of its {@code @AssertTrue} method. The
+   * field may be renamed, see {@link FieldNames}.
+   */
   public JavaName getIsPresentFlagName() {
     return IsPresentFlagName.fromName(name).getName();
   }
@@ -185,32 +198,33 @@ public class JavaPojoMember {
   }
 
   /**
-   * The name of the getter anchoring the serialization of this member, free of the names of the
-   * given siblings.
+   * The plain name of the getter anchoring the serialization, which may be renamed to avoid the
+   * names of the siblings, see {@code PojoNames}.
    */
-  public JavaName getJsonGetterName(MemberNameScope nameScope) {
-    return nameScope.resolveWithCounter(getGetterName().append("Json"));
+  public JavaName getJsonGetterName() {
+    return getGetterName().append("Json");
   }
 
   /**
-   * The name of the setter anchoring the deserialization of this member, free of the names of the
-   * given siblings.
+   * The plain name of the setter anchoring the deserialization, which may be renamed to avoid the
+   * names of the siblings, see {@code PojoNames}.
    */
-  public JavaName getJsonSetterName(PojoSettings settings, MemberNameScope nameScope) {
-    return nameScope.resolveWithCounter(
-        prefixedMethodName(settings.getBuilderMethodPrefix()).append("Json"));
+  public JavaName getJsonSetterName(PojoSettings settings) {
+    return prefixedMethodName(settings.getBuilderMethodPrefix()).append("Json");
   }
 
   /**
-   * The name of the getter carrying the constraints of this member, free of the names of the given
-   * siblings. An empty suffix is the explicit request to validate the api getter itself, hence its
-   * name is used unchanged.
+   * The plain name of the getter carrying the constraints, which may be renamed to avoid the names
+   * of the siblings, see {@code PojoNames}. An empty suffix requests the getter named like the
+   * unsuffixed api getter to be validated, hence that name is never renamed.
    */
-  public JavaName getValidationGetterName(PojoSettings settings, MemberNameScope nameScope) {
-    final String suffix = settings.getValidationMethods().getGetterSuffix();
-    return suffix.isEmpty()
-        ? getGetterName()
-        : nameScope.resolveWithCounter(getGetterName().append(suffix));
+  public JavaName getValidationGetterName(PojoSettings settings) {
+    return getGetterName().append(settings.getValidationMethods().getGetterSuffix());
+  }
+
+  /** Whether the validation getter is named like the unsuffixed api getter, see above. */
+  public boolean hasFixedValidationGetterName(PojoSettings settings) {
+    return settings.getValidationMethods().getGetterSuffix().isEmpty();
   }
 
   public JavaName getGetterNameWithSuffix(PojoSettings settings) {
@@ -234,17 +248,88 @@ public class JavaPojoMember {
     return name.prefixedMethodName(prefix);
   }
 
-  public PList<TechnicalPojoMember> getTechnicalMembers() {
+  /**
+   * The getters of this property which are part of the api of the generated dto: they are
+   * referenced from outside the declaration and must therefore never be renamed, as opposed to the
+   * anchors, see {@code PojoNames}. A property wrapped in an {@code Optional} carries the {@code
+   * get<Name>Or(default)} getter too, unless its getters are package-private as in a oneOf or anyOf
+   * dto; it takes an argument, hence it does not clash with an equally named getter without one.
+   */
+  public PList<MethodSignature> getContractGetters(PojoSettings settings) {
+    final MethodSignature getter = MethodSignature.noArguments(getGetterNameWithSuffix(settings));
+    return isWrappedInOptional() && not(hasPackagePrivateGetters())
+        ? PList.of(
+            getter,
+            MethodSignature.singleArgument(getGetterName().append("Or"), javaType.getApiErasure()))
+        : PList.single(getter);
+  }
+
+  /**
+   * The builder setters which are part of the api of the generated builder. The {@code _} variant
+   * is the setter of a container with a nullable value type, taking the values wrapped in an {@code
+   * Optional}. Each setter is overloaded with one taking the value wrapped in an {@code Optional}
+   * or a {@code Tristate}, unless the property is required and not nullable.
+   */
+  public PList<MethodSignature> getContractSetters(PojoSettings settings) {
+    final JavaName setterName = prefixedMethodName(settings.getBuilderMethodPrefix());
+    final boolean isContainer = javaType.isArrayType() || javaType.isMapType();
+    final PList<JavaName> names =
+        isContainer && javaType.isNullableContainerValueType()
+            ? PList.of(setterName, setterName.append("_"))
+            : PList.single(setterName);
+    return names.flatMap(this::overloadedForNecessityAndNullability);
+  }
+
+  /**
+   * The withers of this property, overloaded like the builder setters. Only a list with nullable
+   * items carries the {@code _} variant, a map with nullable values does not.
+   */
+  public PList<MethodSignature> getContractWithers() {
+    final JavaName witherName = getWitherName();
+    final PList<JavaName> names =
+        javaType.isNullableItemsArrayType()
+            ? PList.of(witherName, witherName.append("_"))
+            : PList.single(witherName);
+    return names.flatMap(this::overloadedForNecessityAndNullability);
+  }
+
+  private PList<MethodSignature> overloadedForNecessityAndNullability(JavaName methodName) {
+    final MethodSignature plain =
+        MethodSignature.singleArgument(methodName, javaType.getApiErasure());
+    if (isOptionalAndNullable()) {
+      return PList.of(plain, MethodSignature.singleArgument(methodName, TRISTATE));
+    } else if (isWrappedInOptional()) {
+      return PList.of(
+          plain, MethodSignature.singleArgument(methodName, QualifiedClassNames.OPTIONAL));
+    } else {
+      return PList.single(plain);
+    }
+  }
+
+  /** A required and nullable or an optional and not nullable property is read as an Optional. */
+  private boolean isWrappedInOptional() {
+    return isRequiredAndNullable() || isOptionalAndNotNullable();
+  }
+
+  /** The getters of a member of a oneOf or anyOf composition are package-private. */
+  private boolean hasPackagePrivateGetters() {
+    return type == MemberType.ONE_OF_MEMBER || type == MemberType.ANY_OF_MEMBER;
+  }
+
+  /** The fields of this member, with the flag fields named as resolved in {@code fieldNames}. */
+  public PList<TechnicalPojoMember> getTechnicalMembers(FieldNames fieldNames) {
     final TechnicalPojoMember technicalPojoMember = TechnicalPojoMember.wrapPojoMember(this);
     if (isRequiredAndNullable()) {
       return PList.of(
-          technicalPojoMember, TechnicalPojoMember.isPresentFlagMember(getIsPresentFlagName()));
+          technicalPojoMember,
+          TechnicalPojoMember.isPresentFlagMember(fieldNames.isPresentFlag(this)));
     } else if (isOptionalAndNotNullable()) {
       return PList.of(
-          technicalPojoMember, TechnicalPojoMember.isNotNullFlagMember(getIsNotNullFlagName()));
+          technicalPojoMember,
+          TechnicalPojoMember.isNotNullFlagMember(fieldNames.isNotNullFlag(this)));
     } else if (isOptionalAndNullable()) {
       return PList.of(
-          technicalPojoMember, TechnicalPojoMember.isNullFlagMember(getIsNullFlagName()));
+          technicalPojoMember, TechnicalPojoMember.isNullFlagMember(fieldNames.isNullFlag(this)));
     } else {
       return PList.single(technicalPojoMember);
     }

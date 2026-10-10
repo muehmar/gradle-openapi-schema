@@ -19,10 +19,10 @@ import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.generator.enumpojo.EnumGenerator;
-import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNameScope;
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.EnumConstantName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.FieldNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.MemberNameScope;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaEnumType;
 import com.github.muehmar.gradle.openapi.generator.model.Necessity;
 import com.github.muehmar.gradle.openapi.generator.model.Nullability;
@@ -98,7 +98,7 @@ class JavaPojoMemberTest {
       JavaPojoMember member, GetterSuffixes getterSuffixes, String expectedValidationGetterName) {
     final PojoSettings settings = defaultTestSettings().withGetterSuffixes(getterSuffixes);
     JavaName validationGetterName =
-        member.getValidationGetterName(settings, nameScopeOf(member, settings));
+        MemberAndNames.singleMember(member, settings).getValidationGetterName(settings);
     assertEquals(expectedValidationGetterName, validationGetterName.asString());
   }
 
@@ -113,7 +113,7 @@ class JavaPojoMemberTest {
     assertEquals("getPoint_", member.getGetterNameWithSuffix(settings).asString());
     assertEquals(
         "getPoint_1",
-        member.getValidationGetterName(settings, nameScopeOf(member, settings)).asString());
+        MemberAndNames.singleMember(member, settings).getValidationGetterName(settings).asString());
   }
 
   @Test
@@ -126,11 +126,7 @@ class JavaPojoMemberTest {
 
     assertEquals(
         "getStringVal",
-        member.getValidationGetterName(settings, nameScopeOf(member, settings)).asString());
-  }
-
-  private static MemberNameScope nameScopeOf(JavaPojoMember member, PojoSettings settings) {
-    return MemberAndNameScope.singleMember(member, settings).getDtoNameScope();
+        MemberAndNames.singleMember(member, settings).getValidationGetterName(settings).asString());
   }
 
   /**
@@ -169,7 +165,8 @@ class JavaPojoMemberTest {
   void getTechnicalMembers_when_called_then_matchExpectedFieldNames(
       JavaPojoMember member, String expected) {
 
-    final PList<TechnicalPojoMember> technicalMembers = member.getTechnicalMembers();
+    final PList<TechnicalPojoMember> technicalMembers =
+        member.getTechnicalMembers(FieldNames.empty());
 
     assertEquals(expected, technicalMembers.map(TechnicalPojoMember::getName).mkString(","));
   }

@@ -9,7 +9,7 @@ import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import au.com.origin.snapshots.Expect;
 import au.com.origin.snapshots.annotations.SnapshotName;
-import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNameScope;
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.TestJavaPojoMembers;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
@@ -30,11 +30,11 @@ class ValidationGetterTest {
   @SnapshotName("members")
   @MethodSource("members")
   void generate_when_members_then_matchSnapshot(JavaPojoMember member) {
-    final Generator<MemberAndNameScope, PojoSettings> generator = validationGetterGenerator();
+    final Generator<MemberAndNames, PojoSettings> generator = validationGetterGenerator();
 
     final Writer writer =
         generator.generate(
-            MemberAndNameScope.singleMember(member, defaultTestSettings()),
+            MemberAndNames.singleMember(member, defaultTestSettings()),
             defaultTestSettings(),
             javaWriter());
 
@@ -44,11 +44,11 @@ class ValidationGetterTest {
   @Test
   @SnapshotName("validationDisabled")
   void generate_when_validationDisabled_then_matchSnapshot() {
-    final Generator<MemberAndNameScope, PojoSettings> generator = validationGetterGenerator();
+    final Generator<MemberAndNames, PojoSettings> generator = validationGetterGenerator();
 
     final Writer writer =
         generator.generate(
-            MemberAndNameScope.singleMember(
+            MemberAndNames.singleMember(
                 TestJavaPojoMembers.requiredString(),
                 defaultTestSettings().withEnableValidation(false)),
             defaultTestSettings().withEnableValidation(false),

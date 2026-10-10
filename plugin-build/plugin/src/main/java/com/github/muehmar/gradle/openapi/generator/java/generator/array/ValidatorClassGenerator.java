@@ -5,6 +5,7 @@ import static io.github.muehmar.codegenerator.java.JavaModifier.PRIVATE;
 import static io.github.muehmar.codegenerator.writer.Writer.javaWriter;
 
 import ch.bluecare.commons.data.PList;
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNames;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.validation.validator.ConditionsWriter;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaArrayPojo;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
@@ -33,7 +34,9 @@ public class ValidatorClassGenerator {
 
   private static Generator<JavaArrayPojo, PojoSettings> validationClassContent() {
     return Generator.<JavaArrayPojo, PojoSettings>emptyGen()
-        .append(memberValidationGenerator(), JavaArrayPojo::getArrayPojoMember)
+        .append(
+            memberValidationGenerator(),
+            (pojo, settings) -> MemberAndNames.singleMember(pojo.getArrayPojoMember(), settings))
         .appendSingleBlankLine()
         .append(isValidMethod());
   }

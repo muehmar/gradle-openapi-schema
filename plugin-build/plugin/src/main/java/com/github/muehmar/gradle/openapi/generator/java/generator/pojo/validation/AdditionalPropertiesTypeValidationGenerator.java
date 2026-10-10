@@ -7,6 +7,7 @@ import static io.github.muehmar.codegenerator.Generator.constant;
 
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.SettingsFunctions;
 import com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
@@ -39,7 +40,7 @@ public class AdditionalPropertiesTypeValidationGenerator {
         .modifiers(SettingsFunctions::validationMethodModifiers)
         .noGenericTypes()
         .returnType("boolean")
-        .methodName("isAllAdditionalPropertiesHaveCorrectType")
+        .methodName(MethodNames.Framework.allAdditionalPropertiesHaveCorrectType().asString())
         .noArguments()
         .doesNotThrow()
         .content(correctTypeMethodContent())
@@ -54,7 +55,7 @@ public class AdditionalPropertiesTypeValidationGenerator {
   private static Generator<JavaAdditionalProperties, PojoSettings>
       correctTypeMethodContentForNullableProperties() {
     return Generator.<JavaAdditionalProperties, PojoSettings>emptyGen()
-        .append(constant("return additionalProperties.values()"))
+        .append((props, s, w) -> w.println("return %s.values()", props.getFieldName()))
         .append(constant(".stream()"), 2)
         .append(constant(".filter(Objects::nonNull)"), 2)
         .append(constant(".allMatch(v -> castAdditionalProperty(v).toOptional().isPresent());"), 2)
@@ -65,7 +66,7 @@ public class AdditionalPropertiesTypeValidationGenerator {
   private static Generator<JavaAdditionalProperties, PojoSettings>
       correctTypeMethodContentForNonNullableProperties() {
     return Generator.<JavaAdditionalProperties, PojoSettings>emptyGen()
-        .append(constant("return additionalProperties.values()"))
+        .append((props, s, w) -> w.println("return %s.values()", props.getFieldName()))
         .append(constant(".stream()"), 2)
         .append(constant(".filter(Objects::nonNull)"), 2)
         .append(constant(".allMatch(v -> castAdditionalProperty(v).isPresent());"), 2)

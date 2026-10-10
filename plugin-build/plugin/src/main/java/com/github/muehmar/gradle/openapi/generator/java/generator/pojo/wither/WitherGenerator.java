@@ -7,6 +7,7 @@ import static io.github.muehmar.codegenerator.java.JavaModifier.PUBLIC;
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.TechnicalPojoMember;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.FieldNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
@@ -53,5 +54,11 @@ public class WitherGenerator {
     JavaName className;
     PList<JavaPojoMember> membersForWithers;
     PList<TechnicalPojoMember> technicalPojoMembers;
+
+    /**
+     * The fields the {@code technicalPojoMembers} are named after: a wither recognises the
+     * companion flags among them by name, hence it has to derive the very same names.
+     */
+    FieldNames fieldNames;
   }
 }

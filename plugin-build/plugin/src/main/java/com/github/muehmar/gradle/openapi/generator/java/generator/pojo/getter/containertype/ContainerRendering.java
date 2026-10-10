@@ -4,6 +4,7 @@ import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.li
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.mapmapping.MapMemberMappingWriter.fullAutoMapMemberMappingWriter;
 
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.FieldNames;
 import io.github.muehmar.codegenerator.writer.Writer;
 
 class ContainerRendering {
@@ -16,9 +17,9 @@ class ContainerRendering {
         .asStringWrappingNullableValueType();
   }
 
-  static Writer returnMappedContainer(JavaPojoMember member) {
+  static Writer returnMappedContainer(JavaPojoMember member, FieldNames fieldNames) {
     return member.getJavaType().isArrayType()
-        ? fullAutoListMemberMappingWriter(member, "return ")
-        : fullAutoMapMemberMappingWriter(member, "return ");
+        ? fullAutoListMemberMappingWriter(member, fieldNames, "return ")
+        : fullAutoMapMemberMappingWriter(member, fieldNames, "return ");
   }
 }

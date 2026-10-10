@@ -41,7 +41,9 @@ import com.github.muehmar.gradle.openapi.generator.java.generator.shared.Package
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.jackson.JacksonAnnotationGenerator;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
+import com.github.muehmar.gradle.openapi.generator.java.model.pojo.PojoNames;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
+import com.github.muehmar.gradle.openapi.warnings.WarningsContext;
 import io.github.muehmar.codegenerator.Generator;
 import io.github.muehmar.codegenerator.java.ClassGenBuilder;
 import io.github.muehmar.codegenerator.java.JavaDocGenerator;
@@ -70,8 +72,18 @@ public class ObjectPojoGenerator implements Generator<JavaObjectPojo, PojoSettin
             .build();
   }
 
+  /**
+   * Resolves the names of the pojo first: a collision of contract names lets the generation fail,
+   * and a renamed public method is reported once per dto. The generators look the names up again,
+   * which the pojo memoizes.
+   */
   @Override
   public Writer generate(JavaObjectPojo data, PojoSettings settings, Writer writer) {
+    final PojoNames names = data.getNames(settings);
+    names
+        .getWarnings()
+        .forEach(
+            warning -> WarningsContext.addWarningForTask(settings.getTaskIdentifier(), warning));
     return delegate.generate(data, settings, writer);
   }
 
@@ -104,18 +116,13 @@ public class ObjectPojoGenerator implements Generator<JavaObjectPojo, PojoSettin
         .append(builders());
   }
 
-  /**
-   * The getters of every property. The members are paired with the names taken by their siblings,
-   * as the anchors must not collide with them, see issue #438.
-   */
+  /** The getters of every property, named as resolved for the pojo. */
   private static Generator<JavaObjectPojo, PojoSettings> memberGetters() {
-    final Generator<MemberAndNameScope, PojoSettings> getterGenerator = getterGenerator();
+    final Generator<MemberAndNames, PojoSettings> getterGenerator = getterGenerator();
     return (pojo, settings, writer) ->
         Generator.<JavaObjectPojo, PojoSettings>emptyGen()
             .appendList(
-                getterGenerator,
-                ignore -> MemberAndNameScope.forMembers(pojo.getAllMembers(), settings),
-                newLine())
+                getterGenerator, ignore -> MemberAndNames.forPojo(pojo, settings), newLine())
             .generate(pojo, settings, writer);
   }
 

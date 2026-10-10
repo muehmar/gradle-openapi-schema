@@ -1,7 +1,7 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.builder.definition;
 
 import ch.bluecare.commons.data.PList;
-import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNameScope;
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.MemberAndNames;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
@@ -25,13 +25,13 @@ public class SetterGroup {
     }
   }
 
-  public Generator<MemberAndNameScope, PojoSettings> generator() {
+  public Generator<MemberAndNames, PojoSettings> generator() {
     return generators
         .map(generator -> generator.create(memberFilter))
         .foldLeft(
-            Generator.<MemberAndNameScope, PojoSettings>emptyGen(),
+            Generator.<MemberAndNames, PojoSettings>emptyGen(),
             (gen1, gen2) -> gen1.append(gen2).appendSingleBlankLine())
-        .append(RefsGenerator.fieldRefs(), MemberAndNameScope::getMember);
+        .append(RefsGenerator.fieldRefs(), MemberAndNames::getMember);
   }
 
   public SetterGroup additionalMemberFilter(Predicate<JavaPojoMember> nestedMemberFilter) {

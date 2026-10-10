@@ -63,7 +63,7 @@ class AdditionalPropertiesSetterGenerator {
                 (props, s, w) ->
                     w.println(
                             "this.%s.put(key, %s);",
-                            additionalPropertiesName(),
+                            props.getFieldName(),
                             nullSafeApiTypeConversionOrValue(props, type, "value"))
                         .println("return this;"))
             .build()
@@ -115,7 +115,7 @@ class AdditionalPropertiesSetterGenerator {
             (props, s, w) ->
                 w.println(
                     "value.ifPresent(val -> this.%s.put(key, %s));",
-                    additionalPropertiesName(), apiTypeConversionOrValue(props, "val")))
+                    props.getFieldName(), apiTypeConversionOrValue(props, "val")))
         .append(constant("return this;"));
   }
 
@@ -149,10 +149,13 @@ class AdditionalPropertiesSetterGenerator {
             (props, s, w) ->
                 w.println(
                     ".onValue(val -> this.%s.put(key, %s))",
-                    additionalPropertiesName(), apiTypeConversionOrValue(props, "val")),
+                    props.getFieldName(), apiTypeConversionOrValue(props, "val")),
             2)
-        .append(constant(".onNull(() -> this.%s.put(key, null))", additionalPropertiesName()), 2)
-        .append(constant(".onAbsent(() -> null);", additionalPropertiesName()), 2)
+        .append(
+            (props, s, w) ->
+                w.println(".onNull(() -> this.%s.put(key, null))", props.getFieldName()),
+            2)
+        .append(constant(".onAbsent(() -> null);"), 2)
         .append(constant("return this;"));
   }
 
@@ -187,9 +190,10 @@ class AdditionalPropertiesSetterGenerator {
       allAdditionalPropertiesSetterContentForStandardType() {
     return Generator.<JavaAdditionalProperties, PojoSettings>emptyGen()
         .append(
-            constant(
-                "this.%s = new HashMap<>(%s);",
-                additionalPropertiesName(), additionalPropertiesName()))
+            (props, s, w) ->
+                w.println(
+                    "this.%s = new HashMap<>(%s);",
+                    props.getFieldName(), additionalPropertiesName()))
         .append(constant("return this;"))
         .filter(props -> props.getType().hasNoApiTypeDeep());
   }
@@ -197,14 +201,13 @@ class AdditionalPropertiesSetterGenerator {
   private static Generator<JavaAdditionalProperties, PojoSettings>
       allAdditionalPropertiesSetterContentForApiType() {
     return Generator.<JavaAdditionalProperties, PojoSettings>emptyGen()
-        .append(
-            (props, s, w) -> w.println("this.%s = new HashMap<>();", additionalPropertiesName()))
+        .append((props, s, w) -> w.println("this.%s = new HashMap<>();", props.getFieldName()))
         .append(
             (props, s, w) ->
                 w.println(
                     "%s.forEach((key, val) -> this.%s.put(key, %s));",
                     additionalPropertiesName(),
-                    additionalPropertiesName(),
+                    props.getFieldName(),
                     nullSafeApiTypeConversionOrValue(
                         props, SingleAdditionPropertySetterType.API, "val")))
         .append(constant("return this;"))
