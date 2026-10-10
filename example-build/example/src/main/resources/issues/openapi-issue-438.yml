@@ -65,3 +65,82 @@ components:
         name_:
           type: string
           minLength: 3
+
+    # A composed dto built from a member dto which is itself a oneOf dto reads the properties of
+    # the member across classes, in their internal representation. The values must be assigned to
+    # the fields of the parent as they are, without passing them to the api setters of the parent,
+    # which take the api type: e.g. the enum instead of its string, the custom type of a mapped
+    # format or the wrapped items of a list with nullable items.
+    NestedOneOfOuter:
+      oneOf:
+        - $ref: '#/components/schemas/NestedOneOfInner'
+        - $ref: '#/components/schemas/NestedOneOfOther'
+
+    # A single member carrying a discriminator would make it the discriminator of the anyOf dto.
+    NestedAnyOfOuter:
+      anyOf:
+        - $ref: '#/components/schemas/NestedOneOfInner'
+        - $ref: '#/components/schemas/NestedOneOfOther'
+
+    NestedAllOfOuter:
+      allOf:
+        - $ref: '#/components/schemas/NestedOneOfInner'
+
+    NestedOneOfInner:
+      oneOf:
+        - $ref: '#/components/schemas/NestedLeaf'
+        - $ref: '#/components/schemas/NestedOtherLeaf'
+      discriminator:
+        propertyName: type
+
+    # Covers each necessity and nullability of a property: 'kind' is required, 'nickname' is
+    # required and nullable, 'username' and 'values' are optional and 'tags' is optional and
+    # nullable. The format 'issue438username' is mapped to a custom type with a conversion.
+    NestedLeaf:
+      type: object
+      required:
+        - type
+        - kind
+        - nickname
+      properties:
+        type:
+          type: string
+        kind:
+          type: string
+          enum: [ X, Y ]
+        nickname:
+          type: string
+          nullable: true
+        username:
+          type: string
+          format: issue438username
+        values:
+          type: object
+          additionalProperties:
+            type: string
+            nullable: true
+        tags:
+          type: array
+          nullable: true
+          items:
+            type: string
+            nullable: true
+
+    NestedOtherLeaf:
+      type: object
+      required:
+        - type
+        - count
+      properties:
+        type:
+          type: string
+        count:
+          type: integer
+
+    NestedOneOfOther:
+      type: object
+      required:
+        - other
+      properties:
+        other:
+          type: string

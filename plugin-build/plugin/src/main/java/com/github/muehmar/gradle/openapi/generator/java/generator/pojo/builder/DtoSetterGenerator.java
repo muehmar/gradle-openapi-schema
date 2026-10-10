@@ -9,12 +9,14 @@ import static io.github.muehmar.codegenerator.writer.Writer.javaWriter;
 import ch.bluecare.commons.data.NonEmptyList;
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.exception.OpenApiGeneratorException;
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.builder.setter.FlagAssignments;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter.definition.AccessorProfile;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ConversionGenerationMode;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ToApiTypeConversionRenderer;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaDiscriminator;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.model.name.Name;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
@@ -57,6 +59,7 @@ public class DtoSetterGenerator {
     final Generator<PojosAndMember, PojoSettings> singleMemberSetter =
         setSingleNonDiscriminatorAndNonNullableContainerValueMember()
             .append(setSingleNullableContainerValueMember())
+            .append(assignSingleCrossDtoMember())
             .append(setSingleDiscriminatorMember());
     return Generator.<ParentPojoAndComposedPojo, PojoSettings>emptyGen()
         .appendList(singleMemberSetter, ParentPojoAndComposedPojo::getMembers)
@@ -71,11 +74,11 @@ public class DtoSetterGenerator {
         .append(
             (member, s, w) ->
                 w.println(
-                    "%s%s(dto.%s());",
-                    member.setterCondition(),
+                    "%s(dto.%s());",
                     member.prefixedMethodName(s.getBuilderMethodPrefix()),
                     member.getGetterNameWithSuffix(s)))
-        .filter(PojosAndMember::isNotDiscriminatorAndNotNullableContainerValueMember);
+        .filter(PojosAndMember::isNotDiscriminatorAndNotNullableContainerValueMember)
+        .filter(PojosAndMember::isReadThroughApi);
   }
 
   private static Generator<PojosAndMember, PojoSettings> setSingleNullableContainerValueMember() {
@@ -83,11 +86,35 @@ public class DtoSetterGenerator {
         .append(
             (member, s, w) ->
                 w.println(
-                    "%s%s_(dto.%s());",
-                    member.setterCondition(),
+                    "%s_(dto.%s());",
                     member.prefixedMethodName(s.getBuilderMethodPrefix()),
                     member.getGetterNameWithSuffix(s)))
-        .filter(PojosAndMember::isNullableContainerValueType);
+        .filter(PojosAndMember::isNullableContainerValueType)
+        .filter(PojosAndMember::isReadThroughApi);
+  }
+
+  /**
+   * Assigns a property read across classes straight to the fields of the builder. The cross-dto
+   * accessors return the internal representation, which is what the fields of the builder hold, so
+   * no api conversion runs on either side: the api setters of the builder take the api type, and a
+   * round trip through a user-defined conversion is not guaranteed to be lossless. A property
+   * carrying a presence flag is assigned only if set, i.e. present or explicitly {@code null}.
+   */
+  private static Generator<PojosAndMember, PojoSettings> assignSingleCrossDtoMember() {
+    final Generator<PojosAndMember, PojoSettings> assignments =
+        (member, s, w) ->
+            member.crossDtoAssignments().foldLeft(w, (writer, line) -> writer.println(line));
+    final Generator<PojosAndMember, PojoSettings> conditionalAssignments =
+        Generator.<PojosAndMember, PojoSettings>emptyGen()
+            .append(
+                (member, s, w) -> w.println("if (dto.%s()) {", member.crossDtoFlagAccessorName()))
+            .append(assignments, 1)
+            .append(constant("}"));
+    return Generator.<PojosAndMember, PojoSettings>emptyGen()
+        .append(assignments.filter(member -> not(member.hasCrossDtoFlagAccessor())))
+        .append(conditionalAssignments.filter(PojosAndMember::hasCrossDtoFlagAccessor))
+        .filter(PojosAndMember::isReadAcrossClasses)
+        .filter(member -> not(member.isDiscriminatorMember()));
   }
 
   private static Generator<PojosAndMember, PojoSettings> setSingleDiscriminatorMember() {
@@ -234,10 +261,60 @@ public class DtoSetterGenerator {
                           member.getName(), schemaName)));
     }
 
-    String setterCondition() {
-      return AccessorProfile.of(member).hasReadableFlagAccessor()
-          ? String.format("if (dto.%s()) ", member.getFlagGetterName())
-          : "";
+    /**
+     * Whether the member dto exposes the property through its public api, i.e. the parent reads it
+     * through the api getter and passes it to its api setter.
+     */
+    private boolean isReadThroughApi() {
+      return not(isReadAcrossClasses());
+    }
+
+    /** Whether the parent reads the property across classes, see {@link AccessorProfile}. */
+    private boolean isReadAcrossClasses() {
+      return AccessorProfile.of(member).hasCrossDtoValueAccessor();
+    }
+
+    /**
+     * Whether the parent reads the presence flag of the member dto. Both this call site and the
+     * declaration derive the accessor from the member's type within {@code composedPojo}, hence
+     * they always agree.
+     */
+    private boolean hasCrossDtoFlagAccessor() {
+      return AccessorProfile.of(member).hasCrossDtoFlagAccessor();
+    }
+
+    private JavaName crossDtoFlagAccessorName() {
+      return MethodNames.CrossDto.flagAccessorName(member);
+    }
+
+    /**
+     * The assignment of the internal value to the field of the builder, followed by the assignment
+     * of the companion flag. The flag is the one of the parent's member, which may be less
+     * restrictive than the member of {@code composedPojo} if several composed dtos declare the
+     * property.
+     */
+    private PList<String> crossDtoAssignments() {
+      final JavaPojoMember target = parentMember();
+      final String valueAssignment =
+          String.format(
+              "this.%s = dto.%s();",
+              target.getName(), MethodNames.CrossDto.valueAccessorName(member));
+      return PList.single(valueAssignment)
+          .concat(PList.fromOptional(FlagAssignments.forAssignedField(target)));
+    }
+
+    private JavaPojoMember parentMember() {
+      return parentPojo
+          .getAllMembers()
+          .find(parentMember -> parentMember.getMemberKey().equals(member.getMemberKey()))
+          .orElseThrow(
+              () ->
+                  new OpenApiGeneratorException(
+                      String.format(
+                          "Unable to find the property '%s' of schema '%s' in the composed schema '%s'.",
+                          member.getName(),
+                          composedPojo.getSchemaName().getOriginalName(),
+                          parentPojo.getSchemaName().getOriginalName())));
     }
 
     private boolean isNotDiscriminatorAndNotNullableContainerValueMember() {

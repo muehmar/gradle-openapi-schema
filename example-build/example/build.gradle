@@ -522,6 +522,18 @@ openApiGenerator {
                 }
             }
 
+            "${jacksonMajorVersion}Issue438" {
+                jsonSupport = jsonSupportValue
+                // A composed dto reads a mapped property of a nested member dto in its internal
+                // representation, which must not be passed to the api setter taking the custom type.
+                formatTypeMapping {
+                    formatType = "issue438username"
+                    classType = "com.github.muehmar.gradle.openapi.issues.issue438.UserName"
+                    conversion.fromCustomType = "getValue"
+                    conversion.toCustomType = "UserName#fromString"
+                }
+            }
+
             "${jacksonMajorVersion}Issue381" {
                 jsonSupport = jsonSupportValue
                 // Mappings must be matched against the format declared in the spec, not against

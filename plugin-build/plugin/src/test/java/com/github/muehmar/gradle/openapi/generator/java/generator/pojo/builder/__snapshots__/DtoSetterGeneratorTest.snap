@@ -150,25 +150,61 @@ private Builder setSampleObjectPojo1Dto(SampleObjectPojo1Dto dto) {
 }
 
 private Builder setOneOfPojo1Dto(OneOfPojo1Dto dto) {
-  setRequiredStringVal(dto.getRequiredStringVal());
-  if (dto.getIsRequiredNullableStringValPresent()) setRequiredNullableStringVal(dto.getRequiredNullableStringVal());
-  if (dto.getIsOptionalStringValNotNull()) setOptionalStringVal(dto.getOptionalStringVal());
-  setOptionalNullableStringVal(dto.getOptionalNullableStringVal());
-  setRequiredListWithNullableItems_(dto.getRequiredListWithNullableItems());
-  if (dto.getIsRequiredNullableListWithNullableItemsPresent()) setRequiredNullableListWithNullableItems_(dto.getRequiredNullableListWithNullableItems());
-  if (dto.getIsOptionalListWithNullableItemsNotNull()) setOptionalListWithNullableItems_(dto.getOptionalListWithNullableItems());
-  setOptionalNullableListWithNullableItems_(dto.getOptionalNullableListWithNullableItems());
-  setRequiredMap(dto.getRequiredMap());
-  setRequiredMapWithNullableValues_(dto.getRequiredMapWithNullableValues());
-  if (dto.getIsRequiredNullableMapPresent()) setRequiredNullableMap(dto.getRequiredNullableMap());
-  if (dto.getIsRequiredNullableMapWithNullableValuesPresent()) setRequiredNullableMapWithNullableValues_(dto.getRequiredNullableMapWithNullableValues());
-  if (dto.getIsOptionalMapNotNull()) setOptionalMap(dto.getOptionalMap());
-  if (dto.getIsOptionalMapWithNullableValuesNotNull()) setOptionalMapWithNullableValues_(dto.getOptionalMapWithNullableValues());
-  setOptionalNullableMap(dto.getOptionalNullableMap());
-  setOptionalNullableMapWithNullableValues_(dto.getOptionalNullableMapWithNullableValues());
-  setStringVal(dto.getStringVal());
-  setBirthdate(dto.getBirthdate());
-  setEmail(dto.getEmail());
+  this.requiredStringVal = dto.getRequiredStringValInternal2741988768();
+  if (dto.getRequiredNullableStringValInternal2741988768Flag()) {
+    this.requiredNullableStringVal = dto.getRequiredNullableStringValInternal2741988768();
+    this.isRequiredNullableStringValPresent = true;
+  }
+  if (dto.getOptionalStringValInternal2741988768Flag()) {
+    this.optionalStringVal = dto.getOptionalStringValInternal2741988768();
+    this.isOptionalStringValNotNull = this.optionalStringVal != null;
+  }
+  if (dto.getOptionalNullableStringValInternal2741988768Flag()) {
+    this.optionalNullableStringVal = dto.getOptionalNullableStringValInternal2741988768();
+    this.isOptionalNullableStringValNull = this.optionalNullableStringVal == null;
+  }
+  this.requiredListWithNullableItems = dto.getRequiredListWithNullableItemsInternal2741988768();
+  if (dto.getRequiredNullableListWithNullableItemsInternal2741988768Flag()) {
+    this.requiredNullableListWithNullableItems = dto.getRequiredNullableListWithNullableItemsInternal2741988768();
+    this.isRequiredNullableListWithNullableItemsPresent = true;
+  }
+  if (dto.getOptionalListWithNullableItemsInternal2741988768Flag()) {
+    this.optionalListWithNullableItems = dto.getOptionalListWithNullableItemsInternal2741988768();
+    this.isOptionalListWithNullableItemsNotNull = this.optionalListWithNullableItems != null;
+  }
+  if (dto.getOptionalNullableListWithNullableItemsInternal2741988768Flag()) {
+    this.optionalNullableListWithNullableItems = dto.getOptionalNullableListWithNullableItemsInternal2741988768();
+    this.isOptionalNullableListWithNullableItemsNull = this.optionalNullableListWithNullableItems == null;
+  }
+  this.requiredMap = dto.getRequiredMapInternal2741988768();
+  this.requiredMapWithNullableValues = dto.getRequiredMapWithNullableValuesInternal2741988768();
+  if (dto.getRequiredNullableMapInternal2741988768Flag()) {
+    this.requiredNullableMap = dto.getRequiredNullableMapInternal2741988768();
+    this.isRequiredNullableMapPresent = true;
+  }
+  if (dto.getRequiredNullableMapWithNullableValuesInternal2741988768Flag()) {
+    this.requiredNullableMapWithNullableValues = dto.getRequiredNullableMapWithNullableValuesInternal2741988768();
+    this.isRequiredNullableMapWithNullableValuesPresent = true;
+  }
+  if (dto.getOptionalMapInternal2741988768Flag()) {
+    this.optionalMap = dto.getOptionalMapInternal2741988768();
+    this.isOptionalMapNotNull = this.optionalMap != null;
+  }
+  if (dto.getOptionalMapWithNullableValuesInternal2741988768Flag()) {
+    this.optionalMapWithNullableValues = dto.getOptionalMapWithNullableValuesInternal2741988768();
+    this.isOptionalMapWithNullableValuesNotNull = this.optionalMapWithNullableValues != null;
+  }
+  if (dto.getOptionalNullableMapInternal2741988768Flag()) {
+    this.optionalNullableMap = dto.getOptionalNullableMapInternal2741988768();
+    this.isOptionalNullableMapNull = this.optionalNullableMap == null;
+  }
+  if (dto.getOptionalNullableMapWithNullableValuesInternal2741988768Flag()) {
+    this.optionalNullableMapWithNullableValues = dto.getOptionalNullableMapWithNullableValuesInternal2741988768();
+    this.isOptionalNullableMapWithNullableValuesNull = this.optionalNullableMapWithNullableValues == null;
+  }
+  this.stringVal = dto.getStringValInternal2741988768();
+  this.birthdate = dto.getBirthdateInternal2741988768();
+  this.email = dto.getEmailInternal2741988768();
   dto.getAdditionalProperties()
       .forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));
   return this;

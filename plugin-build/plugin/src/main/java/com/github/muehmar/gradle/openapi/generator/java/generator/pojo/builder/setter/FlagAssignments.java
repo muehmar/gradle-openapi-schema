@@ -47,6 +47,35 @@ public class FlagAssignments {
     }
   }
 
+  /**
+   * These assignments are meant to be used after the raw property has been assigned to its field,
+   * i.e. they read the field instead of a variable named after the property, which may be shadowed
+   * by a parameter of the method.
+   */
+  public static class Field {
+    public static String optionalNotNullableFlagAssignment(JavaPojoMember member) {
+      return String.format(
+          "this.%s = this.%s != null;", member.getIsNotNullFlagName(), member.getName());
+    }
+
+    public static String optionalNullableFlagAssignment(JavaPojoMember member) {
+      return String.format(
+          "this.%s = this.%s == null;", member.getIsNullFlagName(), member.getName());
+    }
+  }
+
+  /** The flag assignment after the raw property has been assigned to its field. */
+  public static Optional<String> forAssignedField(JavaPojoMember member) {
+    if (member.isRequiredAndNullable()) {
+      return Optional.of(Raw.requiredNullableFlagAssignment(member));
+    } else if (member.isOptionalAndNotNullable()) {
+      return Optional.of(Field.optionalNotNullableFlagAssignment(member));
+    } else if (member.isOptionalAndNullable()) {
+      return Optional.of(Field.optionalNullableFlagAssignment(member));
+    }
+    return Optional.empty();
+  }
+
   public static Optional<String> forStandardMemberSetter(JavaPojoMember member) {
     if (member.isRequiredAndNullable()) {
       return Optional.of(Raw.requiredNullableFlagAssignment(member));
