@@ -13,9 +13,11 @@ import static com.github.muehmar.gradle.openapi.generator.model.type.StringType.
 import static com.github.muehmar.gradle.openapi.generator.model.type.StringType.Format.DATE_TIME;
 import static com.github.muehmar.gradle.openapi.generator.model.type.StringType.Format.EMAIL;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import ch.bluecare.commons.data.NonEmptyList;
 import ch.bluecare.commons.data.PList;
+import com.github.muehmar.gradle.openapi.exception.OpenApiGeneratorException;
 import com.github.muehmar.gradle.openapi.generator.mapper.resolver.MapResultResolverImpl;
 import com.github.muehmar.gradle.openapi.generator.model.*;
 import com.github.muehmar.gradle.openapi.generator.model.composition.AllOfComposition;
@@ -1057,5 +1059,119 @@ class SpecificationMapperImplTest {
             .additionalProperties(anyTypeAllowed())
             .build();
     assertEquals(expectedAddressPojo, pojos.apply(1));
+  }
+
+  @Test
+  void map_when_twoDifferentInlineObjectsDeriveTheSameName_then_throwsWithClearMessage() {
+    final Schema<?> locationSchema =
+        new ObjectSchema()
+            .addProperty("address", new ObjectSchema().addProperty("street", new StringSchema()))
+            .addProperty("Address", new ObjectSchema().addProperty("city", new IntegerSchema()));
+
+    final SpecificationMapper specificationMapper =
+        SpecificationMapperImpl.create(
+            new MapResultResolverImpl(),
+            (mainDir, spec) ->
+                ParsedSpecifications.fromPojoSchemas(
+                    new PojoSchema(componentName("Location", "Dto"), wrap(locationSchema))));
+
+    final OpenApiGeneratorException exception =
+        assertThrows(
+            OpenApiGeneratorException.class,
+            () ->
+                specificationMapper.map(
+                    MainDirectory.fromString(""), OpenApiSpec.fromPath(Path.of("doesNotMatter"))));
+
+    assertEquals(
+        inlineNameClashMessage("LocationAddressDto", "Location.Address, Location.address"),
+        exception.getMessage());
+  }
+
+  @Test
+  void map_when_inlineObjectDerivesTheNameOfAComponentSchema_then_throwsWithClearMessage() {
+    final Schema<?> locationSchema =
+        new ObjectSchema()
+            .addProperty("address", new ObjectSchema().addProperty("street", new StringSchema()));
+    final Schema<?> locationAddressSchema =
+        new ObjectSchema().addProperty("city", new IntegerSchema());
+
+    final PList<PojoSchema> pojoSchemas =
+        PList.of(
+            new PojoSchema(componentName("Location", "Dto"), wrap(locationSchema)),
+            new PojoSchema(componentName("LocationAddress", "Dto"), wrap(locationAddressSchema)));
+
+    final SpecificationMapper specificationMapper =
+        SpecificationMapperImpl.create(
+            new MapResultResolverImpl(),
+            (mainDir, spec) -> ParsedSpecifications.fromPojoSchemas(pojoSchemas));
+
+    final OpenApiGeneratorException exception =
+        assertThrows(
+            OpenApiGeneratorException.class,
+            () ->
+                specificationMapper.map(
+                    MainDirectory.fromString(""), OpenApiSpec.fromPath(Path.of("doesNotMatter"))));
+
+    assertEquals(
+        inlineNameClashMessage("LocationAddressDto", "Location.address, LocationAddress"),
+        exception.getMessage());
+  }
+
+  @Test
+  void map_when_remoteSchemaReferencedTwice_then_doesNotFailForTheIdenticalPojos() {
+    final PList<Pojo> pojos =
+        ResourceSchemaMappingTestUtil.mapSchema("/specifications/remote-ref-twice", "main.yml");
+
+    // City and its inline address are mapped once per reference, the identical duplicates must
+    // not fail the generation and are reduced to one pojo each
+    assertEquals(
+        PList.of("CityAddressDto", "CityDto", "LocationDto", "UserDto"),
+        pojos.map(Pojo::getName).map(ComponentName::getPojoName).map(PojoName::asString));
+  }
+
+  @Test
+  void map_when_sameSchemaNameDefinedDifferentlyInTwoSpecifications_then_throwsWithClearMessage() {
+    final OpenApiGeneratorException exception =
+        assertThrows(
+            OpenApiGeneratorException.class,
+            () ->
+                ResourceSchemaMappingTestUtil.mapSchema(
+                    "/specifications/remote-ref-name-clash", "main.yml"));
+
+    assertEquals(
+        "Cannot create DTO AddressDto: The schema Address is defined differently in several "
+            + "specification files. Rename the schema in all but one of the specifications so "
+            + "that the DTO names differ.",
+        exception.getMessage());
+  }
+
+  @Test
+  void
+      map_when_nestedRequiredPropertiesDifferForTheSameReferencedSchema_then_throwsWithClearMessage() {
+    final OpenApiGeneratorException exception =
+        assertThrows(
+            OpenApiGeneratorException.class,
+            () ->
+                ResourceSchemaMappingTestUtil.mapSchema(
+                    "/specifications/nested-required-name-clash", "main.yml"));
+
+    assertEquals(
+        "Cannot create DTO RootAddressDto: The allOf composition of the schema Root marks "
+            + "different properties of the schema Address as required depending on the property "
+            + "through which it is reached (home: [street], work: [city]). The properties are "
+            + "made required in the DTO RootAddressDto derived from Address, which can exist only "
+            + "once. Declare the required properties in the schema Address itself or use distinct "
+            + "schemas for these properties.",
+        exception.getMessage());
+  }
+
+  private static String inlineNameClashMessage(String dtoName, String schemas) {
+    return String.format(
+        "Cannot create DTO %s: The different schemas [%s] lead to the same DTO name. The DTO name "
+            + "of an inline schema is derived from the schema and the property it is defined in. "
+            + "Rename the properties or schemas in the specification so that the DTO names differ. "
+            + "Note that a propertyNameMapping changes only the Java name of a property, not the "
+            + "name of a DTO derived from it.",
+        dtoName, schemas);
   }
 }

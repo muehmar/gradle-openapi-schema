@@ -16,6 +16,7 @@ import com.github.muehmar.gradle.openapi.generator.model.name.PojoName;
 import com.github.muehmar.gradle.openapi.generator.model.pojo.ObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.model.type.StandardObjectType;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -203,6 +204,7 @@ public class NestedRequiredPropertyResolver {
     PList<ObjectPojo> promote(PList<ObjectPojo> allObjectPojos) {
       final PList<PojoNode> nodes = toNodes(allObjectPojos);
       final PList<ObjectPojo> objectPojos = promoteNodes(allObjectPojos, nodes);
+      assertNoPromotedNameClash(nodes, objectPojos);
       final PList<Pojo> newAllOfPojos = createNewAllOfPojos(nodes, objectPojos);
 
       if (nodes.isEmpty()) {
@@ -216,6 +218,52 @@ public class NestedRequiredPropertyResolver {
               .map(parentPojo::withAllOfComposition)
               .orElse(parentPojo);
       return objectPojos.add(promotedParentPojo);
+    }
+
+    /**
+     * A schema reached through several properties is promoted to a single DTO named after the root
+     * schema and the referenced schema. If the required properties differ depending on the property
+     * through which it is reached, the promoted DTOs differ but have the same name.
+     */
+    private void assertNoPromotedNameClash(PList<PojoNode> nodes, PList<ObjectPojo> promotedPojos) {
+      final PList<ObjectPojo> differentPojos = promotedPojos.distinct(Function.identity());
+      final PojoName rootPojoName = parentPojo.getName().getPojoName();
+      differentPojos
+          .find(
+              pojo ->
+                  differentPojos
+                          .filter(
+                              other ->
+                                  other
+                                      .getName()
+                                      .getPojoName()
+                                      .equals(pojo.getName().getPojoName()))
+                          .size()
+                      > 1)
+          .ifPresent(
+              clashingPojo -> {
+                final PojoName dtoName = clashingPojo.getName().getPojoName();
+                final PList<String> paths =
+                    nodes
+                        .flatMap(node -> node.findPathsTo(rootPojoName, dtoName, PList.empty()))
+                        .sort(Comparator.naturalOrder());
+                if (paths.size() > 1) {
+                  throw new OpenApiGeneratorException(
+                      "Cannot create DTO %s: The allOf composition of the schema %s marks "
+                          + "different properties of the schema %s as required depending on the "
+                          + "property through which it is reached (%s). The properties are made "
+                          + "required in the DTO %s derived from %s, which can exist only once. "
+                          + "Declare the required properties in the schema %s itself or use "
+                          + "distinct schemas for these properties.",
+                      dtoName,
+                      parentPojo.getName().getSchemaName(),
+                      clashingPojo.getName().getSchemaName(),
+                      paths.mkString(", "),
+                      dtoName,
+                      clashingPojo.getName().getSchemaName(),
+                      clashingPojo.getName().getSchemaName());
+                }
+              });
     }
 
     private PList<Pojo> createNewAllOfPojos(PList<PojoNode> nodes, PList<ObjectPojo> objectPojos) {
@@ -354,6 +402,29 @@ public class NestedRequiredPropertyResolver {
           pojoName,
           requiredProperties.concat(other.requiredProperties).distinct(Function.identity()),
           newChildren);
+    }
+
+    PList<String> findPathsTo(
+        PojoName rootPojoName, PojoName promotedPojoName, PList<Name> currentPath) {
+      final boolean isPromotedTo =
+          currentPath.nonEmpty()
+              && rootPojoName.appendToName(pojoName.getName().asString()).equals(promotedPojoName);
+      final PList<String> thisPath =
+          isPromotedTo
+              ? PList.single(
+                  String.format(
+                      "%s: [%s]",
+                      currentPath.map(Name::asString).mkString("."),
+                      requiredProperties.map(Name::asString).mkString(", ")))
+              : PList.empty();
+      return thisPath.concat(
+          PList.fromIter(children.entrySet())
+              .flatMap(
+                  child ->
+                      child
+                          .getValue()
+                          .findPathsTo(
+                              rootPojoName, promotedPojoName, currentPath.add(child.getKey()))));
     }
 
     PList<ObjectPojo> promote(PojoName rootPojoName, PList<ObjectPojo> allObjectPojos) {

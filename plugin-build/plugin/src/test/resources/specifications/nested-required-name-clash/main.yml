@@ -1,0 +1,34 @@
+openapi: "3.0.0"
+info: { }
+
+paths: { }
+
+components:
+  schemas:
+    Root:
+      allOf:
+        - $ref: '#/components/schemas/Person'
+        - type: object
+          properties:
+            home:
+              type: object
+              required:
+                - street
+            work:
+              type: object
+              required:
+                - city
+    Person:
+      type: object
+      properties:
+        home:
+          $ref: '#/components/schemas/Address'
+        work:
+          $ref: '#/components/schemas/Address'
+    Address:
+      type: object
+      properties:
+        street:
+          type: string
+        city:
+          type: string
