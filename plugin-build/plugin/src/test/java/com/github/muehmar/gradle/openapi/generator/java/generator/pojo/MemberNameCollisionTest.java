@@ -15,6 +15,7 @@ import static com.github.muehmar.gradle.openapi.generator.settings.TestPojoSetti
 import static com.github.muehmar.gradle.openapi.generator.settings.TestPojoSettings.defaultValidationMethods;
 import static com.github.muehmar.gradle.openapi.snapshot.SnapshotUtil.writerSnapshot;
 import static io.github.muehmar.codegenerator.writer.Writer.javaWriter;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -34,8 +35,11 @@ import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaTypes;
 import com.github.muehmar.gradle.openapi.generator.model.name.Name;
 import com.github.muehmar.gradle.openapi.generator.model.type.StringType;
 import com.github.muehmar.gradle.openapi.generator.settings.GetterSuffixesBuilder;
+import com.github.muehmar.gradle.openapi.generator.settings.JavaModifier;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import com.github.muehmar.gradle.openapi.snapshot.SnapshotTest;
+import com.github.muehmar.gradle.openapi.warnings.Warning;
+import com.github.muehmar.gradle.openapi.warnings.WarningType;
 import io.github.muehmar.codegenerator.Generator;
 import io.github.muehmar.codegenerator.writer.Writer;
 import org.junit.jupiter.api.Test;
@@ -515,5 +519,56 @@ class MemberNameCollisionTest {
     final String content = generator.generate(pojo, settings, javaWriter()).asString();
 
     expect.toMatchSnapshot(content);
+  }
+
+  @Test
+  void generatePojo_when_propertyNamedAfterTheGetterOfAOneOfMember_then_generationFails() {
+    final ObjectPojoGenerator generator = new ObjectPojoGenerator();
+
+    // getSampleDto() is the public getter of the oneOf member SampleDto and the getter of the
+    // flattened property 'sampleDto' at the same time, neither of which may be renamed.
+    final JavaObjectPojo sample =
+        objectPojo(stringNamed("foo", OPTIONAL, NOT_NULLABLE))
+            .withName(JavaPojoNames.fromNameAndSuffix("Sample", "Dto"));
+    final JavaObjectPojo branch =
+        objectPojo(requiredStringNamed("sampleDto"))
+            .withName(JavaPojoNames.fromNameAndSuffix("Branch", "Dto"));
+
+    final JavaObjectPojo pojo = JavaPojos.oneOfPojo(sample, branch);
+
+    final OpenApiGeneratorException exception =
+        assertThrows(
+            OpenApiGeneratorException.class,
+            () -> generator.generate(pojo, defaultTestSettings(), javaWriter()));
+
+    assertTrue(exception.getMessage().contains("getSampleDto()"), exception.getMessage());
+    assertTrue(
+        exception.getMessage().contains("the getter of the oneOf member SampleDto"),
+        exception.getMessage());
+  }
+
+  @Test
+  void resolve_when_validationMethodsArePublicAndOneIsRenamed_then_nameCollisionWarning() {
+    // The validation getter of 'name' is renamed from getName_() to getName_1(). Being public, the
+    // rename changes the api of the dto.
+    final JavaObjectPojo pojo =
+        objectPojo(requiredStringNamed("name"), requiredStringNamed("name_"));
+    final PojoSettings settings =
+        defaultTestSettings()
+            .withValidationMethods(defaultValidationMethods().withModifier(JavaModifier.PUBLIC));
+
+    final PList<Warning> warnings = pojo.getNames(settings).getWarnings();
+
+    assertEquals(PList.single(WarningType.NAME_COLLISION), warnings.map(Warning::getType));
+    assertTrue(warnings.head().getMessage().contains("getName_()"), warnings.head().getMessage());
+    assertTrue(warnings.head().getMessage().contains("getName_1()"), warnings.head().getMessage());
+  }
+
+  @Test
+  void resolve_when_validationMethodsArePrivateAndOneIsRenamed_then_noWarning() {
+    final JavaObjectPojo pojo =
+        objectPojo(requiredStringNamed("name"), requiredStringNamed("name_"));
+
+    assertEquals(PList.empty(), pojo.getNames(defaultTestSettings()).getWarnings());
   }
 }

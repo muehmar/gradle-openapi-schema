@@ -293,3 +293,76 @@ components:
       properties:
         other:
           type: string
+
+    # A oneOf dto carries the private @Valid methods getOneOf() and getInvalidOneOf(), which are
+    # also the getters of the flattened properties 'oneOf' and 'invalidOneOf' of its member. The
+    # validation methods are never called by generated code, hence they are renamed.
+    OneOfValidationMethodCollision:
+      oneOf:
+        - $ref: '#/components/schemas/OneOfValidationMethodCollisionLeaf'
+
+    OneOfValidationMethodCollisionLeaf:
+      type: object
+      required:
+        - oneOf
+        - invalidOneOf
+      properties:
+        oneOf:
+          type: string
+          minLength: 2
+        invalidOneOf:
+          type: string
+
+    # The same for the anyOf counterparts getAnyOf() and getInvalidAnyOf().
+    AnyOfValidationMethodCollision:
+      anyOf:
+        - $ref: '#/components/schemas/AnyOfValidationMethodCollisionLeaf'
+
+    AnyOfValidationMethodCollisionLeaf:
+      type: object
+      required:
+        - anyOf
+        - invalidAnyOf
+      properties:
+        anyOf:
+          type: string
+          minLength: 2
+        invalidAnyOf:
+          type: string
+
+    # 'name' is a required additional property: its private validation method getNameAsObject()
+    # is also the api getter of the property 'nameAsObject', and its private internal getter
+    # getNameInternal() the api getter of 'nameInternal'.
+    RequiredAdditionalPropertyCollision:
+      type: object
+      required:
+        - name
+        - nameAsObject
+        - nameInternal
+      properties:
+        nameAsObject:
+          type: string
+        nameInternal:
+          type: string
+      additionalProperties:
+        type: string
+
+    # The required additional property 'item' is nullable and validated deep, hence it carries the
+    # private deep validation getter getItem_(), which is also the api getter of 'item_'.
+    RequiredAdditionalPropertyDeepValidationCollision:
+      type: object
+      required:
+        - item
+        - item_
+      properties:
+        item_:
+          type: string
+      additionalProperties:
+        type: object
+        nullable: true
+        required:
+          - value
+        properties:
+          value:
+            type: string
+            minLength: 2
