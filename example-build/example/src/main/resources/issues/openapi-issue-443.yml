@@ -1,0 +1,136 @@
+openapi: "3.0.0"
+
+info: { }
+
+paths: { }
+
+# Two properties generating the same api method let the generation fail (see #438), as the api of
+# a dto is never renamed. A propertyNameMapping in the build file gives one of them a different
+# Java name, while the JSON name stays the name in the specification.
+components:
+  schemas:
+
+    # Both properties yield getPropertyName(). 'PropertyName' is mapped to 'propertyNameUpper'.
+    Casing:
+      type: object
+      required:
+        - PropertyName
+      properties:
+        propertyName:
+          type: integer
+          format: int32
+        PropertyName:
+          type: string
+          maxLength: 5
+
+    # The property 'memberDto' yields getMemberDto(), which is also the getter of the allOf member
+    # 'Member'. 'memberDto' is mapped to 'memberValue'.
+    MemberCollision:
+      allOf:
+        - $ref: '#/components/schemas/Member'
+      required:
+        - memberDto
+      properties:
+        memberDto:
+          type: string
+
+    Member:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: string
+
+    # Composes 'Casing', which declares the mapped property: the composed dto contains both
+    # properties as well and inherits the mapped name from its member.
+    CasingComposition:
+      allOf:
+        - $ref: '#/components/schemas/Casing'
+        - $ref: '#/components/schemas/Extra'
+
+    Extra:
+      type: object
+      properties:
+        extra:
+          type: string
+
+    # The discriminator 'type' is mapped to 'kind' in every member dto.
+    Pet:
+      oneOf:
+        - $ref: '#/components/schemas/Cat'
+        - $ref: '#/components/schemas/Dog'
+      discriminator:
+        propertyName: type
+
+    Cat:
+      type: object
+      required:
+        - type
+        - name
+      properties:
+        type:
+          type: string
+        name:
+          type: string
+
+    Dog:
+      type: object
+      required:
+        - type
+        - barks
+      properties:
+        type:
+          type: string
+        barks:
+          type: boolean
+
+    # The allOf composition of 'Envelope' makes the property 'PropertyName' of the 'Sample' required,
+    # which is reached through the property 'sample' of 'EnvelopeBase'. A copy of 'Sample' is
+    # generated for it, i.e. the EnvelopeSampleDto, which inherits the mapping of 'PropertyName' to
+    # 'propertyNameUpper' from the 'SampleDto'.
+    Envelope:
+      allOf:
+        - $ref: '#/components/schemas/EnvelopeBase'
+        - type: object
+          properties:
+            sample:
+              type: object
+              required:
+                - PropertyName
+
+    EnvelopeBase:
+      type: object
+      properties:
+        sample:
+          $ref: '#/components/schemas/Sample'
+
+    Sample:
+      type: object
+      properties:
+        propertyName:
+          type: integer
+          format: int32
+        PropertyName:
+          type: string
+
+    # 'value' and 'Value' both yield setValue(String) in the builder and withValue(String). 'Value'
+    # is mapped to 'valueUpper', the required and nullable 'nullableRequired' to 'mandatory'. The
+    # readOnly 'id' lets the request and response dtos be generated, which inherit the mappings of
+    # 'FlagsDto'.
+    Flags:
+      type: object
+      required:
+        - nullableRequired
+      properties:
+        id:
+          type: string
+          readOnly: true
+        value:
+          type: string
+        Value:
+          type: string
+          nullable: true
+        nullableRequired:
+          type: string
+          nullable: true
