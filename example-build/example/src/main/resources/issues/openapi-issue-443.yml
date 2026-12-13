@@ -4,9 +4,9 @@ info: { }
 
 paths: { }
 
-# Two properties generating the same api method let the generation fail (see #438), as the api of
-# a dto is never renamed. A propertyNameMapping in the build file gives one of them a different
-# Java name, while the JSON name stays the name in the specification.
+# Two properties generating the same api method produce a dto which does not compile. A
+# propertyNameMapping in the build file gives one of them a different Java name, while the JSON
+# name stays the name in the specification.
 components:
   schemas:
 
