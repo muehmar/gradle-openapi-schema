@@ -27,6 +27,15 @@ public class Warning {
     return new Warning(WarningType.UNSUPPORTED_VALIDATION, message);
   }
 
+  public static Warning validationMethodRenamed(
+      JavaPojoName pojoName, JavaName originalName, JavaName renamedTo) {
+    final String message =
+        String.format(
+            "The validation method %s() of %s collides with another method of the dto and is renamed to %s(). The validation methods are configured not to be private (validationMethods.modifier), hence the rename changes the api of the dto. Rename the colliding property to keep the original method name.",
+            originalName, pojoName, renamedTo);
+    return new Warning(WarningType.NAME_COLLISION, message);
+  }
+
   public static Warning missingMappingConversion(ClassTypeMapping classTypeMapping) {
     final String message =
         String.format(

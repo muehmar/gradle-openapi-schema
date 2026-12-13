@@ -152,11 +152,14 @@ class InvalidCompositionDtoGetterGeneratorTest {
     final Generator<JavaObjectPojo, PojoSettings> generator =
         invalidCompositionDtoGetterGenerator();
 
+    // A dto in both compositions would generate its getter twice, hence distinct members.
     final JavaOneOfComposition oneOfComposition =
         JavaOneOfComposition.fromPojos(NonEmptyList.of(sampleObjectPojo1(), sampleObjectPojo2()));
     final Writer writer =
         generator.generate(
-            JavaPojos.anyOfPojo(sampleObjectPojo1(), sampleObjectPojo2())
+            JavaPojos.anyOfPojo(
+                    JavaPojos.allNecessityAndNullabilityVariants(),
+                    JavaPojos.illegalIdentifierPojo())
                 .withOneOfComposition(Optional.of(oneOfComposition)),
             defaultTestSettings(),
             javaWriter());

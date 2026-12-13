@@ -3,10 +3,10 @@ javax.validation.constraints.NotNull
 
 @NotNull
 public Object getProp1() {
-  return getProp1Internal();
+  return internalProp1();
 }
 
-private Object getProp1Internal() {
+private Object internalProp1() {
   return additionalProperties.get("prop1");
 }
 
@@ -18,11 +18,11 @@ javax.validation.constraints.AssertTrue
 javax.validation.constraints.NotNull
 
 public Color getProp1() {
-  final String value = getProp1Internal();
+  final String value = internalProp1();
   return value != null ? Color.fromValue(value) : null;
 }
 
-private String getProp1Internal() {
+private String internalProp1() {
   return (additionalProperties.get("prop1") instanceof String ? (String) additionalProperties.get("prop1") : null);
 }
 
@@ -46,11 +46,11 @@ javax.validation.constraints.AssertTrue
 javax.validation.constraints.NotNull
 
 public CustomAdmin getProp1() {
-  final AdminDto value = getProp1Internal();
+  final AdminDto value = internalProp1();
   return value != null ? CustomAdmin.fromDto(value) : null;
 }
 
-private AdminDto getProp1Internal() {
+private AdminDto internalProp1() {
   return (additionalProperties.get("prop1") instanceof AdminDto ? (AdminDto) additionalProperties.get("prop1") : null);
 }
 
@@ -61,7 +61,7 @@ private Object getProp1AsObject() {
 
 @Valid
 private AdminDto getProp1_() {
-  return getProp1Internal();
+  return internalProp1();
 }
 
 @AssertTrue(message = "Value is not an instance of AdminDto")
@@ -78,11 +78,11 @@ javax.validation.constraints.AssertTrue
 javax.validation.constraints.NotNull
 
 public CustomString getProp1() {
-  final String value = getProp1Internal();
+  final String value = internalProp1();
   return value != null ? CustomString.fromString(value) : null;
 }
 
-private String getProp1Internal() {
+private String internalProp1() {
   return (additionalProperties.get("prop1") instanceof String ? (String) additionalProperties.get("prop1") : null);
 }
 
@@ -104,10 +104,10 @@ java.util.Optional
 javax.validation.constraints.AssertTrue
 
 public Optional<Object> getProp1() {
-  return Optional.ofNullable(getProp1Internal());
+  return Optional.ofNullable(internalProp1());
 }
 
-private Object getProp1Internal() {
+private Object internalProp1() {
   return additionalProperties.get("prop1");
 }
 
@@ -124,11 +124,11 @@ java.util.Optional
 javax.validation.constraints.AssertTrue
 
 public Optional<Color> getProp1() {
-  return Optional.ofNullable(getProp1Internal())
+  return Optional.ofNullable(internalProp1())
       .map(value -> Color.fromValue(value));
 }
 
-private String getProp1Internal() {
+private String internalProp1() {
   return (additionalProperties.get("prop1") instanceof String ? (String) additionalProperties.get("prop1") : null);
 }
 
@@ -151,11 +151,11 @@ java.util.Optional
 javax.validation.constraints.AssertTrue
 
 public Optional<CustomString> getProp1() {
-  return Optional.ofNullable(getProp1Internal())
+  return Optional.ofNullable(internalProp1())
       .map(value -> CustomString.fromString(value));
 }
 
-private String getProp1Internal() {
+private String internalProp1() {
   return (additionalProperties.get("prop1") instanceof String ? (String) additionalProperties.get("prop1") : null);
 }
 
@@ -178,10 +178,10 @@ javax.validation.Valid
 javax.validation.constraints.AssertTrue
 
 public Optional<UserDto> getProp1() {
-  return Optional.ofNullable(getProp1Internal());
+  return Optional.ofNullable(internalProp1());
 }
 
-private UserDto getProp1Internal() {
+private UserDto internalProp1() {
   return (additionalProperties.get("prop1") instanceof UserDto ? (UserDto) additionalProperties.get("prop1") : null);
 }
 
@@ -192,7 +192,7 @@ private boolean isProp1Present() {
 
 @Valid
 private UserDto getProp1_() {
-  return getProp1Internal();
+  return internalProp1();
 }
 
 @AssertTrue(message = "Value is not an instance of UserDto")
@@ -209,10 +209,10 @@ java.util.Optional
 javax.validation.constraints.AssertTrue
 
 public Optional<List<String>> getProp1() {
-  return Optional.ofNullable(getProp1Internal());
+  return Optional.ofNullable(internalProp1());
 }
 
-private List<String> getProp1Internal() {
+private List<String> internalProp1() {
   return (additionalProperties.get("prop1") instanceof List ? (List<String>) additionalProperties.get("prop1") : null);
 }
 
@@ -234,10 +234,10 @@ java.util.Optional
 javax.validation.constraints.AssertTrue
 
 public Optional<String> getProp1() {
-  return Optional.ofNullable(getProp1Internal());
+  return Optional.ofNullable(internalProp1());
 }
 
-private String getProp1Internal() {
+private String internalProp1() {
   return (additionalProperties.get("prop1") instanceof String ? (String) additionalProperties.get("prop1") : null);
 }
 
@@ -261,10 +261,10 @@ javax.validation.constraints.NotNull
 
 @Valid
 public AdminDto getProp1() {
-  return getProp1Internal();
+  return internalProp1();
 }
 
-private AdminDto getProp1Internal() {
+private AdminDto internalProp1() {
   return (additionalProperties.get("prop1") instanceof AdminDto ? (AdminDto) additionalProperties.get("prop1") : null);
 }
 
@@ -288,10 +288,10 @@ javax.validation.constraints.NotNull
 
 @Valid
 public AdminDto getProp1() {
-  return getProp1Internal();
+  return internalProp1();
 }
 
-private AdminDto getProp1Internal() {
+private AdminDto internalProp1() {
   return (additionalProperties.get("prop1") instanceof AdminDto ? (AdminDto) additionalProperties.get("prop1") : null);
 }
 
@@ -323,10 +323,10 @@ javax.validation.constraints.AssertTrue
 javax.validation.constraints.NotNull
 
 public String getProp1() {
-  return getProp1Internal();
+  return internalProp1();
 }
 
-private String getProp1Internal() {
+private String internalProp1() {
   return (additionalProperties.get("prop1") instanceof String ? (String) additionalProperties.get("prop1") : null);
 }
 

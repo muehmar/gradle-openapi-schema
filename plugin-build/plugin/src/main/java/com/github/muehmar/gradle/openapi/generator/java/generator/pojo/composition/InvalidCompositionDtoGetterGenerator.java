@@ -6,7 +6,6 @@ import static com.github.muehmar.gradle.openapi.generator.java.model.composition
 import static com.github.muehmar.gradle.openapi.generator.java.model.composition.DiscriminatableJavaComposition.Type.ONE_OF;
 import static com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames.Composition.asConversionMethodName;
 import static com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames.Composition.getCompositionValidCountMethodName;
-import static com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames.Composition.getInvalidCompositionMethodName;
 import static com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames.Composition.isValidAgainstTheCorrectSchemaMethodName;
 import static com.github.muehmar.gradle.openapi.util.Booleans.not;
 import static io.github.muehmar.codegenerator.Generator.constant;
@@ -43,7 +42,12 @@ public class InvalidCompositionDtoGetterGenerator {
             .noGenericTypes()
             .returnType("Map<String, Object>")
             .methodName(
-                container -> getInvalidCompositionMethodName(container.getType()).asString())
+                (container, settings) ->
+                    container
+                        .getParentPojo()
+                        .getNames(settings)
+                        .invalidCompositionGetter(container.getType())
+                        .asString())
             .noArguments()
             .doesNotThrow()
             .content(invalidCompositionDtoGetterContent())

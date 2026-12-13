@@ -2,7 +2,6 @@ package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.composit
 
 import static com.github.muehmar.gradle.openapi.generator.java.model.composition.DiscriminatableJavaComposition.Type.ONE_OF;
 import static com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames.Composition.foldCompositionMethodName;
-import static com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames.Composition.getCompositionMethodName;
 import static com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames.Composition.getValidCountMethodName;
 import static io.github.muehmar.codegenerator.Generator.constant;
 
@@ -11,6 +10,7 @@ import com.github.muehmar.gradle.openapi.generator.java.generator.shared.Setting
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.validation.ValidationAnnotationGenerator;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.DiscriminatableJavaComposition;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
+import com.github.muehmar.gradle.openapi.generator.java.model.pojo.PojoNames;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
 import io.github.muehmar.codegenerator.java.MethodGen;
@@ -23,18 +23,24 @@ import io.github.muehmar.codegenerator.java.MethodGenBuilder;
 public class FoldValidationGenerator {
   private FoldValidationGenerator() {}
 
+  /** The {@code @Valid} getter of each composition, named as resolved for the pojo. */
   public static Generator<JavaObjectPojo, PojoSettings> foldValidationGenerator() {
-    return Generator.<JavaObjectPojo, PojoSettings>emptyGen()
-        .appendList(annotatedMethod(), JavaObjectPojo::getDiscriminatableCompositions);
+    return (pojo, settings, writer) ->
+        Generator.<JavaObjectPojo, PojoSettings>emptyGen()
+            .appendList(
+                annotatedMethod(pojo.getNames(settings)),
+                JavaObjectPojo::getDiscriminatableCompositions)
+            .generate(pojo, settings, writer);
   }
 
-  private static Generator<DiscriminatableJavaComposition, PojoSettings> annotatedMethod() {
+  private static Generator<DiscriminatableJavaComposition, PojoSettings> annotatedMethod(
+      PojoNames names) {
     final MethodGen<DiscriminatableJavaComposition, PojoSettings> method =
         MethodGenBuilder.<DiscriminatableJavaComposition, PojoSettings>create()
             .modifiers(SettingsFunctions::validationMethodModifiers)
             .noGenericTypes()
             .returnType("Object")
-            .methodName(comp -> getCompositionMethodName(comp.getType()).asString())
+            .methodName(comp -> names.compositionGetter(comp.getType()).asString())
             .noArguments()
             .doesNotThrow()
             .content(methodContent2())

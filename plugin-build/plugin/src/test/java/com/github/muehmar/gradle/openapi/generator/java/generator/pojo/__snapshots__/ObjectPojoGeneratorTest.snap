@@ -14837,10 +14837,10 @@ public class ObjectPojo1Dto {
   }
 
   public String getName() {
-    return getNameInternal();
+    return internalName();
   }
 
-  private String getNameInternal() {
+  private String internalName() {
     return (additionalProperties.get("name") instanceof String ? (String) additionalProperties.get("name") : null);
   }
 
@@ -14949,7 +14949,7 @@ public class ObjectPojo1Dto {
     }
 
     private boolean isNameValid() {
-      return getNameInternal() != null;
+      return internalName() != null;
     }
 
     private boolean isAdditionalPropertiesValid() {

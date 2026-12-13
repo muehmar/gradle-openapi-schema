@@ -21,6 +21,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaRequiredAdditionalProperty;
+import com.github.muehmar.gradle.openapi.generator.java.model.pojo.PojoNames;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
 import io.github.muehmar.codegenerator.java.MethodGenBuilder;
@@ -36,14 +37,15 @@ public class RequiredAdditionalPropertiesGetter {
     return (pojo, settings, writer) ->
         Generator.<JavaObjectPojo, PojoSettings>emptyGen()
             .appendList(
-                annotatedGetter(pojo.getAdditionalProperties().getFieldName()),
+                annotatedGetter(
+                    pojo.getAdditionalProperties().getFieldName(), pojo.getNames(settings)),
                 JavaObjectPojo::getRequiredAdditionalProperties,
                 newLine())
             .generate(pojo, settings, writer);
   }
 
   private static Generator<JavaRequiredAdditionalProperty, PojoSettings> annotatedGetter(
-      JavaName mapField) {
+      JavaName mapField, PojoNames names) {
     return Generator.<JavaRequiredAdditionalProperty, PojoSettings>emptyGen()
         .append(
             Generator.<JavaRequiredAdditionalProperty, PojoSettings>emptyGen()
@@ -57,11 +59,11 @@ public class RequiredAdditionalPropertiesGetter {
         .appendSingleBlankLine()
         .append(internalValueGetter(mapField))
         .appendSingleBlankLine()
-        .append(notNullValidationGetterForSpecificType(mapField))
+        .append(notNullValidationGetterForSpecificType(mapField, names))
         .appendSingleBlankLine()
         .append(presenceValidationGetterForNullableType(mapField))
         .appendSingleBlankLine()
-        .append(deepValidationGetter())
+        .append(deepValidationGetter(names))
         .appendSingleBlankLine()
         .append(correctTypeValidationGetterForSpecificType(mapField));
   }
@@ -225,7 +227,8 @@ public class RequiredAdditionalPropertiesGetter {
    * whenever the {@code @Valid} annotation cannot be placed on the public getter, see {@link
    * #validAnnotationOnPublicGetter}.
    */
-  private static Generator<JavaRequiredAdditionalProperty, PojoSettings> deepValidationGetter() {
+  private static Generator<JavaRequiredAdditionalProperty, PojoSettings> deepValidationGetter(
+      PojoNames names) {
     return DeprecatedMethodGenerator
         .<JavaRequiredAdditionalProperty>deprecatedJavaDocAndAnnotationForValidationMethod()
         .append(validAnnotationForType(), JavaRequiredAdditionalProperty::getJavaType)
@@ -235,11 +238,7 @@ public class RequiredAdditionalPropertiesGetter {
                 .noGenericTypes()
                 .returnType(prop -> prop.getJavaType().getParameterizedClassName().asString())
                 .methodName(
-                    (prop, settings) ->
-                        String.format(
-                            "get%s%s",
-                            prop.getName().startUpperCase(),
-                            settings.getValidationMethods().getGetterSuffix()))
+                    (prop, settings) -> names.deepValidationGetter(prop, settings).asString())
                 .noArguments()
                 .doesNotThrow()
                 .content((prop, s, w) -> w.println("return %s;", internalValueGetterCall(prop)))
@@ -251,7 +250,7 @@ public class RequiredAdditionalPropertiesGetter {
   }
 
   private static Generator<JavaRequiredAdditionalProperty, PojoSettings>
-      notNullValidationGetterForSpecificType(JavaName mapField) {
+      notNullValidationGetterForSpecificType(JavaName mapField, PojoNames names) {
     return DeprecatedMethodGenerator
         .<JavaRequiredAdditionalProperty>deprecatedJavaDocAndAnnotationForValidationMethod()
         .append(notNullAnnotation())
@@ -260,7 +259,7 @@ public class RequiredAdditionalPropertiesGetter {
                 .modifiers(SettingsFunctions::validationMethodModifiers)
                 .noGenericTypes()
                 .returnType("Object")
-                .methodName(prop -> String.format("get%sAsObject", prop.getName().startUpperCase()))
+                .methodName(prop -> names.asObjectGetter(prop).asString())
                 .noArguments()
                 .doesNotThrow()
                 .content(

@@ -3,15 +3,18 @@ package com.github.muehmar.gradle.openapi.generator.java.model.pojo;
 import ch.bluecare.commons.data.NonEmptyList;
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.exception.OpenApiGeneratorException;
+import com.github.muehmar.gradle.openapi.generator.java.model.composition.DiscriminatableJavaComposition;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaAllOfComposition;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.FieldNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.MemberNameScope;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.MethodNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.MethodSignature;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.QualifiedClassName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.QualifiedClassNames;
+import com.github.muehmar.gradle.openapi.generator.settings.JavaModifier;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import com.github.muehmar.gradle.openapi.warnings.Warning;
 import java.util.Comparator;
@@ -31,18 +34,21 @@ import lombok.Value;
  *
  * <ol>
  *   <li><b>Contract names</b> - the api getters, the withers, the builder setters, the getters and
- *       setters of the required additional properties, the getters of the allOf members and the
- *       builder methods setting a composed dto - are referenced from outside the class and are
- *       therefore never renamed. Two contract methods with the same signature let the resolution
- *       fail, equally named ones with different parameter types are legal overloads.
+ *       setters of the required additional properties, the getters of the allOf, oneOf and anyOf
+ *       members and the builder methods setting a composed dto - are referenced from outside the
+ *       class and are therefore never renamed. Two contract methods with the same signature let the
+ *       resolution fail, equally named ones with different parameter types are legal overloads.
  *   <li><b>Public framework methods</b> - {@code getPropertyCount()} - avoid the contract names. A
  *       rename changes the api of the dto, hence it is reported as a warning.
  *   <li><b>Fields</b>, shared by the dto and its builder, see {@link FieldNames}.
- *   <li><b>Anchors and private methods</b> avoid all of the above and each other, resolved one
+ *   <li><b>Anchors and validation methods</b> avoid all of the above and each other, resolved one
  *       after the other within the class declaring them: in the dto the json getter and then the
- *       validation getter of each property followed by the private getter of the additional
- *       properties, in the builder the json setter of each property and in the validator the method
- *       validating the additional properties.
+ *       validation getter of each property, followed by the {@code @Valid} getter of the additional
+ *       properties, the {@code @Valid} getters of the oneOf and anyOf compositions and the
+ *       validation methods of the required additional properties; in the builder the json setter of
+ *       each property and in the validator the method validating the additional properties. The
+ *       validation methods are private unless configured otherwise, in which case a rename changes
+ *       the api of the dto and is reported as a warning too.
  * </ol>
  *
  * <p>The plain name is always tried first, so a schema without a collision keeps its names.
@@ -81,7 +87,26 @@ public class PojoNames {
   @Getter(AccessLevel.NONE)
   Map<String, JavaName> jsonSetters;
 
-  /** The renames of public framework methods, which change the api of the dto. */
+  /** The {@code @Valid} getters {@code getOneOf()} and {@code getAnyOf()}. */
+  @Getter(AccessLevel.NONE)
+  Map<DiscriminatableJavaComposition.Type, JavaName> compositionGetters;
+
+  /** The {@code @Valid} getters {@code getInvalidOneOf()} and {@code getInvalidAnyOf()}. */
+  @Getter(AccessLevel.NONE)
+  Map<DiscriminatableJavaComposition.Type, JavaName> invalidCompositionGetters;
+
+  /** The {@code get<Name>AsObject()} validation methods of the required additional properties. */
+  @Getter(AccessLevel.NONE)
+  Map<String, JavaName> asObjectGetters;
+
+  /** The deep validation getters of the required additional properties. */
+  @Getter(AccessLevel.NONE)
+  Map<String, JavaName> deepValidationGetters;
+
+  /**
+   * The renames which change the api of the dto: of a public framework method, or of a validation
+   * method if the validation methods are not private.
+   */
   PList<Warning> warnings;
 
   /**
@@ -126,8 +151,11 @@ public class PojoNames {
                     .map(JavaRequiredAdditionalProperty::getName));
 
     return resolveAnchors(
+        Optional.of(pojo.getJavaPojoName()),
         pojo.getFieldNames(),
         members,
+        pojo.getDiscriminatableCompositions().map(DiscriminatableJavaComposition::getType),
+        pojo.getRequiredAdditionalProperties(),
         dtoContracts.map(ContractMethod::getName).add(propertyCount),
         propertyCount,
         validatorTakenNames,
@@ -142,8 +170,11 @@ public class PojoNames {
   public static PojoNames ofSingleMember(JavaPojoMember member, PojoSettings settings) {
     final PList<JavaPojoMember> members = PList.single(member);
     return resolveAnchors(
+        Optional.empty(),
         FieldNames.empty(),
         members,
+        PList.empty(),
+        PList.empty(),
         members.flatMap(m -> m.getContractGetters(settings).map(MethodSignature::getName)),
         MethodNames.Framework.propertyCount(),
         members.map(JavaPojoMember::getName),
@@ -152,8 +183,11 @@ public class PojoNames {
   }
 
   private static PojoNames resolveAnchors(
+      Optional<JavaPojoName> pojoName,
       FieldNames fieldNames,
       PList<JavaPojoMember> members,
+      PList<DiscriminatableJavaComposition.Type> compositionTypes,
+      PList<JavaRequiredAdditionalProperty> requiredAdditionalProperties,
       PList<JavaName> takenDtoNames,
       JavaName propertyCount,
       PList<JavaName> validatorTakenNames,
@@ -175,8 +209,38 @@ public class PojoNames {
       jsonGetters.putIfAbsent(member.getName().asString(), jsonGetter);
       validationGetters.putIfAbsent(member.getName().asString(), validationGetter);
     }
+    final ValidationMethodResolver validationMethods =
+        new ValidationMethodResolver(dtoScope, pojoName, settings);
+    for (JavaPojoMember member : members.distinct(m -> m.getName().asString())) {
+      if (member.hasFixedValidationGetterName(settings)) {
+        continue;
+      }
+      validationMethods.reportRename(
+          member.getValidationGetterName(settings),
+          validationGetters.get(member.getName().asString()));
+    }
     final JavaName additionalPropertiesGetter =
-        dtoScope.resolveWithCounter(ADDITIONAL_PROPERTIES_GETTER);
+        validationMethods.resolve(ADDITIONAL_PROPERTIES_GETTER);
+    final Map<DiscriminatableJavaComposition.Type, JavaName> compositionGetters = new HashMap<>();
+    final Map<DiscriminatableJavaComposition.Type, JavaName> invalidCompositionGetters =
+        new HashMap<>();
+    for (DiscriminatableJavaComposition.Type type : compositionTypes) {
+      compositionGetters.put(
+          type, validationMethods.resolve(MethodNames.Composition.getCompositionMethodName(type)));
+      invalidCompositionGetters.put(
+          type,
+          validationMethods.resolve(MethodNames.Composition.getInvalidCompositionMethodName(type)));
+    }
+    final Map<String, JavaName> asObjectGetters = new HashMap<>();
+    final Map<String, JavaName> deepValidationGetters = new HashMap<>();
+    for (JavaRequiredAdditionalProperty property : requiredAdditionalProperties) {
+      asObjectGetters.putIfAbsent(
+          property.getName().asString(),
+          validationMethods.resolve(property.getAsObjectGetterName()));
+      deepValidationGetters.putIfAbsent(
+          property.getName().asString(),
+          validationMethods.resolve(property.getDeepValidationGetterName(settings)));
+    }
 
     MemberNameScope builderScope =
         MemberNameScope.ofTakenNames(
@@ -204,7 +268,53 @@ public class PojoNames {
         jsonGetters,
         validationGetters,
         jsonSetters,
-        warnings);
+        compositionGetters,
+        invalidCompositionGetters,
+        asObjectGetters,
+        deepValidationGetters,
+        warnings.concat(validationMethods.getWarnings()));
+  }
+
+  /**
+   * Resolves the validation methods of the dto one after the other, each avoiding the names taken
+   * before it. A validation method is private unless configured otherwise: then a rename changes
+   * the api of the dto and is reported.
+   */
+  private static class ValidationMethodResolver {
+    private MemberNameScope scope;
+    private final Optional<JavaPojoName> pojoName;
+    private final boolean reportRenames;
+    private PList<Warning> warnings = PList.empty();
+
+    private ValidationMethodResolver(
+        MemberNameScope scope, Optional<JavaPojoName> pojoName, PojoSettings settings) {
+      this.scope = scope;
+      this.pojoName = pojoName;
+      this.reportRenames = settings.getValidationMethods().getModifier() != JavaModifier.PRIVATE;
+    }
+
+    private JavaName resolve(JavaName plainName) {
+      final JavaName name = scope.resolveWithCounter(plainName);
+      scope = scope.add(PList.single(name));
+      reportRename(plainName, name);
+      return name;
+    }
+
+    private void reportRename(JavaName plainName, JavaName name) {
+      if (reportRenames && not(name.equals(plainName))) {
+        pojoName.ifPresent(
+            pojo ->
+                warnings = warnings.add(Warning.validationMethodRenamed(pojo, plainName, name)));
+      }
+    }
+
+    private PList<Warning> getWarnings() {
+      return warnings;
+    }
+
+    private static boolean not(boolean value) {
+      return !value;
+    }
   }
 
   /**
@@ -246,13 +356,35 @@ public class PojoNames {
                         String.format(
                             "the getter of the allOf member %s", allOfPojo.getClassName()),
                         Kind.GETTER));
+    final PList<ContractMethod> oneOfAndAnyOfGetters =
+        pojo.getDiscriminatableCompositions()
+            .flatMap(
+                composition ->
+                    composition
+                        .getPojos()
+                        .toPList()
+                        .map(
+                            memberPojo ->
+                                new ContractMethod(
+                                    MethodSignature.noArguments(
+                                        memberPojo.getClassName().prefix("get")),
+                                    Optional.empty(),
+                                    String.format(
+                                        "the getter of the %s member %s",
+                                        composition.getType().getName().startLowerCase(),
+                                        memberPojo.getClassName()),
+                                    Kind.GETTER)));
     final PList<ContractMethod> requiredAdditionalPropertyGetters =
         pojo.getRequiredAdditionalProperties()
             .map(
                 property ->
                     ContractMethod.ofRequiredAdditionalProperty(
                         property.getContractGetter(), property, Kind.GETTER));
-    return getters.concat(withers).concat(allOfGetters).concat(requiredAdditionalPropertyGetters);
+    return getters
+        .concat(withers)
+        .concat(allOfGetters)
+        .concat(oneOfAndAnyOfGetters)
+        .concat(requiredAdditionalPropertyGetters);
   }
 
   /**
@@ -400,6 +532,27 @@ public class PojoNames {
 
   public JavaName jsonSetter(JavaPojoMember member, PojoSettings settings) {
     return lookup(jsonSetters, member, member.getJsonSetterName(settings));
+  }
+
+  public JavaName compositionGetter(DiscriminatableJavaComposition.Type type) {
+    return Optional.ofNullable(compositionGetters.get(type))
+        .orElseGet(() -> MethodNames.Composition.getCompositionMethodName(type));
+  }
+
+  public JavaName invalidCompositionGetter(DiscriminatableJavaComposition.Type type) {
+    return Optional.ofNullable(invalidCompositionGetters.get(type))
+        .orElseGet(() -> MethodNames.Composition.getInvalidCompositionMethodName(type));
+  }
+
+  public JavaName asObjectGetter(JavaRequiredAdditionalProperty property) {
+    return Optional.ofNullable(asObjectGetters.get(property.getName().asString()))
+        .orElseGet(property::getAsObjectGetterName);
+  }
+
+  public JavaName deepValidationGetter(
+      JavaRequiredAdditionalProperty property, PojoSettings settings) {
+    return Optional.ofNullable(deepValidationGetters.get(property.getName().asString()))
+        .orElseGet(() -> property.getDeepValidationGetterName(settings));
   }
 
   private static JavaName lookup(

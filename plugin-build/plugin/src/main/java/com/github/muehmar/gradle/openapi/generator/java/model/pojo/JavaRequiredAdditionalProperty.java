@@ -47,6 +47,24 @@ public class JavaRequiredAdditionalProperty {
   }
 
   /**
+   * The plain name of the private validation method checking the presence of a property of a
+   * specific type, {@code get<Name>AsObject()}. Renamed on a collision, see {@code PojoNames}.
+   */
+  public JavaName getAsObjectGetterName() {
+    return name.startUpperCase().prefix("get").append("AsObject");
+  }
+
+  /**
+   * The plain name of the private getter validating the property deep, {@code get<Name><suffix>()}.
+   * Renamed on a collision, see {@code PojoNames}.
+   */
+  public JavaName getDeepValidationGetterName(PojoSettings settings) {
+    return name.startUpperCase()
+        .prefix("get")
+        .append(settings.getValidationMethods().getGetterSuffix());
+  }
+
+  /**
    * The setters of the property in the builder, overloaded with one taking an {@code Optional} if
    * the property is nullable.
    */

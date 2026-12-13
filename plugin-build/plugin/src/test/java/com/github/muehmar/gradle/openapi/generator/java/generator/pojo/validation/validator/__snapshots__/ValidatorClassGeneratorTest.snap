@@ -167,9 +167,9 @@ private class Validator {
   }
 
   private boolean isReqApValid() {
-    if(getReqApInternal() != null) {
-      return 3 <= getReqApInternal().length()
-          && getReqApInternal().length() <= 8;
+    if(internalReqAp() != null) {
+      return 3 <= internalReqAp().length()
+          && internalReqAp().length() <= 8;
     }
 
     return additionalProperties.containsKey("reqAp") && additionalProperties.get("reqAp") == null;
@@ -856,8 +856,8 @@ private class Validator {
   }
 
   private boolean isReqApValid() {
-    if(getReqApInternal() != null) {
-      return getReqApInternal().isValid();
+    if(internalReqAp() != null) {
+      return internalReqAp().isValid();
     }
 
     return additionalProperties.containsKey("reqAp") && additionalProperties.get("reqAp") == null;
@@ -915,7 +915,7 @@ private class Validator {
   }
 
   private boolean isReqApValid() {
-    return getReqApInternal() != null;
+    return internalReqAp() != null;
   }
 
   private boolean isAdditionalPropertiesValid() {
@@ -970,7 +970,7 @@ private class Validator {
   }
 
   private boolean isReqApValid() {
-    return additionalProperties.containsKey("reqAp") && (additionalProperties.get("reqAp") == null || getReqApInternal() != null);
+    return additionalProperties.containsKey("reqAp") && (additionalProperties.get("reqAp") == null || internalReqAp() != null);
   }
 
   private boolean isAdditionalPropertiesValid() {

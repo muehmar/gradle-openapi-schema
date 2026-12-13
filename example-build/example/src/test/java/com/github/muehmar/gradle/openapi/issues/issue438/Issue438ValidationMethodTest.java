@@ -27,8 +27,7 @@ class Issue438ValidationMethodTest {
 
     assertTrue(dto.isValid());
     assertEquals(Set.of(), validate(dto));
-    assertEquals(
-        "{\"invalidOneOf\":\"c\",\"oneOf\":\"ab\"}", MAPPER.writeValueAsString(dto));
+    assertEquals("{\"invalidOneOf\":\"c\",\"oneOf\":\"ab\"}", MAPPER.writeValueAsString(dto));
   }
 
   @Test
@@ -38,7 +37,12 @@ class Issue438ValidationMethodTest {
             "{\"oneOf\":\"a\",\"invalidOneOf\":\"c\"}", OneOfValidationMethodCollisionDto.class);
 
     assertFalse(dto.isValid());
-    assertEquals(Set.of("invalidOneOf1[OneOfValidationMethodCollisionLeaf].oneOf_"), paths(dto));
+    // The member is reported through the renamed getInvalidOneOf1().
+    assertEquals(
+        Set.of(
+            "validAgainstNoOneOfSchema",
+            "invalidOneOf1[OneOfValidationMethodCollisionLeaf].oneOf_"),
+        paths(dto));
   }
 
   @Test
@@ -58,7 +62,12 @@ class Issue438ValidationMethodTest {
             "{\"anyOf\":\"a\",\"invalidAnyOf\":\"c\"}", AnyOfValidationMethodCollisionDto.class);
 
     assertFalse(dto.isValid());
-    assertEquals(Set.of("invalidAnyOf1[AnyOfValidationMethodCollisionLeaf].anyOf_"), paths(dto));
+    // The member is reported through the renamed getInvalidAnyOf1().
+    assertEquals(
+        Set.of(
+            "validAgainstNoAnyOfSchema",
+            "invalidAnyOf1[AnyOfValidationMethodCollisionLeaf].anyOf_"),
+        paths(dto));
   }
 
   @Test
@@ -98,7 +107,9 @@ class Issue438ValidationMethodTest {
 
     assertEquals("x", dto.getItem_());
     assertFalse(dto.isValid());
-    assertEquals(Set.of("item_1.value_"), paths(dto));
+    // Reported through the renamed deep validation getter getItem_1() and, like every additional
+    // property, through the @Valid getter of the additional properties.
+    assertEquals(Set.of("item_1.value_", "additionalProperties_[item].value_"), paths(dto));
   }
 
   @Test

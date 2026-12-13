@@ -571,4 +571,43 @@ class MemberNameCollisionTest {
 
     assertEquals(PList.empty(), pojo.getNames(defaultTestSettings()).getWarnings());
   }
+
+  @Test
+  @SnapshotName("compositionValidationMethodsCollidingWithProperties")
+  void generatePojo_when_propertiesNamedAfterTheValidationGettersOfAOneOf_then_gettersRenamed() {
+    final ObjectPojoGenerator generator = new ObjectPojoGenerator();
+
+    // getOneOf() and getInvalidOneOf() of the oneOf dto are the getters of the flattened
+    // properties of its member too. The validation getters are renamed with a counter.
+    final JavaObjectPojo leaf =
+        objectPojo(requiredStringNamed("oneOf"), requiredStringNamed("invalidOneOf"))
+            .withName(JavaPojoNames.fromNameAndSuffix("Leaf", "Dto"));
+
+    final String content =
+        generator
+            .generate(JavaPojos.oneOfPojo(leaf), defaultTestSettings(), javaWriter())
+            .asString();
+
+    expect.toMatchSnapshot(content);
+  }
+
+  @Test
+  @SnapshotName("requiredAdditionalPropertyValidationMethodsCollidingWithProperties")
+  void generatePojo_when_propertiesNamedAfterMethodsOfARequiredAdditionalProperty_then_resolved() {
+    final ObjectPojoGenerator generator = new ObjectPojoGenerator();
+
+    // The validation method getNameAsObject() of the required additional property 'name' is the
+    // api getter of 'nameAsObject' too and is renamed. Its internal getter internalName() carries
+    // no prefix a property produces and does not collide with the api getter of 'nameInternal'.
+    final JavaObjectPojo pojo =
+        objectPojo(requiredStringNamed("nameAsObject"), requiredStringNamed("nameInternal"))
+            .withRequiredAdditionalProperties(
+                PList.single(
+                    JavaRequiredAdditionalProperty.fromNameAndType(
+                        Name.ofString("name"), JavaTypes.stringType())));
+
+    final String content = generator.generate(pojo, defaultTestSettings(), javaWriter()).asString();
+
+    expect.toMatchSnapshot(content);
+  }
 }

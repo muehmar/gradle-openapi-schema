@@ -17,8 +17,8 @@ private Map<String, Object> getInvalidOneOf() {
 private Map<String, Object> getInvalidAnyOf() {
   final Map<String, Object> dtos = new HashMap<>();
   if(anyOfValidCount() == 0) {
-    dtos.put("SampleObjectPojo1", asSampleObjectPojo1Dto());
-    dtos.put("SampleObjectPojo2", asSampleObjectPojo2Dto());
+    dtos.put("NecessityAndNullability", asNecessityAndNullabilityDto());
+    dtos.put("Illegal?Identifier", asIllegal_IdentifierDto());
   }
   return dtos;
 }

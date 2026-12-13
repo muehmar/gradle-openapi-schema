@@ -35,11 +35,13 @@ public class MethodNames {
     /**
      * Name of the generated private getter reading the internal value of the required additional
      * property from the properties map. The public getter converts this value to the api type,
-     * while all validation runs directly against it.
+     * while all validation runs directly against it. It carries no constraint, hence it needs no
+     * {@code get} prefix: without one no property can reach it, see {@code
+     * doc/115_name_collisions.md}.
      */
     public static JavaName internalValueGetterName(
         JavaRequiredAdditionalProperty additionalProperty) {
-      return additionalProperty.getName().startUpperCase().prefix("get").append("Internal");
+      return additionalProperty.getName().startUpperCase().prefix("internal");
     }
   }
 
