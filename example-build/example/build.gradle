@@ -149,7 +149,8 @@ def propertyNameMappings = [
                 [dtoName: "CatDto", propertyName: "type", javaName: "kind"],
                 [dtoName: "DogDto", propertyName: "type", javaName: "kind"],
                 [dtoName: "FlagsDto", propertyName: "Value", javaName: "valueUpper"],
-                [dtoName: "FlagsDto", propertyName: "nullableRequired", javaName: "mandatory"]
+                [dtoName: "FlagsDto", propertyName: "nullableRequired", javaName: "mandatory"],
+                [dtoName: "StatusDto", propertyName: "Status", javaName: "statusList"]
         ]
 ]
 

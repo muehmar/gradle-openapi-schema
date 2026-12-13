@@ -53,6 +53,7 @@ import java.util.Optional;
 import java.util.function.Function;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+import lombok.Value;
 import lombok.With;
 
 @PojoBuilder(packagePrivateBuilder = true)
@@ -102,6 +103,8 @@ public class JavaObjectPojo implements JavaPojo {
         name, members, allOfComposition, oneOfComposition, anyOfComposition);
     assertDiscriminatorPropertiesAreNotMappedWithoutConversion(
         name, oneOfComposition, anyOfComposition);
+    assertPropertiesHaveTheSameJavaName(
+        name, members, allOfComposition, oneOfComposition, anyOfComposition);
   }
 
   /**
@@ -191,6 +194,75 @@ public class JavaObjectPojo implements JavaPojo {
     }
   }
 
+  /**
+   * A property ends up as a single member of a dto, even if the dto and several of the schemas it
+   * is composed of declare it. The declarations are merged into the first one, which keeps its Java
+   * name, hence a property mapped to another Java name in only some of the declarations would
+   * silently lose the mapping or change the api of the other declarations. A member of a composed
+   * schema is attributed to the dto declaring it, which may be nested in further compositions.
+   */
+  private static void assertPropertiesHaveTheSameJavaName(
+      JavaPojoName name,
+      JavaPojoMembers members,
+      Optional<JavaAllOfComposition> allOfComposition,
+      Optional<JavaOneOfComposition> oneOfComposition,
+      Optional<JavaAnyOfComposition> anyOfComposition) {
+    final PList<JavaObjectPojo> composedPojos =
+        PList.fromOptional(allOfComposition.map(JavaAllOfComposition::getPojos))
+            .concat(PList.fromOptional(oneOfComposition.map(JavaOneOfComposition::getPojos)))
+            .concat(PList.fromOptional(anyOfComposition.map(JavaAnyOfComposition::getPojos)))
+            .flatMap(NonEmptyList::toPList);
+    final PList<DeclaredMember> declaredMembers =
+        members
+            .asList()
+            .map(member -> new DeclaredMember(name, member))
+            .concat(
+                composedPojos
+                    .flatMap(JavaObjectPojo::getAllMembersForComposition)
+                    .map(member -> new DeclaredMember(member.getPojoName(), member)));
+
+    declaredMembers
+        .map(DeclaredMember::getPropertyName)
+        .distinct(Function.identity())
+        .map(
+            propertyName ->
+                declaredMembers.filter(declared -> declared.getPropertyName().equals(propertyName)))
+        .filter(declarations -> declarations.distinct(DeclaredMember::getJavaName).size() > 1)
+        .headOption()
+        .ifPresent(
+            declarations -> {
+              throw new OpenApiGeneratorException(
+                  "Cannot create DTO %s: The property '%s' has different Java names in the DTO "
+                      + "and the schemas it is composed of (allOf, oneOf or anyOf): [%s]. Map the "
+                      + "property with a propertyNameMapping to the same Java name in every DTO "
+                      + "declaring it.",
+                  name,
+                  declarations.head().getPropertyName(),
+                  declarations
+                      .distinct(DeclaredMember::getDeclaringPojo)
+                      .map(DeclaredMember::describe)
+                      .mkString(", "));
+            });
+  }
+
+  @Value
+  private static class DeclaredMember {
+    JavaPojoName declaringPojo;
+    JavaPojoMember member;
+
+    PropertyName getPropertyName() {
+      return member.getPropertyName();
+    }
+
+    JavaName getJavaName() {
+      return member.getName();
+    }
+
+    String describe() {
+      return String.format("'%s' in %s", member.getName(), declaringPojo);
+    }
+  }
+
   private static boolean sameNameButDifferentAttributes(JavaPojoMember m1, JavaPojoMember m2) {
     return m1.getPropertyName().equals(m2.getPropertyName()) && not(m1.isTechnicallyEquals(m2));
   }
@@ -222,7 +294,10 @@ public class JavaObjectPojo implements JavaPojo {
         objectPojo
             .getMembers()
             .filter(member -> type.includesPropertyScope(member.getPropertyScope()))
-            .map(member -> JavaPojoMember.wrap(member, pojoName, typeMappings));
+            .map(
+                member ->
+                    JavaPojoMember.wrap(
+                        member, pojoName, objectPojo.getName().getPojoName(), typeMappings));
     final JavaAdditionalProperties javaAdditionalProperties =
         JavaAdditionalProperties.wrap(objectPojo.getAdditionalProperties(), typeMappings);
     final PList<JavaRequiredAdditionalProperty> requiredAdditionalProperties =

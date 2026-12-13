@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
+import com.github.muehmar.gradle.openapi.generator.java.model.member.TestJavaPojoMembers;
 import com.github.muehmar.gradle.openapi.generator.model.PojoMembers;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import com.github.muehmar.gradle.openapi.generator.settings.TypeMappings;
@@ -19,7 +20,8 @@ class RefsGeneratorTest {
   void fieldRefs_when_calledForBirthdate_then_correctRefs() {
     final Generator<JavaPojoMember, PojoSettings> gen = RefsGenerator.fieldRefs();
     final JavaPojoMember javaPojoMember =
-        JavaPojoMember.wrap(PojoMembers.requiredBirthdate(), invoiceName(), TypeMappings.empty());
+        TestJavaPojoMembers.wrap(
+            PojoMembers.requiredBirthdate(), invoiceName(), TypeMappings.empty());
 
     final Writer writer = gen.generate(javaPojoMember, defaultTestSettings(), javaWriter());
 

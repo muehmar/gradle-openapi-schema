@@ -62,6 +62,7 @@ import com.github.muehmar.gradle.openapi.generator.model.type.EnumType;
 import com.github.muehmar.gradle.openapi.generator.model.type.EnumTypeBuilder;
 import com.github.muehmar.gradle.openapi.generator.model.type.StringType;
 import com.github.muehmar.gradle.openapi.generator.settings.FormatTypeMapping;
+import com.github.muehmar.gradle.openapi.generator.settings.PropertyNameMapping;
 import com.github.muehmar.gradle.openapi.generator.settings.TypeMappings;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -534,6 +535,173 @@ class JavaObjectPojoTest {
         pojo.getDiscriminatorFieldName(discriminatorForProperty(Name.ofString("first-name")));
 
     assertEquals(PropertyName.fromString("first-name").asJavaName(), fieldName);
+  }
+
+  @Test
+  void wrap_when_propertyNameMappingForDefaultDto_then_memberMappedInEveryVariant() {
+    final PojoMember readOnlyMember = PojoMembers.requiredString(PropertyScope.READ_ONLY);
+    final PojoMember writeOnlyMember = PojoMembers.requiredBirthdate(PropertyScope.WRITE_ONLY);
+    final ObjectPojo objectPojo =
+        ObjectPojoBuilder.create()
+            .name(componentName("Object", "Dto"))
+            .description("Description")
+            .nullability(NOT_NULLABLE)
+            .pojoXml(PojoXml.noXmlDefinition())
+            .members(PList.of(readOnlyMember, writeOnlyMember))
+            .requiredAdditionalProperties(PList.empty())
+            .constraints(Constraints.empty())
+            .additionalProperties(anyTypeAllowed())
+            .build();
+    final TypeMappings typeMappings =
+        TypeMappings.ofPropertyNameMappings(
+            new PropertyNameMapping("ObjectDto", "requiredStringVal", "text"),
+            new PropertyNameMapping("ObjectDto", "birthdate", "dayOfBirth"));
+
+    final PList<JavaObjectPojo> javaObjectPojos =
+        JavaObjectPojo.wrap(objectPojo, typeMappings)
+            .asList()
+            .toPList()
+            .map(JavaObjectPojo.class::cast);
+
+    assertEquals(
+        PList.of(
+            "ObjectDto: requiredStringVal -> text, birthdate -> dayOfBirth",
+            "ObjectRequestDto: birthdate -> dayOfBirth",
+            "ObjectResponseDto: requiredStringVal -> text"),
+        javaObjectPojos
+            .map(
+                pojo ->
+                    pojo.getClassName()
+                        + ": "
+                        + pojo.getMembers()
+                            .map(member -> member.getPropertyName() + " -> " + member.getName())
+                            .mkString(", "))
+            .sort(Comparator.comparing(Function.identity())));
+  }
+
+  @Test
+  void wrap_when_propertyNameMappingForOtherDtoOrProperty_then_memberNotMapped() {
+    final ObjectPojo objectPojo =
+        ObjectPojoBuilder.create()
+            .name(componentName("Object", "Dto"))
+            .description("Description")
+            .nullability(NOT_NULLABLE)
+            .pojoXml(PojoXml.noXmlDefinition())
+            .members(PList.single(PojoMembers.requiredString()))
+            .requiredAdditionalProperties(PList.empty())
+            .constraints(Constraints.empty())
+            .additionalProperties(anyTypeAllowed())
+            .build();
+    final TypeMappings typeMappings =
+        TypeMappings.ofPropertyNameMappings(
+            new PropertyNameMapping("OtherDto", "requiredStringVal", "text"),
+            new PropertyNameMapping("Object", "requiredStringVal", "text"),
+            new PropertyNameMapping("ObjectDto", "RequiredStringVal", "text"));
+
+    final JavaObjectPojo javaObjectPojo =
+        (JavaObjectPojo) JavaObjectPojo.wrap(objectPojo, typeMappings).asList().head();
+
+    final JavaPojoMember member = javaObjectPojo.getMembers().head();
+    assertEquals("requiredStringVal", member.getName().asString());
+  }
+
+  @Test
+  void create_when_allOfPojosDeclarePropertyWithDifferentJavaNames_then_throwsException() {
+    final JavaPojoMember member = TestJavaPojoMembers.requiredString();
+    final JavaObjectPojo mapped =
+        declaringPojo("Mapped", member.withMappedJavaName(JavaName.fromString("text")));
+    final JavaObjectPojo unmapped = declaringPojo("Unmapped", member);
+
+    final OpenApiGeneratorException exception =
+        assertThrows(OpenApiGeneratorException.class, () -> JavaPojos.allOfPojo(mapped, unmapped));
+
+    assertEquals(
+        "Cannot create DTO AllOfPojo1Dto: The property 'stringVal' has different Java names in "
+            + "the DTO and the schemas it is composed of (allOf, oneOf or anyOf): ['text' in "
+            + "MappedDto, 'stringVal' in UnmappedDto]. Map the property with a "
+            + "propertyNameMapping to the same Java name in every DTO declaring it.",
+        exception.getMessage());
+  }
+
+  @Test
+  void create_when_propertyMappedOnlyInSomeOneOfPojos_then_throwsException() {
+    final JavaPojoMember type =
+        TestJavaPojoMembers.requiredString().withPropertyName(PropertyName.fromString("type"));
+    final JavaObjectPojo cat =
+        declaringPojo("Cat", type.withMappedJavaName(JavaName.fromString("kind")));
+    final JavaObjectPojo dog = declaringPojo("Dog", type);
+    final JavaOneOfComposition oneOfComposition =
+        JavaOneOfComposition.fromPojos(NonEmptyList.of(cat, dog));
+
+    final OpenApiGeneratorException exception =
+        assertThrows(OpenApiGeneratorException.class, () -> oneOfPojo(oneOfComposition));
+
+    assertTrue(exception.getMessage().contains("'type'"), exception.getMessage());
+    assertTrue(
+        exception.getMessage().contains("['kind' in CatDto, 'type' in DogDto]"),
+        exception.getMessage());
+  }
+
+  @Test
+  void create_when_pojoDeclaresPropertyUnmappedWhichComposedPojoMaps_then_throwsException() {
+    final JavaPojoMember member = TestJavaPojoMembers.requiredString();
+    final JavaObjectPojo mapped =
+        declaringPojo("Mapped", member.withMappedJavaName(JavaName.fromString("text")));
+
+    final OpenApiGeneratorException exception =
+        assertThrows(
+            OpenApiGeneratorException.class,
+            () ->
+                JavaPojos.allOfPojo(mapped)
+                    .withMembers(JavaPojoMembers.fromMembers(PList.single(member))));
+
+    assertTrue(
+        exception.getMessage().contains("['stringVal' in AllOfPojo1Dto, 'text' in MappedDto]"),
+        exception.getMessage());
+  }
+
+  @Test
+  void create_when_composedPojosMapPropertyConsistently_then_composedMemberHasMappedName() {
+    final JavaPojoMember member =
+        TestJavaPojoMembers.requiredString().withMappedJavaName(JavaName.fromString("text"));
+    final JavaObjectPojo pojo1 = objectPojo(member).withName(fromNameAndSuffix("First", "Dto"));
+    final JavaObjectPojo pojo2 = objectPojo(member).withName(fromNameAndSuffix("Second", "Dto"));
+
+    final JavaObjectPojo allOfPojo = JavaPojos.allOfPojo(pojo1, pojo2);
+
+    assertEquals(
+        PList.of("stringVal -> text"),
+        allOfPojo.getAllMembers().map(m -> m.getPropertyName() + " -> " + m.getName()));
+  }
+
+  @Test
+  void create_when_nestedComposedPojoMapsPropertyDeclaredUnmapped_then_attributedToDeclaringDto() {
+    final JavaPojoMember member = TestJavaPojoMembers.requiredString();
+    final JavaObjectPojo leaf =
+        declaringPojo("Leaf", member.withMappedJavaName(JavaName.fromString("text")));
+    final JavaObjectPojo mid =
+        JavaPojos.allOfPojo(leaf)
+            .withName(fromNameAndSuffix("Mid", "Dto"))
+            .withSchemaName(SchemaName.ofString("Mid"));
+
+    final OpenApiGeneratorException exception =
+        assertThrows(
+            OpenApiGeneratorException.class,
+            () ->
+                JavaPojos.allOfPojo(mid)
+                    .withMembers(JavaPojoMembers.fromMembers(PList.single(member))));
+
+    assertTrue(
+        exception.getMessage().contains("['stringVal' in AllOfPojo1Dto, 'text' in LeafDto]"),
+        exception.getMessage());
+  }
+
+  /** A pojo named {@code <name>Dto} declaring the given members. */
+  private static JavaObjectPojo declaringPojo(String name, JavaPojoMember... members) {
+    final JavaPojoName pojoName = fromNameAndSuffix(name, "Dto");
+    return objectPojo(PList.fromArray(members).map(member -> member.withPojoName(pojoName)))
+        .withName(pojoName)
+        .withSchemaName(SchemaName.ofString(name));
   }
 
   private static JavaDiscriminator discriminatorForProperty(Name propertyName) {

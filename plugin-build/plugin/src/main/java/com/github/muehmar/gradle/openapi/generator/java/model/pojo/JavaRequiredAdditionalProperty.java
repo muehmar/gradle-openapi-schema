@@ -32,7 +32,7 @@ public class JavaRequiredAdditionalProperty {
   }
 
   public JavaPojoMember asMember(JavaPojoName pojoName) {
-    return JavaPojoMemberBuilder.fullJavaPojoMemberBuilder()
+    return JavaPojoMemberBuilder.javaPojoMemberBuilder()
         .pojoName(pojoName)
         .propertyName(propertyName)
         .description(getDescription())

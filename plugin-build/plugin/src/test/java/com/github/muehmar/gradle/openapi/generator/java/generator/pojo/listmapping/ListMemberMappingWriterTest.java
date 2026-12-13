@@ -14,6 +14,7 @@ import static com.github.muehmar.gradle.openapi.snapshot.SnapshotUtil.writerSnap
 import au.com.origin.snapshots.Expect;
 import au.com.origin.snapshots.annotations.SnapshotName;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
+import com.github.muehmar.gradle.openapi.generator.java.model.member.TestJavaPojoMembers;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaArrayType;
 import com.github.muehmar.gradle.openapi.generator.model.PojoMembers;
@@ -31,7 +32,7 @@ class ListMemberMappingWriterTest {
   private Expect expect;
 
   private static final JavaPojoMember MEMBER =
-      JavaPojoMember.wrap(
+      TestJavaPojoMembers.wrap(
           PojoMembers.optionalListWithNullableItems(),
           invoiceName(),
           TypeMappings.ofClassTypeMappings(

@@ -89,7 +89,6 @@ public class JavaArrayPojo implements JavaPojo {
         .necessity(Necessity.REQUIRED)
         .type(JavaPojoMember.MemberType.ARRAY_VALUE)
         .memberXml(JavaPojoMemberXml.noDefinition())
-        .andAllOptionals()
         .build();
   }
 

@@ -31,6 +31,7 @@ public class OpenApiSchemaExtension implements Serializable {
   private final List<FormatTypeMapping> formatTypeMappings;
   private final List<DtoMapping> dtoMappings;
   private final List<ConstantSchemaNameMapping> constantSchemaNameMappings;
+  private final List<PropertyNameMapping> propertyNameMappings;
   private final GetterSuffixes getterSuffixes;
   private final ValidationConfig validation;
   private final WarningsConfig warnings;
@@ -42,6 +43,7 @@ public class OpenApiSchemaExtension implements Serializable {
     this.formatTypeMappings = new ArrayList<>();
     this.dtoMappings = new ArrayList<>();
     this.constantSchemaNameMappings = new ArrayList<>();
+    this.propertyNameMappings = new ArrayList<>();
     this.getterSuffixes = GetterSuffixes.allUndefined();
     this.validation = objectFactory.newInstance(ValidationConfig.class);
     this.warnings = WarningsConfig.allUndefined();
@@ -116,6 +118,14 @@ public class OpenApiSchemaExtension implements Serializable {
   }
 
   // DSL API
+  public void propertyNameMapping(Action<PropertyNameMapping> action) {
+    final PropertyNameMapping propertyNameMapping = new PropertyNameMapping();
+    action.execute(propertyNameMapping);
+    propertyNameMapping.assertComplete();
+    propertyNameMappings.add(propertyNameMapping);
+  }
+
+  // DSL API
   public void enumDescriptionExtraction(Action<EnumDescriptionExtension> action) {
     enumDescriptionExtension = new EnumDescriptionExtension();
     action.execute(enumDescriptionExtension);
@@ -167,6 +177,10 @@ public class OpenApiSchemaExtension implements Serializable {
 
   private List<DtoMapping> getCommonDtoMappings() {
     return dtoMappings;
+  }
+
+  private List<PropertyNameMapping> getCommonPropertyNameMappings() {
+    return propertyNameMappings;
   }
 
   private GetterSuffixes getCommonGetterSuffixes() {
@@ -228,6 +242,7 @@ public class OpenApiSchemaExtension implements Serializable {
         .map(ext -> ext.withCommonBuilderMethodPrefix(getCommonBuilderMethodPrefix()))
         .map(ext -> ext.withCommonClassMappings(getCommonClassMappings()))
         .map(ext -> ext.withCommonFormatTypeMappings(getCommonFormatTypeMappings()))
+        .map(ext -> ext.withCommonPropertyNameMappings(getCommonPropertyNameMappings()))
         .map(ext -> ext.withCommonEnumDescription(getCommonEnumDescription()))
         .map(ext -> ext.withCommonGetterSuffixes(getCommonGetterSuffixes()))
         .map(ext -> ext.withCommonValidation(getCommonValidation()))
@@ -271,6 +286,8 @@ public class OpenApiSchemaExtension implements Serializable {
         + dtoMappings
         + ", constantSchemaNameMappings="
         + constantSchemaNameMappings
+        + ", propertyNameMappings="
+        + propertyNameMappings
         + ", getterSuffixes="
         + getterSuffixes
         + ", validation="

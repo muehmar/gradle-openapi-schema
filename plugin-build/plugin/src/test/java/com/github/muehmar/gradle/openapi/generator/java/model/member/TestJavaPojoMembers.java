@@ -10,6 +10,7 @@ import static com.github.muehmar.gradle.openapi.generator.model.Nullability.NULL
 import static com.github.muehmar.gradle.openapi.generator.model.name.PojoNames.pojoName;
 
 import ch.bluecare.commons.data.PList;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.QualifiedClassName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaObjectType;
@@ -18,6 +19,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaType;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaTypes;
 import com.github.muehmar.gradle.openapi.generator.model.Necessity;
 import com.github.muehmar.gradle.openapi.generator.model.Nullability;
+import com.github.muehmar.gradle.openapi.generator.model.PojoMember;
 import com.github.muehmar.gradle.openapi.generator.model.PojoMembers;
 import com.github.muehmar.gradle.openapi.generator.model.Type;
 import com.github.muehmar.gradle.openapi.generator.model.constraints.Constraints;
@@ -34,6 +36,16 @@ import java.util.stream.Stream;
 import org.junit.jupiter.params.provider.Arguments;
 
 public class TestJavaPojoMembers {
+
+  /**
+   * Wraps the member of the pojo {@code pojoName}, which is the default dto of its schema, i.e. a
+   * property name mapping of this pojo applies to the member.
+   */
+  public static JavaPojoMember wrap(
+      PojoMember pojoMember, JavaPojoName pojoName, TypeMappings typeMappings) {
+    return JavaPojoMember.wrap(pojoMember, pojoName, pojoName.asPojoName(), typeMappings);
+  }
+
   public TestJavaPojoMembers() {}
 
   public static JavaPojoMember byteArrayMember() {
@@ -304,7 +316,7 @@ public class TestJavaPojoMembers {
   }
 
   public static JavaPojoMember requiredMap(TypeMappings typeMappings) {
-    return JavaPojoMember.wrap(PojoMembers.requiredMap(), invoiceName(), typeMappings);
+    return wrap(PojoMembers.requiredMap(), invoiceName(), typeMappings);
   }
 
   public static JavaPojoMember requiredNullableMap() {
@@ -312,7 +324,7 @@ public class TestJavaPojoMembers {
   }
 
   public static JavaPojoMember requiredNullableMap(TypeMappings typeMappings) {
-    return JavaPojoMember.wrap(PojoMembers.requiredNullableMap(), invoiceName(), typeMappings);
+    return wrap(PojoMembers.requiredNullableMap(), invoiceName(), typeMappings);
   }
 
   public static JavaPojoMember optionalMap() {
@@ -320,7 +332,7 @@ public class TestJavaPojoMembers {
   }
 
   public static JavaPojoMember optionalMap(TypeMappings typeMappings) {
-    return JavaPojoMember.wrap(PojoMembers.optionalMap(), invoiceName(), typeMappings);
+    return wrap(PojoMembers.optionalMap(), invoiceName(), typeMappings);
   }
 
   public static JavaPojoMember optionalNullableMap() {
@@ -328,7 +340,7 @@ public class TestJavaPojoMembers {
   }
 
   public static JavaPojoMember optionalNullableMap(TypeMappings typeMappings) {
-    return JavaPojoMember.wrap(PojoMembers.optionalNullableMap(), invoiceName(), typeMappings);
+    return wrap(PojoMembers.optionalNullableMap(), invoiceName(), typeMappings);
   }
 
   public static JavaPojoMember requiredString() {
@@ -452,8 +464,7 @@ public class TestJavaPojoMembers {
   }
 
   public static JavaPojoMember requiredListWithNullableItems(TypeMappings typeMappings) {
-    return JavaPojoMember.wrap(
-        PojoMembers.requiredListWithNullableItems(), invoiceName(), typeMappings);
+    return wrap(PojoMembers.requiredListWithNullableItems(), invoiceName(), typeMappings);
   }
 
   public static JavaPojoMember requiredListWithNullableItems() {
@@ -461,8 +472,7 @@ public class TestJavaPojoMembers {
   }
 
   public static JavaPojoMember requiredNullableListWithNullableItems(TypeMappings typeMappings) {
-    return JavaPojoMember.wrap(
-        PojoMembers.requiredNullableListWithNullableItems(), invoiceName(), typeMappings);
+    return wrap(PojoMembers.requiredNullableListWithNullableItems(), invoiceName(), typeMappings);
   }
 
   public static JavaPojoMember requiredNullableListWithNullableItems() {
@@ -470,8 +480,7 @@ public class TestJavaPojoMembers {
   }
 
   public static JavaPojoMember optionalListWithNullableItems(TypeMappings typeMappings) {
-    return JavaPojoMember.wrap(
-        PojoMembers.optionalListWithNullableItems(), invoiceName(), typeMappings);
+    return wrap(PojoMembers.optionalListWithNullableItems(), invoiceName(), typeMappings);
   }
 
   public static JavaPojoMember optionalListWithNullableItems() {
@@ -479,8 +488,7 @@ public class TestJavaPojoMembers {
   }
 
   public static JavaPojoMember optionalNullableListWithNullableItems(TypeMappings typeMappings) {
-    return JavaPojoMember.wrap(
-        PojoMembers.optionalNullableListWithNullableItems(), invoiceName(), typeMappings);
+    return wrap(PojoMembers.optionalNullableListWithNullableItems(), invoiceName(), typeMappings);
   }
 
   public static JavaPojoMember optionalNullableListWithNullableItems() {
@@ -562,5 +570,20 @@ public class TestJavaPojoMembers {
 
   public static Stream<Arguments> allNecessityAndNullabilityVariantsTestSource() {
     return allNecessityAndNullabilityVariants().map(Arguments::of).toStream();
+  }
+
+  /** A string property with the given name, necessity and nullability. */
+  public static JavaPojoMember stringNamed(
+      String name, Necessity necessity, Nullability nullability) {
+    return javaPojoMemberBuilder()
+        .pojoName(invoiceName())
+        .propertyName(PropertyName.fromString(name))
+        .description(name)
+        .javaType(
+            JavaType.wrap(StringType.noFormat(), TypeMappings.empty()).withNullability(nullability))
+        .necessity(necessity)
+        .type(OBJECT_MEMBER)
+        .memberXml(JavaPojoMemberXml.noDefinition())
+        .build();
   }
 }

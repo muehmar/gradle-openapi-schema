@@ -7,6 +7,7 @@ import static com.github.muehmar.gradle.openapi.snapshot.SnapshotUtil.writerSnap
 import au.com.origin.snapshots.Expect;
 import au.com.origin.snapshots.annotations.SnapshotName;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
+import com.github.muehmar.gradle.openapi.generator.java.model.member.TestJavaPojoMembers;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaMapType;
 import com.github.muehmar.gradle.openapi.generator.model.PojoMembers;
@@ -21,7 +22,7 @@ class MapAssignmentWriterTest {
   private Expect expect;
 
   private static final JavaPojoMember MEMBER =
-      JavaPojoMember.wrap(
+      TestJavaPojoMembers.wrap(
           PojoMembers.optionalMap(),
           invoiceName(),
           TypeMappings.ofClassTypeMappings(
@@ -29,7 +30,7 @@ class MapAssignmentWriterTest {
               ClassTypeMappings.STRING_MAPPING_WITH_CONVERSION));
 
   private static final JavaPojoMember NULLABLE_MEMBER =
-      JavaPojoMember.wrap(
+      TestJavaPojoMembers.wrap(
           PojoMembers.optionalNullableMapWithNullableValues(),
           invoiceName(),
           TypeMappings.ofClassTypeMappings(

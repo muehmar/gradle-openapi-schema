@@ -33,6 +33,7 @@ public class PojoSettings implements Serializable {
   List<ClassTypeMapping> classTypeMappings;
   List<FormatTypeMapping> formatTypeMappings;
   List<DtoMapping> dtoMappings;
+  List<PropertyNameMapping> propertyNameMappings;
   EnumDescriptionSettings enumDescriptionSettings;
   GetterSuffixes getterSuffixes;
   ValidationMethods validationMethods;
@@ -131,11 +132,18 @@ public class PojoSettings implements Serializable {
     return dtoMappings.toArrayList();
   }
 
+  @FieldBuilder(fieldName = "propertyNameMappings")
+  public static List<PropertyNameMapping> propertyNameMappings(
+      PList<PropertyNameMapping> propertyNameMappings) {
+    return propertyNameMappings.toArrayList();
+  }
+
   public TypeMappings getTypeMappings() {
     return new TypeMappings(
         PList.fromIter(classTypeMappings),
         PList.fromIter(formatTypeMappings),
         PList.fromIter(dtoMappings),
+        PList.fromIter(propertyNameMappings),
         allowNullableForEnums);
   }
 
