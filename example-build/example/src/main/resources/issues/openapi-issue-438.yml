@@ -331,8 +331,9 @@ components:
           type: string
 
     # 'name' is a required additional property: its private validation method getNameAsObject()
-    # is also the api getter of the property 'nameAsObject', and its private internal getter
-    # getNameInternal() the api getter of 'nameInternal'.
+    # is also the api getter of the property 'nameAsObject' and is renamed. Its private internal
+    # getter was getNameInternal(), the api getter of 'nameInternal'; it is now internalName(),
+    # which no property can reach.
     RequiredAdditionalPropertyCollision:
       type: object
       required:

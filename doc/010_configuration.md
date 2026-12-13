@@ -239,7 +239,7 @@ validationMethods {
 
 | Key                  | Data Type | Default | Description                                                                                          |
 |----------------------|-----------|:--------|:-----------------------------------------------------------------------------------------------------|
-| getterSuffix         | String    | _       | Suffix which is added to properties of getters which are only used for validation. It determines the property path of constraint violations and is applied to every property. |
+| getterSuffix         | String    | _       | Suffix which is added to properties of getters which are only used for validation. It determines the property path of constraint violations and is applied to every property. The suffix `Json` is rejected, as it is the suffix of the JSON getters. |
 | modifier             | String    | private | Modifier for validation methods. Can be one of `public`, `protected`, `package-private` or `private` |
 | deprecatedAnnotation | boolean   | false   | Determines if the validation methods should be annotated with deprecated.                            |
 
@@ -433,4 +433,4 @@ warnings {
 | failOnWarnings              | boolean   | false                     | Global setting to fail on warnings. Will be used as default for every warning type if not configured explicitly. |
 | failOnUnsupportedValidation | boolean   | value of `failOnWarnings` | Fail on unsupported validations. Uses `failOnWarnings` if omitted.                                               |
 | failOnMissingMappingConversion | boolean | value of `failOnWarnings` | Fail on missing conversions in class mappings or format type mappings. Uses `failOnWarnings` if omitted.         |
-| failOnNameCollision       | boolean   | value of `failOnWarnings` | Fail when a property forced a public method of the DTO to be renamed, see [Name Collisions](115_name_collisions.md). Uses `failOnWarnings` if omitted. |
+| failOnNameCollision       | boolean   | value of `failOnWarnings` | Fail when a property forced a method of the api of the DTO to be renamed, see [Name Collisions](115_name_collisions.md). Uses `failOnWarnings` if omitted. |

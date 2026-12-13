@@ -3,18 +3,25 @@
 * next
     * [#438](https://github.com/muehmar/gradle-openapi-schema/issues/438) - Resolve the collisions between the names
       generated for a property and the names generated for its siblings or for the DTO itself, which previously
-      produced code which did not compile. Declaration-only names - the JSON getter and setter, the validation getter,
-      the companion flag fields, the private field and methods of the additional properties - are renamed, as is a
-      framework method a property collides with; renaming a public framework method emits the new `NAME_COLLISION`
-      warning. Two api methods with the same signature - api getters, withers, builder setters, the accessors of
-      required additional properties, the getter of an `allOf` member or the builder method setting a composed DTO -
-      cannot be renamed and let the generation fail, as do two properties whose names differ only in the case of their
-      first letter. See [Name Collisions](115_name_collisions.md). A composed DTO built from a nested `oneOf` or
-      `anyOf` member DTO now keeps an optional not-nullable property which was explicitly set to `null` in the member
-      as explicitly `null`, hence the composed DTO is invalid like the member, as when the same JSON is deserialized
-      into it directly; previously the `null` was dropped. The serialized JSON is unchanged. Breaking:
-      `getAdditionalProperties()` and `getAdditionalProperty(...)` are now `additionalProperties()` and
-      `additionalProperty(...)`
+      produced code which did not compile. Names which are not part of the api of the DTO - the JSON getter and
+      setter, the validation getters and the other validation methods, the companion flag fields and the private
+      field holding the additional properties - are renamed with a counter or an underscore. The api of the DTO is
+      never renamed: two api methods with the same signature, or two properties whose names differ only in the case
+      of their first letter, let the generation fail with a message naming the colliding properties. See
+      [Name Collisions](115_name_collisions.md)
+    * [#438](https://github.com/muehmar/gradle-openapi-schema/issues/438) - Add the warning `NAME_COLLISION`,
+      configurable with `failOnNameCollision`. It is emitted when a property forces a method of the api of the DTO
+      to be renamed: `getPropertyCount()`, which becomes `getPropertyCount1()`, or a validation method if
+      `validationMethods.modifier` makes the validation methods visible outside the DTO
+    * [#438](https://github.com/muehmar/gradle-openapi-schema/issues/438) - Reject the validation getter suffix
+      `Json`, which is the suffix of the JSON getters and would rename the validation getter of every property
+    * [#438](https://github.com/muehmar/gradle-openapi-schema/issues/438) - A composed DTO built from a nested `oneOf`
+      or `anyOf` member DTO now keeps an optional not-nullable property which was explicitly set to `null` in the
+      member as explicitly `null`, hence the composed DTO is invalid like the member, as when the same JSON is
+      deserialized into it directly; previously the `null` was dropped. The serialized JSON is unchanged
+    * [#438](https://github.com/muehmar/gradle-openapi-schema/issues/438) - **Breaking:** `getAdditionalProperties()`
+      and `getAdditionalProperty(...)` are now `additionalProperties()` and `additionalProperty(...)`: framework
+      methods without a constraint annotation carry no `get` prefix, so no property can collide with them
     * [#437](https://github.com/muehmar/gradle-openapi-schema/issues/437) - Reject a nullable discriminator property
       with a descriptive error instead of generating a DTO for it. The OpenAPI specification requires the
       discriminator property to be listed in `required`, and a `null` value can never resolve the schema of the

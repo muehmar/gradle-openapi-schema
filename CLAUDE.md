@@ -114,7 +114,12 @@ behavior, then fix the plugin.
 
 - Spec: `example-build/example/src/main/resources/issues/openapi-issue-NNN.yml` — a **single**
   spec per issue; cover variants with additional schemas in that spec rather than
-  a second spec file.
+  a second spec file. The one exception is a schema which needs a generator
+  configuration that would break the rest of the spec, e.g. one emitting a warning
+  the example project fails on: it goes into `openapi-issue-NNN-<aspect>.yml`, is
+  wired outside `issueNumbers` with its own package `issueNNN<aspect>`, and the
+  reason is noted next to its registration in `build.gradle` (see
+  `openapi-issue-438-framework-method.yml`).
 - Register `'NNN'` in the `issueNumbers` list in `example-build/example/build.gradle`; DTOs are
   generated into package `com.github.muehmar.gradle.openapi.issues.issueNNN` for
   the Jackson 2 and 3 suites and the noJson/noValidation source sets.
