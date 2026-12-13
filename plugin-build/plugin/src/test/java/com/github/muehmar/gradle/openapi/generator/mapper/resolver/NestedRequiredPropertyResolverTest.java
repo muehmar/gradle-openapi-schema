@@ -168,7 +168,7 @@ class NestedRequiredPropertyResolverTest {
     final ObjectPojo resolvedCityDto =
         cityDto
             .withMembers(PList.of(ZIP.withNecessity(REQUIRED), CITY_CODE, CITY_NAME))
-            .withName(componentName("UpdateUserCity", "Dto", "City"));
+            .deriveWithName(componentName("UpdateUserCity", "Dto", "City"));
     final ObjectPojo resolvedAddressDto =
         addressDto
             .withMembers(
@@ -178,7 +178,7 @@ class NestedRequiredPropertyResolverTest {
                     PojoMembers.ofType(
                             StandardObjectType.ofName(resolvedCityDto.getName().getPojoName()))
                         .withName(Name.ofString("city"))))
-            .withName(componentName("UpdateUserAddress", "Dto", "Address"));
+            .deriveWithName(componentName("UpdateUserAddress", "Dto", "Address"));
     final ObjectPojo resolvedUserDto =
         userDto
             .withMembers(
@@ -190,7 +190,7 @@ class NestedRequiredPropertyResolverTest {
                             StandardObjectType.ofName(resolvedAddressDto.getName().getPojoName()))
                         .withNecessity(REQUIRED)
                         .withName(Name.ofString("address"))))
-            .withName(componentName("UpdateUserUser", "Dto", "User"));
+            .deriveWithName(componentName("UpdateUserUser", "Dto", "User"));
     final ObjectPojo resolvedUpdateUserDto =
         updateUserDto.withAllOfComposition(
             Optional.of(AllOfComposition.fromPojos(NonEmptyList.single(resolvedUserDto))));
@@ -206,6 +206,10 @@ class NestedRequiredPropertyResolverTest {
 
     final ObjectPojo actualResolvedCity = findObjectPojo(resolvedPojos, "UpdateUserCity");
     assertEquals(resolvedCityDto, actualResolvedCity);
+
+    assertEquals(cityDto.getName().getPojoName(), actualResolvedCity.getOriginName());
+    assertEquals(userDto.getName().getPojoName(), actualResolvedUser.getOriginName());
+    assertEquals(updateUserDto.getName().getPojoName(), actualResolvedUpdateUser.getOriginName());
   }
 
   @Test
@@ -297,11 +301,11 @@ class NestedRequiredPropertyResolverTest {
     final ObjectPojo resolvedCityDto =
         cityDto
             .withMembers(PList.of(ZIP.withNecessity(REQUIRED), CITY_CODE, CITY_NAME))
-            .withName(componentName("UpdateUserCity", "Dto", "City"));
+            .deriveWithName(componentName("UpdateUserCity", "Dto", "City"));
     final ObjectPojo resolvedStreetCommonDto =
         streetCommonDto
             .withMembers(PList.of(STREET, HOUSR_NR.withNecessity(REQUIRED)))
-            .withName(componentName("UpdateUserStreetCommon", "Dto", "StreetCommon"));
+            .deriveWithName(componentName("UpdateUserStreetCommon", "Dto", "StreetCommon"));
     final ObjectPojo resolvedAddressDto =
         addressDto
             .withMembers(
@@ -311,7 +315,7 @@ class NestedRequiredPropertyResolverTest {
                         .withName(Name.ofString("city"))))
             .withAllOfComposition(
                 Optional.of(AllOfComposition.fromPojos(NonEmptyList.of(resolvedStreetCommonDto))))
-            .withName(componentName("UpdateUserAddress", "Dto", "Address"));
+            .deriveWithName(componentName("UpdateUserAddress", "Dto", "Address"));
     final ObjectPojo resolvedUserDto =
         userDto
             .withMembers(
@@ -323,7 +327,7 @@ class NestedRequiredPropertyResolverTest {
                             StandardObjectType.ofName(resolvedAddressDto.getName().getPojoName()))
                         .withNecessity(REQUIRED)
                         .withName(Name.ofString("address"))))
-            .withName(componentName("UpdateUserUser", "Dto", "User"));
+            .deriveWithName(componentName("UpdateUserUser", "Dto", "User"));
     final ObjectPojo resolvedUpdateUserDto =
         updateUserDto.withAllOfComposition(
             Optional.of(AllOfComposition.fromPojos(NonEmptyList.single(resolvedUserDto))));

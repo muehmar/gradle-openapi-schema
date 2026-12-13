@@ -27,6 +27,7 @@ public class TestPojoSettings {
         .classTypeMappings(Collections.emptyList())
         .formatTypeMappings(Collections.emptyList())
         .dtoMappings(Collections.emptyList())
+        .propertyNameMappings(Collections.emptyList())
         .enumDescriptionSettings(EnumDescriptionSettings.disabled())
         .getterSuffixes(defaultGetterSuffixes())
         .validationMethods(defaultValidationMethods())

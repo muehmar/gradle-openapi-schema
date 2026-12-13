@@ -90,6 +90,7 @@ public class JavaArrayPojo implements JavaPojo {
         .type(JavaPojoMember.MemberType.ARRAY_VALUE)
         .memberXml(JavaPojoMemberXml.noDefinition())
         .andAllOptionals()
+        .mappedJavaName(Optional.empty())
         .build();
   }
 

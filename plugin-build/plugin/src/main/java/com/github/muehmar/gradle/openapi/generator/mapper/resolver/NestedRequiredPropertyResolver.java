@@ -379,7 +379,7 @@ public class NestedRequiredPropertyResolver {
           promoteAllOfComposition(rootPojoName, pojo.getAllOfComposition(), allObjectPojos);
       final ComponentName componentName = mapComponentName(rootPojoName, pojo.getName());
       final ObjectPojo thisPromotedPojo =
-          pojo.withName(componentName)
+          pojo.deriveWithName(componentName)
               .withMembers(members)
               .withAllOfComposition(allOfNodePromotionResult.getComposition());
       final PList<ObjectPojo> newPromotedPojos =

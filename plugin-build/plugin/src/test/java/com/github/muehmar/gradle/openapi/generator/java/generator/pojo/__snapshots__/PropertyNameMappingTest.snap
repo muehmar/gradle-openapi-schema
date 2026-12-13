@@ -1,0 +1,2752 @@
+composedDtoInheritingMappedProperties=[
+package com.github.muehmar;
+
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.github.muehmar.openapi.util.JacksonNullContainer;
+import com.github.muehmar.openapi.util.NullableAdditionalProperty;
+import com.github.muehmar.openapi.util.Tristate;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import javax.validation.Valid;
+import tools.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.annotation.JsonPOJOBuilder;
+
+@JsonDeserialize(builder = AllOfPojo1Dto.Builder.class)
+@JsonAutoDetect(
+    getterVisibility = JsonAutoDetect.Visibility.NONE,
+    isGetterVisibility = JsonAutoDetect.Visibility.NONE,
+    setterVisibility = JsonAutoDetect.Visibility.NONE,
+    creatorVisibility = JsonAutoDetect.Visibility.NONE,
+    fieldVisibility = JsonAutoDetect.Visibility.NONE)
+public class AllOfPojo1Dto {
+  private final String value;
+  private final boolean isValueNotNull;
+  private final String valueUpper;
+  private final boolean isValueUpperNull;
+  private final String mandatory;
+  private final boolean isMandatoryPresent;
+  private final String extra;
+  private final boolean isExtraNotNull;
+  private final Map<String, Object> additionalProperties;
+
+  AllOfPojo1Dto(
+      String value,
+      boolean isValueNotNull,
+      String valueUpper,
+      boolean isValueUpperNull,
+      String mandatory,
+      boolean isMandatoryPresent,
+      String extra,
+      boolean isExtraNotNull,
+      Map<String, Object> additionalProperties
+    ) {
+    this.value = value;
+    this.isValueNotNull = isValueNotNull;
+    this.valueUpper = valueUpper;
+    this.isValueUpperNull = isValueUpperNull;
+    this.mandatory = mandatory;
+    this.isMandatoryPresent = isMandatoryPresent;
+    this.extra = extra;
+    this.isExtraNotNull = isExtraNotNull;
+    this.additionalProperties = Collections.unmodifiableMap(additionalProperties);
+  }
+
+  /**
+   * value
+   */
+  public Optional<String> getValue() {
+    return Optional.ofNullable(value);
+  }
+
+  /**
+   * value
+   */
+  public String getValueOr(String defaultValue) {
+    return this.value == null
+        ? defaultValue
+        : this.value;
+  }
+
+  @JsonProperty("value")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String getValueJson() {
+    return value;
+  }
+.
+.
+  /**
+   * Value
+   */
+  public Tristate<String> getValueUpper() {
+    return Tristate.ofNullableAndNullFlag(valueUpper, isValueUpperNull);
+  }
+
+  @JsonProperty("Value")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Object getValueUpperJson() {
+    return isValueUpperNull ? new JacksonNullContainer<>(valueUpper) : valueUpper;
+  }
+.
+.
+  /**
+   * nullableRequired
+   */
+  public Optional<String> getMandatory() {
+    return Optional.ofNullable(mandatory);
+  }
+
+  /**
+   * nullableRequired
+   */
+  public String getMandatoryOr(String defaultValue) {
+    return this.mandatory == null
+        ? defaultValue
+        : this.mandatory;
+  }
+
+  @JsonProperty("nullableRequired")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Object getMandatoryJson() {
+    return isMandatoryPresent ? new JacksonNullContainer<>(mandatory) : null;
+  }
+.
+.
+  /**
+   * extra
+   */
+  public Optional<String> getExtra() {
+    return Optional.ofNullable(extra);
+  }
+
+  /**
+   * extra
+   */
+  public String getExtraOr(String defaultValue) {
+    return this.extra == null
+        ? defaultValue
+        : this.extra;
+  }
+
+  @JsonProperty("extra")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String getExtraJson() {
+    return extra;
+  }
+
+  @Valid
+  public FlagsDto getFlagsDto() {
+    return asFlagsDto();
+  }
+
+  @Valid
+  public ExtraDto getExtraDto() {
+    return asExtraDto();
+  }
+
+  @Valid
+  @JsonAnyGetter
+  private Map<String, Object> getAdditionalProperties_() {
+    return additionalProperties;
+  }
+
+  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+    return additionalProperties.entrySet().stream()
+        .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
+        .collect(Collectors.toList());
+  }
+
+  /**
+   * Returns the additional property with {@code key} where the {@link Tristate}
+   * class represents the possible three states of the property: present and
+   * non-null, present and null, absent.
+   */
+  public Tristate<Object> getAdditionalProperty(String key) {
+    if (additionalProperties.containsKey(key)) {
+      return Optional.ofNullable(additionalProperties.get(key))
+          .map(Tristate::ofValue)
+          .orElseGet(Tristate::ofNull);
+    } else {
+      return Tristate.ofAbsent();
+    }
+  }
+
+  /**
+   * Returns the number of present properties of this object.
+   */
+  public int getPropertyCount() {
+    return
+      (value != null ? 1 : 0) +
+      ((isValueUpperNull || valueUpper != null) ? 1 : 0) +
+      (isMandatoryPresent ? 1 : 0) +
+      (extra != null ? 1 : 0) +
+      additionalProperties.size();
+  }
+
+  /**
+   * value
+   */
+  public AllOfPojo1Dto withValue(String value) {
+    return
+      new AllOfPojo1Dto(
+        value,
+        true,
+        valueUpper,
+        isValueUpperNull,
+        mandatory,
+        isMandatoryPresent,
+        extra,
+        isExtraNotNull,
+        additionalProperties
+      );
+  }
+
+  /**
+   * value
+   */
+  public AllOfPojo1Dto withValue(Optional<String> value) {
+    return
+      new AllOfPojo1Dto(
+        value.orElse(null),
+        true,
+        valueUpper,
+        isValueUpperNull,
+        mandatory,
+        isMandatoryPresent,
+        extra,
+        isExtraNotNull,
+        additionalProperties
+      );
+  }
+
+  /**
+   * Value
+   */
+  public AllOfPojo1Dto withValueUpper(String valueUpper) {
+    return
+      new AllOfPojo1Dto(
+        value,
+        isValueNotNull,
+        valueUpper,
+        false,
+        mandatory,
+        isMandatoryPresent,
+        extra,
+        isExtraNotNull,
+        additionalProperties
+      );
+  }
+
+  /**
+   * Value
+   */
+  public AllOfPojo1Dto withValueUpper(Tristate<String> valueUpper) {
+    return
+      new AllOfPojo1Dto(
+        value,
+        isValueNotNull,
+        valueUpper.onValue(val -> val).onNull(() -> null).onAbsent(() -> null),
+        valueUpper.onValue(ignore -> false).onNull(() -> true).onAbsent(() -> false),
+        mandatory,
+        isMandatoryPresent,
+        extra,
+        isExtraNotNull,
+        additionalProperties
+      );
+  }
+
+  /**
+   * nullableRequired
+   */
+  public AllOfPojo1Dto withMandatory(String mandatory) {
+    return
+      new AllOfPojo1Dto(
+        value,
+        isValueNotNull,
+        valueUpper,
+        isValueUpperNull,
+        mandatory,
+        true,
+        extra,
+        isExtraNotNull,
+        additionalProperties
+      );
+  }
+
+  /**
+   * nullableRequired
+   */
+  public AllOfPojo1Dto withMandatory(Optional<String> mandatory) {
+    return
+      new AllOfPojo1Dto(
+        value,
+        isValueNotNull,
+        valueUpper,
+        isValueUpperNull,
+        mandatory.orElse(null),
+        true,
+        extra,
+        isExtraNotNull,
+        additionalProperties
+      );
+  }
+
+  /**
+   * extra
+   */
+  public AllOfPojo1Dto withExtra(String extra) {
+    return
+      new AllOfPojo1Dto(
+        value,
+        isValueNotNull,
+        valueUpper,
+        isValueUpperNull,
+        mandatory,
+        isMandatoryPresent,
+        extra,
+        true,
+        additionalProperties
+      );
+  }
+
+  /**
+   * extra
+   */
+  public AllOfPojo1Dto withExtra(Optional<String> extra) {
+    return
+      new AllOfPojo1Dto(
+        value,
+        isValueNotNull,
+        valueUpper,
+        isValueUpperNull,
+        mandatory,
+        isMandatoryPresent,
+        extra.orElse(null),
+        true,
+        additionalProperties
+      );
+  }
+
+  private FlagsDto asFlagsDto() {
+    Map<String, Object> props = new HashMap<>(additionalProperties);
+    if (extra != null) {
+      props.put("extra", extra);
+    }
+    return new FlagsDto(
+      value,
+      isValueNotNull,
+      valueUpper,
+      isValueUpperNull,
+      mandatory,
+      isMandatoryPresent,
+      props
+    );
+  }
+
+  private ExtraDto asExtraDto() {
+    Map<String, Object> props = new HashMap<>(additionalProperties);
+    if (value != null) {
+      props.put("value", value);
+    }
+    if (valueUpper != null || isValueUpperNull) {
+      props.put("Value", valueUpper);
+    }
+    if (isMandatoryPresent) {
+      props.put("nullableRequired", mandatory);
+    }
+    return new ExtraDto(
+      extra,
+      isExtraNotNull,
+      props
+    );
+  }
+
+  boolean isValid() {
+    return new Validator().isValid();
+  }
+
+  private class Validator {
+
+    private boolean isAdditionalPropertiesValid() {
+      if(getAdditionalProperties_() != null) {
+        return getAdditionalProperties_().values().stream().allMatch(this::isAdditionalPropertiesValueValid);
+      }
+
+      return false;
+    }
+
+    private boolean isAdditionalPropertiesValueValid(Object additionalPropertiesValue) {
+      return true;
+    }
+
+    private boolean isValid() {
+      return asFlagsDto().isValid()
+          && asExtraDto().isValid()
+          && isAdditionalPropertiesValid();
+    }
+  }
+
+  @Override
+  public boolean equals(Object obj) {
+    if (this == obj) return true;
+    if (obj == null || this.getClass() != obj.getClass()) return false;
+    final AllOfPojo1Dto other = (AllOfPojo1Dto) obj;
+    return Objects.deepEquals(this.value, other.value)
+        && Objects.deepEquals(this.isValueNotNull, other.isValueNotNull)
+        && Objects.deepEquals(this.valueUpper, other.valueUpper)
+        && Objects.deepEquals(this.isValueUpperNull, other.isValueUpperNull)
+        && Objects.deepEquals(this.mandatory, other.mandatory)
+        && Objects.deepEquals(this.isMandatoryPresent, other.isMandatoryPresent)
+        && Objects.deepEquals(this.extra, other.extra)
+        && Objects.deepEquals(this.isExtraNotNull, other.isExtraNotNull)
+        && Objects.deepEquals(this.additionalProperties, other.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(
+      value,
+      isValueNotNull,
+      valueUpper,
+      isValueUpperNull,
+      mandatory,
+      isMandatoryPresent,
+      extra,
+      isExtraNotNull,
+      additionalProperties
+    );
+  }
+
+  @Override
+  public String toString() {
+    return "AllOfPojo1Dto{" +
+      "value=" + "'" + value + "'" + ", " +
+      "isValueNotNull=" + isValueNotNull + ", " +
+      "valueUpper=" + "'" + valueUpper + "'" + ", " +
+      "isValueUpperNull=" + isValueUpperNull + ", " +
+      "mandatory=" + "'" + mandatory + "'" + ", " +
+      "isMandatoryPresent=" + isMandatoryPresent + ", " +
+      "extra=" + "'" + extra + "'" + ", " +
+      "isExtraNotNull=" + isExtraNotNull + ", " +
+      "additionalProperties=" + additionalProperties +
+      "}";
+  }
+
+  @JsonPOJOBuilder(withPrefix = "set")
+  @JsonAutoDetect(
+      getterVisibility = JsonAutoDetect.Visibility.NONE,
+      isGetterVisibility = JsonAutoDetect.Visibility.NONE,
+      setterVisibility = JsonAutoDetect.Visibility.NONE,
+      creatorVisibility = JsonAutoDetect.Visibility.NONE,
+      fieldVisibility = JsonAutoDetect.Visibility.NONE)
+  public static final class Builder {
+
+    private Builder() {
+    }
+
+    private String value;
+    private boolean isValueNotNull = true;
+    private String valueUpper;
+    private boolean isValueUpperNull = false;
+    private String mandatory;
+    private boolean isMandatoryPresent = false;
+    private String extra;
+    private boolean isExtraNotNull = true;
+    private Map<String, Object> additionalProperties = new HashMap<>();
+
+    @JsonProperty("value")
+    private Builder setValueJson(String value) {
+      this.value = value;
+      this.isValueNotNull = value != null;
+      return this;
+    }
+
+    /**
+     * value
+     */
+    public Builder setValue(String value) {
+      this.value = value;
+      this.isValueNotNull = value != null;
+      return this;
+    }
+
+    /**
+     * value
+     */
+    public Builder setValue(Optional<String> value) {
+      this.value = value.orElse(null);
+      this.isValueNotNull = true;
+      return this;
+    }
+
+    @JsonProperty("Value")
+    private Builder setValueUpperJson(String valueUpper) {
+      this.valueUpper = valueUpper;
+      this.isValueUpperNull = valueUpper == null;
+      return this;
+    }
+
+    /**
+     * Value
+     */
+    public Builder setValueUpper(String valueUpper) {
+      this.valueUpper = valueUpper;
+      this.isValueUpperNull = valueUpper == null;
+      return this;
+    }
+
+    /**
+     * Value
+     */
+    public Builder setValueUpper(Tristate<String> valueUpper) {
+      this.valueUpper = valueUpper.onValue(val -> val).onNull(() -> null).onAbsent(() -> null);
+      this.isValueUpperNull = valueUpper.onValue(ignore -> false).onNull(() -> true).onAbsent(() -> false);
+      return this;
+    }
+
+    @JsonProperty("nullableRequired")
+    private Builder setMandatoryJson(String mandatory) {
+      this.mandatory = mandatory;
+      this.isMandatoryPresent = true;
+      return this;
+    }
+
+    /**
+     * nullableRequired
+     */
+    private Builder setMandatory(String mandatory) {
+      this.mandatory = mandatory;
+      this.isMandatoryPresent = true;
+      return this;
+    }
+
+    /**
+     * nullableRequired
+     */
+    private Builder setMandatory(Optional<String> mandatory) {
+      this.mandatory = mandatory.orElse(null);
+      this.isMandatoryPresent = true;
+      return this;
+    }
+
+    @JsonProperty("extra")
+    private Builder setExtraJson(String extra) {
+      this.extra = extra;
+      this.isExtraNotNull = extra != null;
+      return this;
+    }
+
+    /**
+     * extra
+     */
+    public Builder setExtra(String extra) {
+      this.extra = extra;
+      this.isExtraNotNull = extra != null;
+      return this;
+    }
+
+    /**
+     * extra
+     */
+    public Builder setExtra(Optional<String> extra) {
+      this.extra = extra.orElse(null);
+      this.isExtraNotNull = true;
+      return this;
+    }
+
+    private Builder setFlagsDto(FlagsDto dto) {
+      setValue(dto.getValue());
+      setValueUpper(dto.getValueUpper());
+      setMandatory(dto.getMandatory());
+      dto.getAdditionalProperties()
+          .forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));
+      return this;
+    }
+
+    private Builder setExtraDto(ExtraDto dto) {
+      setExtra(dto.getExtra());
+      dto.getAdditionalProperties()
+          .forEach(prop -> addAdditionalProperty(prop.getName(), prop.getValue().orElse(null)));
+      return this;
+    }
+
+    @JsonAnySetter
+    public Builder addAdditionalProperty(String key, Object value) {
+      this.additionalProperties.put(key, value);
+      return this;
+    }
+
+    public Builder addAdditionalProperty(String key, Tristate<Object> value) {
+      value
+          .onValue(val -> this.additionalProperties.put(key, val))
+          .onNull(() -> this.additionalProperties.put(key, null))
+          .onAbsent(() -> null);
+      return this;
+    }
+
+    public Builder setAdditionalProperties(Map<String, Object> additionalProperties) {
+      this.additionalProperties = new HashMap<>(additionalProperties);
+      return this;
+    }
+
+    public AllOfPojo1Dto build() {
+      additionalProperties.remove("value");
+      additionalProperties.remove("Value");
+      additionalProperties.remove("nullableRequired");
+      additionalProperties.remove("extra");
+
+      return new AllOfPojo1Dto(value, isValueNotNull, valueUpper, isValueUpperNull, mandatory, isMandatoryPresent, extra, isExtraNotNull, additionalProperties);
+    }
+  }
+
+  /**
+   * Instantiates a new staged builder. Explicit properties have precedence over
+   * additional properties, i.e. an additional property with the same name as an
+   * explicit property will be discarded.
+   */
+  public static BuilderStages.FullAllOfBuilderFlags0 fullBuilder() {
+    return new BuilderStages.FullAllOfBuilderFlags0(new Builder());
+  }
+
+  /**
+   * Instantiates a new staged builder. Explicit properties have precedence over
+   * additional properties, i.e. an additional property with the same name as an
+   * explicit property will be discarded.
+   */
+  public static BuilderStages.FullAllOfBuilderFlags0 fullAllOfPojo1DtoBuilder() {
+    return new BuilderStages.FullAllOfBuilderFlags0(new Builder());
+  }
+
+  /**
+   * Instantiates a new staged builder. Explicit properties have precedence over
+   * additional properties, i.e. an additional property with the same name as an
+   * explicit property will be discarded.
+   */
+  public static BuilderStages.AllOfBuilderFlags0 builder() {
+    return new BuilderStages.AllOfBuilderFlags0(new Builder());
+  }
+
+  /**
+   * Instantiates a new staged builder. Explicit properties have precedence over
+   * additional properties, i.e. an additional property with the same name as an
+   * explicit property will be discarded.
+   */
+  public static BuilderStages.AllOfBuilderFlags0 allOfPojo1DtoBuilder() {
+    return new BuilderStages.AllOfBuilderFlags0(new Builder());
+  }
+
+  public static final class BuilderStages {
+    private BuilderStages() {}
+
+    public static final class FullAllOfBuilderFlags0 {
+      private final Builder builder;
+
+      private FullAllOfBuilderFlags0(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * value
+       */
+      public FullAllOfBuilderFlags1 setValue(String value) {
+        return new FullAllOfBuilderFlags1(builder.setValue(value));
+      }
+
+      /**
+       * value
+       */
+      public FullAllOfBuilderFlags1 setValue(Optional<String> value) {
+        return new FullAllOfBuilderFlags1(builder.setValue(value));
+      }
+
+      public FullAllOfBuilderExtra setFlagsDto(FlagsDto dto) {
+        return new FullAllOfBuilderExtra(builder.setFlagsDto(dto));
+      }
+    }
+
+    public static final class FullAllOfBuilderFlags1 {
+      private final Builder builder;
+
+      private FullAllOfBuilderFlags1(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * Value
+       */
+      public FullAllOfBuilderFlags2 setValueUpper(String valueUpper) {
+        return new FullAllOfBuilderFlags2(builder.setValueUpper(valueUpper));
+      }
+
+      /**
+       * Value
+       */
+      public FullAllOfBuilderFlags2 setValueUpper(Tristate<String> valueUpper) {
+        return new FullAllOfBuilderFlags2(builder.setValueUpper(valueUpper));
+      }
+
+    }
+
+    public static final class FullAllOfBuilderFlags2 {
+      private final Builder builder;
+
+      private FullAllOfBuilderFlags2(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * nullableRequired
+       */
+      public FullAllOfBuilderExtra0 setMandatory(String mandatory) {
+        return new FullAllOfBuilderExtra0(builder.setMandatory(mandatory));
+      }
+
+      /**
+       * nullableRequired
+       */
+      public FullAllOfBuilderExtra0 setMandatory(Optional<String> mandatory) {
+        return new FullAllOfBuilderExtra0(builder.setMandatory(mandatory));
+      }
+
+    }
+
+    public static final class FullAllOfBuilderExtra0 {
+      private final Builder builder;
+
+      private FullAllOfBuilderExtra0(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * extra
+       */
+      public FullOptPropertyBuilder0 setExtra(String extra) {
+        return new FullOptPropertyBuilder0(builder.setExtra(extra));
+      }
+
+      /**
+       * extra
+       */
+      public FullOptPropertyBuilder0 setExtra(Optional<String> extra) {
+        return new FullOptPropertyBuilder0(builder.setExtra(extra));
+      }
+
+    }
+
+    public static final class FullAllOfBuilderExtra {
+      private final Builder builder;
+
+      private FullAllOfBuilderExtra(Builder builder) {
+        this.builder = builder;
+      }
+
+      public FullOptPropertyBuilder0 setExtraDto(ExtraDto dto) {
+        return new FullOptPropertyBuilder0(builder.setExtraDto(dto));
+      }
+    }
+
+    public static final class FullOptPropertyBuilder0 {
+      private final Builder builder;
+
+      private FullOptPropertyBuilder0(Builder builder) {
+        this.builder = builder;
+      }
+
+      public FullOptPropertyBuilder0 addAdditionalProperty(String key, Object value) {
+        return new FullOptPropertyBuilder0(builder.addAdditionalProperty(key, value));
+      }
+
+      public FullOptPropertyBuilder0 addAdditionalProperty(String key, Tristate<Object> value) {
+        return new FullOptPropertyBuilder0(builder.addAdditionalProperty(key, value));
+      }
+
+      public FullOptPropertyBuilder0 setAdditionalProperties(Map<String, Object> additionalProperties) {
+        return new FullOptPropertyBuilder0(builder.setAdditionalProperties(additionalProperties));
+      }
+
+      public AllOfPojo1Dto build(){
+        return builder.build();
+      }
+    }
+
+    public static final class AllOfBuilderFlags0 {
+      private final Builder builder;
+
+      private AllOfBuilderFlags0(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * value
+       */
+      public AllOfBuilderFlags1 setValue(String value) {
+        return new AllOfBuilderFlags1(builder.setValue(value));
+      }
+
+      /**
+       * value
+       */
+      public AllOfBuilderFlags1 setValue(Optional<String> value) {
+        return new AllOfBuilderFlags1(builder.setValue(value));
+      }
+
+      public AllOfBuilderExtra setFlagsDto(FlagsDto dto) {
+        return new AllOfBuilderExtra(builder.setFlagsDto(dto));
+      }
+    }
+
+    public static final class AllOfBuilderFlags1 {
+      private final Builder builder;
+
+      private AllOfBuilderFlags1(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * Value
+       */
+      public AllOfBuilderFlags2 setValueUpper(String valueUpper) {
+        return new AllOfBuilderFlags2(builder.setValueUpper(valueUpper));
+      }
+
+      /**
+       * Value
+       */
+      public AllOfBuilderFlags2 setValueUpper(Tristate<String> valueUpper) {
+        return new AllOfBuilderFlags2(builder.setValueUpper(valueUpper));
+      }
+
+    }
+
+    public static final class AllOfBuilderFlags2 {
+      private final Builder builder;
+
+      private AllOfBuilderFlags2(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * nullableRequired
+       */
+      public AllOfBuilderExtra0 setMandatory(String mandatory) {
+        return new AllOfBuilderExtra0(builder.setMandatory(mandatory));
+      }
+
+      /**
+       * nullableRequired
+       */
+      public AllOfBuilderExtra0 setMandatory(Optional<String> mandatory) {
+        return new AllOfBuilderExtra0(builder.setMandatory(mandatory));
+      }
+
+    }
+
+    public static final class AllOfBuilderExtra0 {
+      private final Builder builder;
+
+      private AllOfBuilderExtra0(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * extra
+       */
+      public PropertyBuilder0 setExtra(String extra) {
+        return new PropertyBuilder0(builder.setExtra(extra));
+      }
+
+      /**
+       * extra
+       */
+      public PropertyBuilder0 setExtra(Optional<String> extra) {
+        return new PropertyBuilder0(builder.setExtra(extra));
+      }
+
+    }
+
+    public static final class AllOfBuilderExtra {
+      private final Builder builder;
+
+      private AllOfBuilderExtra(Builder builder) {
+        this.builder = builder;
+      }
+
+      public PropertyBuilder0 setExtraDto(ExtraDto dto) {
+        return new PropertyBuilder0(builder.setExtraDto(dto));
+      }
+    }
+
+    public static final class PropertyBuilder0 {
+      private final Builder builder;
+
+      private PropertyBuilder0(Builder builder) {
+        this.builder = builder;
+      }
+
+      public OptPropertyBuilder0 andAllOptionals(){
+        return new OptPropertyBuilder0(builder);
+      }
+
+      public Builder andOptionals(){
+        return builder;
+      }
+
+      public AllOfPojo1Dto build(){
+        return builder.build();
+      }
+    }
+
+    public static final class OptPropertyBuilder0 {
+      private final Builder builder;
+
+      private OptPropertyBuilder0(Builder builder) {
+        this.builder = builder;
+      }
+
+      public OptPropertyBuilder0 addAdditionalProperty(String key, Object value) {
+        return new OptPropertyBuilder0(builder.addAdditionalProperty(key, value));
+      }
+
+      public OptPropertyBuilder0 addAdditionalProperty(String key, Tristate<Object> value) {
+        return new OptPropertyBuilder0(builder.addAdditionalProperty(key, value));
+      }
+
+      public OptPropertyBuilder0 setAdditionalProperties(Map<String, Object> additionalProperties) {
+        return new OptPropertyBuilder0(builder.setAdditionalProperties(additionalProperties));
+      }
+
+      public AllOfPojo1Dto build(){
+        return builder.build();
+      }
+    }
+  }
+}
+]
+
+
+mappedProperties=[
+package com.github.muehmar;
+
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.github.muehmar.openapi.util.JacksonNullContainer;
+import com.github.muehmar.openapi.util.NullableAdditionalProperty;
+import com.github.muehmar.openapi.util.Tristate;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import javax.validation.Valid;
+import javax.validation.constraints.AssertTrue;
+import tools.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.annotation.JsonPOJOBuilder;
+
+@JsonDeserialize(builder = ObjectPojo1Dto.Builder.class)
+@JsonAutoDetect(
+    getterVisibility = JsonAutoDetect.Visibility.NONE,
+    isGetterVisibility = JsonAutoDetect.Visibility.NONE,
+    setterVisibility = JsonAutoDetect.Visibility.NONE,
+    creatorVisibility = JsonAutoDetect.Visibility.NONE,
+    fieldVisibility = JsonAutoDetect.Visibility.NONE)
+public class ObjectPojo1Dto {
+  private final String value;
+  private final boolean isValueNotNull;
+  private final String valueUpper;
+  private final boolean isValueUpperNull;
+  private final String mandatory;
+  private final boolean isMandatoryPresent;
+  private final Map<String, Object> additionalProperties;
+
+  ObjectPojo1Dto(
+      String value,
+      boolean isValueNotNull,
+      String valueUpper,
+      boolean isValueUpperNull,
+      String mandatory,
+      boolean isMandatoryPresent,
+      Map<String, Object> additionalProperties
+    ) {
+    this.value = value;
+    this.isValueNotNull = isValueNotNull;
+    this.valueUpper = valueUpper;
+    this.isValueUpperNull = isValueUpperNull;
+    this.mandatory = mandatory;
+    this.isMandatoryPresent = isMandatoryPresent;
+    this.additionalProperties = Collections.unmodifiableMap(additionalProperties);
+  }
+
+  /**
+   * value
+   */
+  public Optional<String> getValue() {
+    return Optional.ofNullable(value);
+  }
+
+  /**
+   * value
+   */
+  public String getValueOr(String defaultValue) {
+    return this.value == null
+        ? defaultValue
+        : this.value;
+  }
+
+  @JsonProperty("value")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String getValueJson() {
+    return value;
+  }
+
+  private String getValue_() {
+    return value;
+  }
+
+  @AssertTrue(message = "value is required to be non-null but is null")
+  private boolean isValueNotNull() {
+    return isValueNotNull;
+  }
+.
+.
+  /**
+   * Value
+   */
+  public Tristate<String> getValueUpper() {
+    return Tristate.ofNullableAndNullFlag(valueUpper, isValueUpperNull);
+  }
+
+  @JsonProperty("Value")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Object getValueUpperJson() {
+    return isValueUpperNull ? new JacksonNullContainer<>(valueUpper) : valueUpper;
+  }
+
+  private String getValueUpper_() {
+    return valueUpper;
+  }
+.
+.
+  /**
+   * nullableRequired
+   */
+  public Optional<String> getMandatory() {
+    return Optional.ofNullable(mandatory);
+  }
+
+  /**
+   * nullableRequired
+   */
+  public String getMandatoryOr(String defaultValue) {
+    return this.mandatory == null
+        ? defaultValue
+        : this.mandatory;
+  }
+
+  @JsonProperty("nullableRequired")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Object getMandatoryJson() {
+    return isMandatoryPresent ? new JacksonNullContainer<>(mandatory) : null;
+  }
+
+  private String getMandatory_() {
+    return mandatory;
+  }
+
+  @AssertTrue(message = "mandatory is required but it is not present")
+  private boolean isMandatoryPresent() {
+    return isMandatoryPresent;
+  }
+
+  @Valid
+  @JsonAnyGetter
+  private Map<String, Object> getAdditionalProperties_() {
+    return additionalProperties;
+  }
+
+  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+    return additionalProperties.entrySet().stream()
+        .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
+        .collect(Collectors.toList());
+  }
+
+  /**
+   * Returns the additional property with {@code key} where the {@link Tristate}
+   * class represents the possible three states of the property: present and
+   * non-null, present and null, absent.
+   */
+  public Tristate<Object> getAdditionalProperty(String key) {
+    if (additionalProperties.containsKey(key)) {
+      return Optional.ofNullable(additionalProperties.get(key))
+          .map(Tristate::ofValue)
+          .orElseGet(Tristate::ofNull);
+    } else {
+      return Tristate.ofAbsent();
+    }
+  }
+
+  /**
+   * Returns the number of present properties of this object.
+   */
+  public int getPropertyCount() {
+    return
+      (value != null ? 1 : 0) +
+      ((isValueUpperNull || valueUpper != null) ? 1 : 0) +
+      (isMandatoryPresent ? 1 : 0) +
+      additionalProperties.size();
+  }
+
+  /**
+   * value
+   */
+  public ObjectPojo1Dto withValue(String value) {
+    return
+      new ObjectPojo1Dto(
+        value,
+        true,
+        valueUpper,
+        isValueUpperNull,
+        mandatory,
+        isMandatoryPresent,
+        additionalProperties
+      );
+  }
+
+  /**
+   * value
+   */
+  public ObjectPojo1Dto withValue(Optional<String> value) {
+    return
+      new ObjectPojo1Dto(
+        value.orElse(null),
+        true,
+        valueUpper,
+        isValueUpperNull,
+        mandatory,
+        isMandatoryPresent,
+        additionalProperties
+      );
+  }
+
+  /**
+   * Value
+   */
+  public ObjectPojo1Dto withValueUpper(String valueUpper) {
+    return
+      new ObjectPojo1Dto(
+        value,
+        isValueNotNull,
+        valueUpper,
+        false,
+        mandatory,
+        isMandatoryPresent,
+        additionalProperties
+      );
+  }
+
+  /**
+   * Value
+   */
+  public ObjectPojo1Dto withValueUpper(Tristate<String> valueUpper) {
+    return
+      new ObjectPojo1Dto(
+        value,
+        isValueNotNull,
+        valueUpper.onValue(val -> val).onNull(() -> null).onAbsent(() -> null),
+        valueUpper.onValue(ignore -> false).onNull(() -> true).onAbsent(() -> false),
+        mandatory,
+        isMandatoryPresent,
+        additionalProperties
+      );
+  }
+
+  /**
+   * nullableRequired
+   */
+  public ObjectPojo1Dto withMandatory(String mandatory) {
+    return
+      new ObjectPojo1Dto(
+        value,
+        isValueNotNull,
+        valueUpper,
+        isValueUpperNull,
+        mandatory,
+        true,
+        additionalProperties
+      );
+  }
+
+  /**
+   * nullableRequired
+   */
+  public ObjectPojo1Dto withMandatory(Optional<String> mandatory) {
+    return
+      new ObjectPojo1Dto(
+        value,
+        isValueNotNull,
+        valueUpper,
+        isValueUpperNull,
+        mandatory.orElse(null),
+        true,
+        additionalProperties
+      );
+  }
+
+  boolean isValid() {
+    return new Validator().isValid();
+  }
+
+  private class Validator {
+    private boolean isValueValid() {
+      return isValueNotNull;
+    }
+
+    private boolean isValueUpperValid() {
+      return true;
+    }
+
+    private boolean isMandatoryValid() {
+      return isMandatoryPresent;
+    }
+
+    private boolean isAdditionalPropertiesValid() {
+      if(getAdditionalProperties_() != null) {
+        return getAdditionalProperties_().values().stream().allMatch(this::isAdditionalPropertiesValueValid);
+      }
+
+      return false;
+    }
+
+    private boolean isAdditionalPropertiesValueValid(Object additionalPropertiesValue) {
+      return true;
+    }
+
+    private boolean isValid() {
+      return isValueValid()
+          && isValueUpperValid()
+          && isMandatoryValid()
+          && isAdditionalPropertiesValid();
+    }
+  }
+
+  @Override
+  public boolean equals(Object obj) {
+    if (this == obj) return true;
+    if (obj == null || this.getClass() != obj.getClass()) return false;
+    final ObjectPojo1Dto other = (ObjectPojo1Dto) obj;
+    return Objects.deepEquals(this.value, other.value)
+        && Objects.deepEquals(this.isValueNotNull, other.isValueNotNull)
+        && Objects.deepEquals(this.valueUpper, other.valueUpper)
+        && Objects.deepEquals(this.isValueUpperNull, other.isValueUpperNull)
+        && Objects.deepEquals(this.mandatory, other.mandatory)
+        && Objects.deepEquals(this.isMandatoryPresent, other.isMandatoryPresent)
+        && Objects.deepEquals(this.additionalProperties, other.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(
+      value,
+      isValueNotNull,
+      valueUpper,
+      isValueUpperNull,
+      mandatory,
+      isMandatoryPresent,
+      additionalProperties
+    );
+  }
+
+  @Override
+  public String toString() {
+    return "ObjectPojo1Dto{" +
+      "value=" + "'" + value + "'" + ", " +
+      "isValueNotNull=" + isValueNotNull + ", " +
+      "valueUpper=" + "'" + valueUpper + "'" + ", " +
+      "isValueUpperNull=" + isValueUpperNull + ", " +
+      "mandatory=" + "'" + mandatory + "'" + ", " +
+      "isMandatoryPresent=" + isMandatoryPresent + ", " +
+      "additionalProperties=" + additionalProperties +
+      "}";
+  }
+
+  @JsonPOJOBuilder(withPrefix = "set")
+  @JsonAutoDetect(
+      getterVisibility = JsonAutoDetect.Visibility.NONE,
+      isGetterVisibility = JsonAutoDetect.Visibility.NONE,
+      setterVisibility = JsonAutoDetect.Visibility.NONE,
+      creatorVisibility = JsonAutoDetect.Visibility.NONE,
+      fieldVisibility = JsonAutoDetect.Visibility.NONE)
+  public static final class Builder {
+
+    private Builder() {
+    }
+
+    private String value;
+    private boolean isValueNotNull = true;
+    private String valueUpper;
+    private boolean isValueUpperNull = false;
+    private String mandatory;
+    private boolean isMandatoryPresent = false;
+    private Map<String, Object> additionalProperties = new HashMap<>();
+
+    @JsonProperty("value")
+    private Builder setValueJson(String value) {
+      this.value = value;
+      this.isValueNotNull = value != null;
+      return this;
+    }
+
+    /**
+     * value
+     */
+    public Builder setValue(String value) {
+      this.value = value;
+      this.isValueNotNull = value != null;
+      return this;
+    }
+
+    /**
+     * value
+     */
+    public Builder setValue(Optional<String> value) {
+      this.value = value.orElse(null);
+      this.isValueNotNull = true;
+      return this;
+    }
+
+    @JsonProperty("Value")
+    private Builder setValueUpperJson(String valueUpper) {
+      this.valueUpper = valueUpper;
+      this.isValueUpperNull = valueUpper == null;
+      return this;
+    }
+
+    /**
+     * Value
+     */
+    public Builder setValueUpper(String valueUpper) {
+      this.valueUpper = valueUpper;
+      this.isValueUpperNull = valueUpper == null;
+      return this;
+    }
+
+    /**
+     * Value
+     */
+    public Builder setValueUpper(Tristate<String> valueUpper) {
+      this.valueUpper = valueUpper.onValue(val -> val).onNull(() -> null).onAbsent(() -> null);
+      this.isValueUpperNull = valueUpper.onValue(ignore -> false).onNull(() -> true).onAbsent(() -> false);
+      return this;
+    }
+
+    @JsonProperty("nullableRequired")
+    private Builder setMandatoryJson(String mandatory) {
+      this.mandatory = mandatory;
+      this.isMandatoryPresent = true;
+      return this;
+    }
+
+    /**
+     * nullableRequired
+     */
+    private Builder setMandatory(String mandatory) {
+      this.mandatory = mandatory;
+      this.isMandatoryPresent = true;
+      return this;
+    }
+
+    /**
+     * nullableRequired
+     */
+    private Builder setMandatory(Optional<String> mandatory) {
+      this.mandatory = mandatory.orElse(null);
+      this.isMandatoryPresent = true;
+      return this;
+    }
+
+    @JsonAnySetter
+    public Builder addAdditionalProperty(String key, Object value) {
+      this.additionalProperties.put(key, value);
+      return this;
+    }
+
+    public Builder addAdditionalProperty(String key, Tristate<Object> value) {
+      value
+          .onValue(val -> this.additionalProperties.put(key, val))
+          .onNull(() -> this.additionalProperties.put(key, null))
+          .onAbsent(() -> null);
+      return this;
+    }
+
+    public Builder setAdditionalProperties(Map<String, Object> additionalProperties) {
+      this.additionalProperties = new HashMap<>(additionalProperties);
+      return this;
+    }
+
+    public ObjectPojo1Dto build() {
+      additionalProperties.remove("value");
+      additionalProperties.remove("Value");
+      additionalProperties.remove("nullableRequired");
+
+      return new ObjectPojo1Dto(value, isValueNotNull, valueUpper, isValueUpperNull, mandatory, isMandatoryPresent, additionalProperties);
+    }
+  }
+
+  /**
+   * Instantiates a new staged builder. Explicit properties have precedence over
+   * additional properties, i.e. an additional property with the same name as an
+   * explicit property will be discarded.
+   */
+  public static BuilderStages.FullPropertyBuilder0 fullBuilder() {
+    return new BuilderStages.FullPropertyBuilder0(new Builder());
+  }
+
+  /**
+   * Instantiates a new staged builder. Explicit properties have precedence over
+   * additional properties, i.e. an additional property with the same name as an
+   * explicit property will be discarded.
+   */
+  public static BuilderStages.FullPropertyBuilder0 fullObjectPojo1DtoBuilder() {
+    return new BuilderStages.FullPropertyBuilder0(new Builder());
+  }
+
+  /**
+   * Instantiates a new staged builder. Explicit properties have precedence over
+   * additional properties, i.e. an additional property with the same name as an
+   * explicit property will be discarded.
+   */
+  public static BuilderStages.PropertyBuilder0 builder() {
+    return new BuilderStages.PropertyBuilder0(new Builder());
+  }
+
+  /**
+   * Instantiates a new staged builder. Explicit properties have precedence over
+   * additional properties, i.e. an additional property with the same name as an
+   * explicit property will be discarded.
+   */
+  public static BuilderStages.PropertyBuilder0 objectPojo1DtoBuilder() {
+    return new BuilderStages.PropertyBuilder0(new Builder());
+  }
+
+  public static final class BuilderStages {
+    private BuilderStages() {}
+
+    public static final class FullPropertyBuilder0 {
+      private final Builder builder;
+
+      private FullPropertyBuilder0(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * nullableRequired
+       */
+      public FullOptPropertyBuilder0 setMandatory(String mandatory) {
+        return new FullOptPropertyBuilder0(builder.setMandatory(mandatory));
+      }
+
+      /**
+       * nullableRequired
+       */
+      public FullOptPropertyBuilder0 setMandatory(Optional<String> mandatory) {
+        return new FullOptPropertyBuilder0(builder.setMandatory(mandatory));
+      }
+
+    }
+
+    public static final class FullOptPropertyBuilder0 {
+      private final Builder builder;
+
+      private FullOptPropertyBuilder0(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * value
+       */
+      public FullOptPropertyBuilder1 setValue(String value) {
+        return new FullOptPropertyBuilder1(builder.setValue(value));
+      }
+
+      /**
+       * value
+       */
+      public FullOptPropertyBuilder1 setValue(Optional<String> value) {
+        return new FullOptPropertyBuilder1(builder.setValue(value));
+      }
+
+    }
+
+    public static final class FullOptPropertyBuilder1 {
+      private final Builder builder;
+
+      private FullOptPropertyBuilder1(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * Value
+       */
+      public FullOptPropertyBuilder2 setValueUpper(String valueUpper) {
+        return new FullOptPropertyBuilder2(builder.setValueUpper(valueUpper));
+      }
+
+      /**
+       * Value
+       */
+      public FullOptPropertyBuilder2 setValueUpper(Tristate<String> valueUpper) {
+        return new FullOptPropertyBuilder2(builder.setValueUpper(valueUpper));
+      }
+
+    }
+
+    public static final class FullOptPropertyBuilder2 {
+      private final Builder builder;
+
+      private FullOptPropertyBuilder2(Builder builder) {
+        this.builder = builder;
+      }
+
+      public FullOptPropertyBuilder2 addAdditionalProperty(String key, Object value) {
+        return new FullOptPropertyBuilder2(builder.addAdditionalProperty(key, value));
+      }
+
+      public FullOptPropertyBuilder2 addAdditionalProperty(String key, Tristate<Object> value) {
+        return new FullOptPropertyBuilder2(builder.addAdditionalProperty(key, value));
+      }
+
+      public FullOptPropertyBuilder2 setAdditionalProperties(Map<String, Object> additionalProperties) {
+        return new FullOptPropertyBuilder2(builder.setAdditionalProperties(additionalProperties));
+      }
+
+      public ObjectPojo1Dto build(){
+        return builder.build();
+      }
+    }
+
+    public static final class PropertyBuilder0 {
+      private final Builder builder;
+
+      private PropertyBuilder0(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * nullableRequired
+       */
+      public PropertyBuilder1 setMandatory(String mandatory) {
+        return new PropertyBuilder1(builder.setMandatory(mandatory));
+      }
+
+      /**
+       * nullableRequired
+       */
+      public PropertyBuilder1 setMandatory(Optional<String> mandatory) {
+        return new PropertyBuilder1(builder.setMandatory(mandatory));
+      }
+
+    }
+
+    public static final class PropertyBuilder1 {
+      private final Builder builder;
+
+      private PropertyBuilder1(Builder builder) {
+        this.builder = builder;
+      }
+
+      public OptPropertyBuilder0 andAllOptionals(){
+        return new OptPropertyBuilder0(builder);
+      }
+
+      public Builder andOptionals(){
+        return builder;
+      }
+
+      public ObjectPojo1Dto build(){
+        return builder.build();
+      }
+    }
+
+    public static final class OptPropertyBuilder0 {
+      private final Builder builder;
+
+      private OptPropertyBuilder0(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * value
+       */
+      public OptPropertyBuilder1 setValue(String value) {
+        return new OptPropertyBuilder1(builder.setValue(value));
+      }
+
+      /**
+       * value
+       */
+      public OptPropertyBuilder1 setValue(Optional<String> value) {
+        return new OptPropertyBuilder1(builder.setValue(value));
+      }
+
+    }
+
+    public static final class OptPropertyBuilder1 {
+      private final Builder builder;
+
+      private OptPropertyBuilder1(Builder builder) {
+        this.builder = builder;
+      }
+
+      /**
+       * Value
+       */
+      public OptPropertyBuilder2 setValueUpper(String valueUpper) {
+        return new OptPropertyBuilder2(builder.setValueUpper(valueUpper));
+      }
+
+      /**
+       * Value
+       */
+      public OptPropertyBuilder2 setValueUpper(Tristate<String> valueUpper) {
+        return new OptPropertyBuilder2(builder.setValueUpper(valueUpper));
+      }
+
+    }
+
+    public static final class OptPropertyBuilder2 {
+      private final Builder builder;
+
+      private OptPropertyBuilder2(Builder builder) {
+        this.builder = builder;
+      }
+
+      public OptPropertyBuilder2 addAdditionalProperty(String key, Object value) {
+        return new OptPropertyBuilder2(builder.addAdditionalProperty(key, value));
+      }
+
+      public OptPropertyBuilder2 addAdditionalProperty(String key, Tristate<Object> value) {
+        return new OptPropertyBuilder2(builder.addAdditionalProperty(key, value));
+      }
+
+      public OptPropertyBuilder2 setAdditionalProperties(Map<String, Object> additionalProperties) {
+        return new OptPropertyBuilder2(builder.setAdditionalProperties(additionalProperties));
+      }
+
+      public ObjectPojo1Dto build(){
+        return builder.build();
+      }
+    }
+  }
+}
+]
+
+
+mappedPropertiesWithInlineEnums=[
+package com.github.muehmar;
+
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonValue;
+import com.github.muehmar.openapi.util.NullableAdditionalProperty;
+import com.github.muehmar.openapi.util.Tristate;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import javax.validation.Valid;
+import javax.validation.constraints.AssertTrue;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Pattern;
+import tools.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.annotation.JsonPOJOBuilder;
+
+@JsonDeserialize(builder = ObjectDto.Builder.class)
+@JsonAutoDetect(
+    getterVisibility = JsonAutoDetect.Visibility.NONE,
+    isGetterVisibility = JsonAutoDetect.Visibility.NONE,
+    setterVisibility = JsonAutoDetect.Visibility.NONE,
+    creatorVisibility = JsonAutoDetect.Visibility.NONE,
+    fieldVisibility = JsonAutoDetect.Visibility.NONE)
+public class ObjectDto {
+  private final String status;
+  private final boolean isStatusNotNull;
+  private final List<String> statusList;
+  private final boolean isStatusListNotNull;
+  private final List<String> history;
+  private final boolean isHistoryNotNull;
+  private final String userRole;
+  private final boolean isUserRoleNotNull;
+  private final Map<String, Object> additionalProperties;
+
+  ObjectDto(
+      String status,
+      boolean isStatusNotNull,
+      List<String> statusList,
+      boolean isStatusListNotNull,
+      List<String> history,
+      boolean isHistoryNotNull,
+      String userRole,
+      boolean isUserRoleNotNull,
+      Map<String, Object> additionalProperties
+    ) {
+    this.status = status;
+    this.isStatusNotNull = isStatusNotNull;
+    this.statusList = statusList;
+    this.isStatusListNotNull = isStatusListNotNull;
+    this.history = history;
+    this.isHistoryNotNull = isHistoryNotNull;
+    this.userRole = userRole;
+    this.isUserRoleNotNull = isUserRoleNotNull;
+    this.additionalProperties = Collections.unmodifiableMap(additionalProperties);
+  }
+
+  @JsonAutoDetect(
+      getterVisibility = JsonAutoDetect.Visibility.NONE,
+      isGetterVisibility = JsonAutoDetect.Visibility.NONE,
+      setterVisibility = JsonAutoDetect.Visibility.NONE,
+      creatorVisibility = JsonAutoDetect.Visibility.NONE,
+      fieldVisibility = JsonAutoDetect.Visibility.NONE)
+  public enum StatusEnum {
+    ACTIVE("active", ""),
+    INACTIVE("inactive", "");
+
+    private final String value;
+    private final String description;
+
+    StatusEnum(String value, String description) {
+      this.value = value;
+      this.description = description;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    boolean isValid() {
+      return true;
+    }
+
+    @Override
+    public String toString() {
+      return value;
+    }
+
+    @JsonCreator
+    public static StatusEnum fromValue(String value) {
+      for (StatusEnum e: StatusEnum.values()) {
+        if (e.value.equals(value)) {
+          return e;
+        }
+      }
+      final String possibleValues =
+        Stream.of(values()).map(StatusEnum::getValue).collect(Collectors.joining(", "));
+      throw new IllegalArgumentException(
+        "Unexpected value '"
+          + value
+          + "' for StatusEnum, possible values are ["
+          + possibleValues
+          + "]");
+    }
+  }
+
+  @JsonAutoDetect(
+      getterVisibility = JsonAutoDetect.Visibility.NONE,
+      isGetterVisibility = JsonAutoDetect.Visibility.NONE,
+      setterVisibility = JsonAutoDetect.Visibility.NONE,
+      creatorVisibility = JsonAutoDetect.Visibility.NONE,
+      fieldVisibility = JsonAutoDetect.Visibility.NONE)
+  public enum StatusListEnum {
+    ACTIVE("active", ""),
+    INACTIVE("inactive", "");
+
+    private final String value;
+    private final String description;
+
+    StatusListEnum(String value, String description) {
+      this.value = value;
+      this.description = description;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    boolean isValid() {
+      return true;
+    }
+
+    @Override
+    public String toString() {
+      return value;
+    }
+
+    @JsonCreator
+    public static StatusListEnum fromValue(String value) {
+      for (StatusListEnum e: StatusListEnum.values()) {
+        if (e.value.equals(value)) {
+          return e;
+        }
+      }
+      final String possibleValues =
+        Stream.of(values()).map(StatusListEnum::getValue).collect(Collectors.joining(", "));
+      throw new IllegalArgumentException(
+        "Unexpected value '"
+          + value
+          + "' for StatusListEnum, possible values are ["
+          + possibleValues
+          + "]");
+    }
+  }
+
+  @JsonAutoDetect(
+      getterVisibility = JsonAutoDetect.Visibility.NONE,
+      isGetterVisibility = JsonAutoDetect.Visibility.NONE,
+      setterVisibility = JsonAutoDetect.Visibility.NONE,
+      creatorVisibility = JsonAutoDetect.Visibility.NONE,
+      fieldVisibility = JsonAutoDetect.Visibility.NONE)
+  public enum HistoryEnum {
+    OLD("old", ""),
+    NEW("new", "");
+
+    private final String value;
+    private final String description;
+
+    HistoryEnum(String value, String description) {
+      this.value = value;
+      this.description = description;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    boolean isValid() {
+      return true;
+    }
+
+    @Override
+    public String toString() {
+      return value;
+    }
+
+    @JsonCreator
+    public static HistoryEnum fromValue(String value) {
+      for (HistoryEnum e: HistoryEnum.values()) {
+        if (e.value.equals(value)) {
+          return e;
+        }
+      }
+      final String possibleValues =
+        Stream.of(values()).map(HistoryEnum::getValue).collect(Collectors.joining(", "));
+      throw new IllegalArgumentException(
+        "Unexpected value '"
+          + value
+          + "' for HistoryEnum, possible values are ["
+          + possibleValues
+          + "]");
+    }
+  }
+
+  public Optional<StatusEnum> getStatus() {
+    return Optional.ofNullable(status).map(value -> StatusEnum.fromValue(value));
+  }
+
+  public StatusEnum getStatusOr(StatusEnum defaultValue) {
+    return this.status == null
+        ? defaultValue
+        : StatusEnum.fromValue(this.status);
+  }
+
+  @JsonProperty("status")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String getStatusJson() {
+    return status;
+  }
+
+  @Pattern(regexp="active|inactive")
+  private String getStatus_() {
+    return status;
+  }
+
+  @AssertTrue(message = "status is required to be non-null but is null")
+  private boolean isStatusNotNull() {
+    return isStatusNotNull;
+  }
+.
+.
+  public Optional<List<StatusListEnum>> getStatusList() {
+    return mapList(
+        statusList,
+        i -> StatusListEnum.fromValue(i),
+        Function.identity(),
+        Function.identity(),
+        Optional::ofNullable
+    );
+  }
+
+  public List<StatusListEnum> getStatusListOr(List<StatusListEnum> defaultValue) {
+    return this.statusList == null
+        ? defaultValue
+        : mapList(
+            statusList,
+            i -> StatusListEnum.fromValue(i),
+            Function.identity(),
+            Function.identity(),
+            Function.identity()
+        );
+  }
+
+  @JsonProperty("Status")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private List<String> getStatusListJson() {
+    return statusList;
+  }
+
+  private List<@NotNull @Pattern(regexp="active|inactive") String> getStatusList_() {
+    return statusList;
+  }
+
+  @AssertTrue(message = "statusList is required to be non-null but is null")
+  private boolean isStatusListNotNull() {
+    return isStatusListNotNull;
+  }
+.
+.
+  public Optional<List<HistoryEnum>> getHistory() {
+    return mapList(
+        history,
+        i -> HistoryEnum.fromValue(i),
+        Function.identity(),
+        Function.identity(),
+        Optional::ofNullable
+    );
+  }
+
+  public List<HistoryEnum> getHistoryOr(List<HistoryEnum> defaultValue) {
+    return this.history == null
+        ? defaultValue
+        : mapList(
+            history,
+            i -> HistoryEnum.fromValue(i),
+            Function.identity(),
+            Function.identity(),
+            Function.identity()
+        );
+  }
+
+  @JsonProperty("statusHistory")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private List<String> getHistoryJson() {
+    return history;
+  }
+
+  private List<@NotNull @Pattern(regexp="old|new") String> getHistory_() {
+    return history;
+  }
+
+  @AssertTrue(message = "history is required to be non-null but is null")
+  private boolean isHistoryNotNull() {
+    return isHistoryNotNull;
+  }
+.
+.
+  public Optional<RoleDto> getUserRole() {
+    return Optional.ofNullable(userRole).map(value -> RoleDto.fromValue(value));
+  }
+
+  public RoleDto getUserRoleOr(RoleDto defaultValue) {
+    return this.userRole == null
+        ? defaultValue
+        : RoleDto.fromValue(this.userRole);
+  }
+
+  @JsonProperty("role")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String getUserRoleJson() {
+    return userRole;
+  }
+
+  @Pattern(regexp="admin|user")
+  private String getUserRole_() {
+    return userRole;
+  }
+
+  @AssertTrue(message = "userRole is required to be non-null but is null")
+  private boolean isUserRoleNotNull() {
+    return isUserRoleNotNull;
+  }
+
+  @Valid
+  @JsonAnyGetter
+  private Map<String, Object> getAdditionalProperties_() {
+    return additionalProperties;
+  }
+
+  public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
+    return additionalProperties.entrySet().stream()
+        .map(entry -> NullableAdditionalProperty.ofNullable(entry.getKey(), entry.getValue()))
+        .collect(Collectors.toList());
+  }
+
+  /**
+   * Returns the additional property with {@code key} where the {@link Tristate}
+   * class represents the possible three states of the property: present and
+   * non-null, present and null, absent.
+   */
+  public Tristate<Object> getAdditionalProperty(String key) {
+    if (additionalProperties.containsKey(key)) {
+      return Optional.ofNullable(additionalProperties.get(key))
+          .map(Tristate::ofValue)
+          .orElseGet(Tristate::ofNull);
+    } else {
+      return Tristate.ofAbsent();
+    }
+  }
+
+  /**
+   * Returns the number of present properties of this object.
+   */
+  public int getPropertyCount() {
+    return
+      (status != null ? 1 : 0) +
+      (statusList != null ? 1 : 0) +
+      (history != null ? 1 : 0) +
+      (userRole != null ? 1 : 0) +
+      additionalProperties.size();
+  }
+
+  public ObjectDto withStatus(StatusEnum status) {
+    return
+      new ObjectDto(
+        status.getValue(),
+        true,
+        statusList,
+        isStatusListNotNull,
+        history,
+        isHistoryNotNull,
+        userRole,
+        isUserRoleNotNull,
+        additionalProperties
+      );
+  }
+
+  public ObjectDto withStatus(Optional<StatusEnum> status) {
+    return
+      new ObjectDto(
+        status.map(val -> val.getValue()).orElse(null),
+        true,
+        statusList,
+        isStatusListNotNull,
+        history,
+        isHistoryNotNull,
+        userRole,
+        isUserRoleNotNull,
+        additionalProperties
+      );
+  }
+
+  public ObjectDto withStatusList(List<StatusListEnum> statusList) {
+    return
+      new ObjectDto(
+        status,
+        isStatusNotNull,
+        unmapList(
+            statusList,
+            Function.identity(),
+            Function.identity(),
+            Function.identity(),
+            i -> i.getValue()
+        ),
+        true,
+        history,
+        isHistoryNotNull,
+        userRole,
+        isUserRoleNotNull,
+        additionalProperties
+      );
+  }
+
+  public ObjectDto withStatusList(Optional<List<StatusListEnum>> statusList) {
+    return
+      new ObjectDto(
+        status,
+        isStatusNotNull,
+        unmapList(
+            statusList,
+            l -> l.orElse(null),
+            Function.identity(),
+            Function.identity(),
+            i -> i.getValue()
+        ),
+        true,
+        history,
+        isHistoryNotNull,
+        userRole,
+        isUserRoleNotNull,
+        additionalProperties
+      );
+  }
+
+  public ObjectDto withHistory(List<HistoryEnum> history) {
+    return
+      new ObjectDto(
+        status,
+        isStatusNotNull,
+        statusList,
+        isStatusListNotNull,
+        unmapList(
+            history,
+            Function.identity(),
+            Function.identity(),
+            Function.identity(),
+            i -> i.getValue()
+        ),
+        true,
+        userRole,
+        isUserRoleNotNull,
+        additionalProperties
+      );
+  }
+
+  public ObjectDto withHistory(Optional<List<HistoryEnum>> history) {
+    return
+      new ObjectDto(
+        status,
+        isStatusNotNull,
+        statusList,
+        isStatusListNotNull,
+        unmapList(
+            history,
+            l -> l.orElse(null),
+            Function.identity(),
+            Function.identity(),
+            i -> i.getValue()
+        ),
+        true,
+        userRole,
+        isUserRoleNotNull,
+        additionalProperties
+      );
+  }
+
+  public ObjectDto withUserRole(RoleDto userRole) {
+    return
+      new ObjectDto(
+        status,
+        isStatusNotNull,
+        statusList,
+        isStatusListNotNull,
+        history,
+        isHistoryNotNull,
+        userRole.getValue(),
+        true,
+        additionalProperties
+      );
+  }
+
+  public ObjectDto withUserRole(Optional<RoleDto> userRole) {
+    return
+      new ObjectDto(
+        status,
+        isStatusNotNull,
+        statusList,
+        isStatusListNotNull,
+        history,
+        isHistoryNotNull,
+        userRole.map(val -> val.getValue()).orElse(null),
+        true,
+        additionalProperties
+      );
+  }
+
+  private static <A, B, C, D, E> List<E> unmapList(
+      A list,
+      Function<A, B> unwrapList,
+      Function<B, List<C>> unmapListType,
+      Function<C, D> unwrapListItem,
+      Function<D, E> unmapListItemType) {
+    if (list == null) {
+      return null;
+    }
+
+    final B unwrappedList = unwrapList.apply(list);
+
+    if (unwrappedList == null) {
+      return null;
+    }
+
+    final List<C> unmappedListType = unmapListType.apply(unwrappedList);
+
+    if (unmappedListType == null) {
+      return null;
+    }
+
+    return unmappedListType.stream()
+        .map(i -> i != null ? unwrapListItem.apply(i) : null)
+        .map(i -> i != null ? unmapListItemType.apply(i) : null)
+        .collect(Collectors.toList());
+  }
+
+  private static <A, B, C, D, E> E mapList(
+      List<A> list,
+      Function<A, B> mapListItemType,
+      Function<B, C> wrapListItem,
+      Function<List<C>, D> mapListType,
+      Function<D, E> wrapListType) {
+    if (list == null) {
+      return wrapListType.apply(null);
+    }
+
+    final List<C> mappedListType =
+        list.stream()
+            .map(i -> i != null ? mapListItemType.apply(i) : null)
+            .map(wrapListItem)
+            .collect(Collectors.toList());
+
+    return wrapListType.apply(mapListType.apply(mappedListType));
+  }
+
+  boolean isValid() {
+    return new Validator().isValid();
+  }
+
+  private class Validator {
+    private boolean isStatusValid() {
+      if(status != null) {
+        return java.util.regex.Pattern.matches("active|inactive", status);
+      }
+
+      return isStatusNotNull;
+    }
+
+    private boolean isStatusListValid() {
+      if(statusList != null) {
+        return statusList.stream().allMatch(this::isStatusListValueValid);
+      }
+
+      return isStatusListNotNull;
+    }
+
+    private boolean isStatusListValueValid(String statusListValue) {
+      if(statusListValue != null) {
+        return java.util.regex.Pattern.matches("active|inactive", statusListValue);
+      }
+
+      return false;
+    }
+
+    private boolean isHistoryValid() {
+      if(history != null) {
+        return history.stream().allMatch(this::isHistoryValueValid);
+      }
+
+      return isHistoryNotNull;
+    }
+
+    private boolean isHistoryValueValid(String historyValue) {
+      if(historyValue != null) {
+        return java.util.regex.Pattern.matches("old|new", historyValue);
+      }
+
+      return false;
+    }
+
+    private boolean isUserRoleValid() {
+      if(userRole != null) {
+        return java.util.regex.Pattern.matches("admin|user", userRole);
+      }
+
+      return isUserRoleNotNull;
+    }
+
+    private boolean isAdditionalPropertiesValid() {
+      if(getAdditionalProperties_() != null) {
+        return getAdditionalProperties_().values().stream().allMatch(this::isAdditionalPropertiesValueValid);
+      }
+
+      return false;
+    }
+
+    private boolean isAdditionalPropertiesValueValid(Object additionalPropertiesValue) {
+      return true;
+    }
+
+    private boolean isValid() {
+      return isStatusValid()
+          && isStatusListValid()
+          && isHistoryValid()
+          && isUserRoleValid()
+          && isAdditionalPropertiesValid();
+    }
+  }
+
+  @Override
+  public boolean equals(Object obj) {
+    if (this == obj) return true;
+    if (obj == null || this.getClass() != obj.getClass()) return false;
+    final ObjectDto other = (ObjectDto) obj;
+    return Objects.deepEquals(this.status, other.status)
+        && Objects.deepEquals(this.isStatusNotNull, other.isStatusNotNull)
+        && Objects.deepEquals(this.statusList, other.statusList)
+        && Objects.deepEquals(this.isStatusListNotNull, other.isStatusListNotNull)
+        && Objects.deepEquals(this.history, other.history)
+        && Objects.deepEquals(this.isHistoryNotNull, other.isHistoryNotNull)
+        && Objects.deepEquals(this.userRole, other.userRole)
+        && Objects.deepEquals(this.isUserRoleNotNull, other.isUserRoleNotNull)
+        && Objects.deepEquals(this.additionalProperties, other.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(
+      status,
+      isStatusNotNull,
+      statusList,
+      isStatusListNotNull,
+      history,
+      isHistoryNotNull,
+      userRole,
+      isUserRoleNotNull,
+      additionalProperties
+    );
+  }
+
+  @Override
+  public String toString() {
+    return "ObjectDto{" +
+      "status=" + "'" + status + "'" + ", " +
+      "isStatusNotNull=" + isStatusNotNull + ", " +
+      "statusList=" + statusList + ", " +
+      "isStatusListNotNull=" + isStatusListNotNull + ", " +
+      "history=" + history + ", " +
+      "isHistoryNotNull=" + isHistoryNotNull + ", " +
+      "userRole=" + "'" + userRole + "'" + ", " +
+      "isUserRoleNotNull=" + isUserRoleNotNull + ", " +
+      "additionalProperties=" + additionalProperties +
+      "}";
+  }
+
+  @JsonPOJOBuilder(withPrefix = "set")
+  @JsonAutoDetect(
+      getterVisibility = JsonAutoDetect.Visibility.NONE,
+      isGetterVisibility = JsonAutoDetect.Visibility.NONE,
+      setterVisibility = JsonAutoDetect.Visibility.NONE,
+      creatorVisibility = JsonAutoDetect.Visibility.NONE,
+      fieldVisibility = JsonAutoDetect.Visibility.NONE)
+  public static final class Builder {
+
+    private Builder() {
+    }
+
+    private String status;
+    private boolean isStatusNotNull = true;
+    private List<String> statusList;
+    private boolean isStatusListNotNull = true;
+    private List<String> history;
+    private boolean isHistoryNotNull = true;
+    private String userRole;
+    private boolean isUserRoleNotNull = true;
+    private Map<String, Object> additionalProperties = new HashMap<>();
+
+    @JsonProperty("status")
+    private Builder setStatusJson(String status) {
+      this.status = status;
+      this.isStatusNotNull = status != null;
+      return this;
+    }
+
+    public Builder setStatus(StatusEnum status) {
+      this.status = status != null ? status.getValue() : null;
+      this.isStatusNotNull = status != null;
+      return this;
+    }
+
+    public Builder setStatus(Optional<StatusEnum> status) {
+      this.status = status.map(val -> val.getValue()).orElse(null);
+      this.isStatusNotNull = true;
+      return this;
+    }
+
+    @JsonProperty("Status")
+    private Builder setStatusListJson(List<String> statusList) {
+      this.statusList = statusList;
+      this.isStatusListNotNull = statusList != null;
+      return this;
+    }
+
+    public Builder setStatusList(List<StatusListEnum> statusList) {
+      this.statusList =
+          unmapList(
+              statusList,
+              Function.identity(),
+              Function.identity(),
+              Function.identity(),
+              i -> i.getValue()
+          );
+      this.isStatusListNotNull = statusList != null;
+      return this;
+    }
+
+    public Builder setStatusList(Optional<List<StatusListEnum>> statusList) {
+      this.statusList =
+          unmapList(
+              statusList,
+              l -> l.orElse(null),
+              Function.identity(),
+              Function.identity(),
+              i -> i.getValue()
+          );
+      this.isStatusListNotNull = true;
+      return this;
+    }
+
+    @JsonProperty("statusHistory")
+    private Builder setHistoryJson(List<String> history) {
+      this.history = history;
+      this.isHistoryNotNull = history != null;
+      return this;
+    }
+
+    public Builder setHistory(List<HistoryEnum> history) {
+      this.history =
+          unmapList(
+              history,
+              Function.identity(),
+              Function.identity(),
+              Function.identity(),
+              i -> i.getValue()
+          );
+      this.isHistoryNotNull = history != null;
+      return this;
+    }
+
+    public Builder setHistory(Optional<List<HistoryEnum>> history) {
+      this.history =
+          unmapList(
+              history,
+              l -> l.orElse(null),
+              Function.identity(),
+              Function.identity(),
+              i -> i.getValue()
+          );
+      this.isHistoryNotNull = true;
+      return this;
+    }
+
+    @JsonProperty("role")
+    private Builder setUserRoleJson(String userRole) {
+      this.userRole = userRole;
+      this.isUserRoleNotNull = userRole != null;
+      return this;
+    }
+
+    public Builder setUserRole(RoleDto userRole) {
+      this.userRole = userRole != null ? userRole.getValue() : null;
+      this.isUserRoleNotNull = userRole != null;
+      return this;
+    }
+
+    public Builder setUserRole(Optional<RoleDto> userRole) {
+      this.userRole = userRole.map(val -> val.getValue()).orElse(null);
+      this.isUserRoleNotNull = true;
+      return this;
+    }
+
+    @JsonAnySetter
+    public Builder addAdditionalProperty(String key, Object value) {
+      this.additionalProperties.put(key, value);
+      return this;
+    }
+
+    public Builder addAdditionalProperty(String key, Tristate<Object> value) {
+      value
+          .onValue(val -> this.additionalProperties.put(key, val))
+          .onNull(() -> this.additionalProperties.put(key, null))
+          .onAbsent(() -> null);
+      return this;
+    }
+
+    public Builder setAdditionalProperties(Map<String, Object> additionalProperties) {
+      this.additionalProperties = new HashMap<>(additionalProperties);
+      return this;
+    }
+
+    public ObjectDto build() {
+      additionalProperties.remove("status");
+      additionalProperties.remove("Status");
+      additionalProperties.remove("statusHistory");
+      additionalProperties.remove("role");
+
+      return new ObjectDto(status, isStatusNotNull, statusList, isStatusListNotNull, history, isHistoryNotNull, userRole, isUserRoleNotNull, additionalProperties);
+    }
+  }
+
+  /**
+   * Instantiates a new staged builder. Explicit properties have precedence over
+   * additional properties, i.e. an additional property with the same name as an
+   * explicit property will be discarded.
+   */
+  public static BuilderStages.FullOptPropertyBuilder0 fullBuilder() {
+    return new BuilderStages.FullOptPropertyBuilder0(new Builder());
+  }
+
+  /**
+   * Instantiates a new staged builder. Explicit properties have precedence over
+   * additional properties, i.e. an additional property with the same name as an
+   * explicit property will be discarded.
+   */
+  public static BuilderStages.FullOptPropertyBuilder0 fullObjectDtoBuilder() {
+    return new BuilderStages.FullOptPropertyBuilder0(new Builder());
+  }
+
+  /**
+   * Instantiates a new staged builder. Explicit properties have precedence over
+   * additional properties, i.e. an additional property with the same name as an
+   * explicit property will be discarded.
+   */
+  public static BuilderStages.PropertyBuilder0 builder() {
+    return new BuilderStages.PropertyBuilder0(new Builder());
+  }
+
+  /**
+   * Instantiates a new staged builder. Explicit properties have precedence over
+   * additional properties, i.e. an additional property with the same name as an
+   * explicit property will be discarded.
+   */
+  public static BuilderStages.PropertyBuilder0 objectDtoBuilder() {
+    return new BuilderStages.PropertyBuilder0(new Builder());
+  }
+
+  public static final class BuilderStages {
+    private BuilderStages() {}
+
+    public static final class FullOptPropertyBuilder0 {
+      private final Builder builder;
+
+      private FullOptPropertyBuilder0(Builder builder) {
+        this.builder = builder;
+      }
+
+      public FullOptPropertyBuilder1 setStatus(StatusEnum status) {
+        return new FullOptPropertyBuilder1(builder.setStatus(status));
+      }
+
+      public FullOptPropertyBuilder1 setStatus(Optional<StatusEnum> status) {
+        return new FullOptPropertyBuilder1(builder.setStatus(status));
+      }
+
+    }
+
+    public static final class FullOptPropertyBuilder1 {
+      private final Builder builder;
+
+      private FullOptPropertyBuilder1(Builder builder) {
+        this.builder = builder;
+      }
+
+      public FullOptPropertyBuilder2 setStatusList(List<StatusListEnum> statusList) {
+        return new FullOptPropertyBuilder2(builder.setStatusList(statusList));
+      }
+
+      public FullOptPropertyBuilder2 setStatusList(Optional<List<StatusListEnum>> statusList) {
+        return new FullOptPropertyBuilder2(builder.setStatusList(statusList));
+      }
+
+    }
+
+    public static final class FullOptPropertyBuilder2 {
+      private final Builder builder;
+
+      private FullOptPropertyBuilder2(Builder builder) {
+        this.builder = builder;
+      }
+
+      public FullOptPropertyBuilder3 setHistory(List<HistoryEnum> history) {
+        return new FullOptPropertyBuilder3(builder.setHistory(history));
+      }
+
+      public FullOptPropertyBuilder3 setHistory(Optional<List<HistoryEnum>> history) {
+        return new FullOptPropertyBuilder3(builder.setHistory(history));
+      }
+
+    }
+
+    public static final class FullOptPropertyBuilder3 {
+      private final Builder builder;
+
+      private FullOptPropertyBuilder3(Builder builder) {
+        this.builder = builder;
+      }
+
+      public FullOptPropertyBuilder4 setUserRole(RoleDto userRole) {
+        return new FullOptPropertyBuilder4(builder.setUserRole(userRole));
+      }
+
+      public FullOptPropertyBuilder4 setUserRole(Optional<RoleDto> userRole) {
+        return new FullOptPropertyBuilder4(builder.setUserRole(userRole));
+      }
+
+    }
+
+    public static final class FullOptPropertyBuilder4 {
+      private final Builder builder;
+
+      private FullOptPropertyBuilder4(Builder builder) {
+        this.builder = builder;
+      }
+
+      public FullOptPropertyBuilder4 addAdditionalProperty(String key, Object value) {
+        return new FullOptPropertyBuilder4(builder.addAdditionalProperty(key, value));
+      }
+
+      public FullOptPropertyBuilder4 addAdditionalProperty(String key, Tristate<Object> value) {
+        return new FullOptPropertyBuilder4(builder.addAdditionalProperty(key, value));
+      }
+
+      public FullOptPropertyBuilder4 setAdditionalProperties(Map<String, Object> additionalProperties) {
+        return new FullOptPropertyBuilder4(builder.setAdditionalProperties(additionalProperties));
+      }
+
+      public ObjectDto build(){
+        return builder.build();
+      }
+    }
+
+    public static final class PropertyBuilder0 {
+      private final Builder builder;
+
+      private PropertyBuilder0(Builder builder) {
+        this.builder = builder;
+      }
+
+      public OptPropertyBuilder0 andAllOptionals(){
+        return new OptPropertyBuilder0(builder);
+      }
+
+      public Builder andOptionals(){
+        return builder;
+      }
+
+      public ObjectDto build(){
+        return builder.build();
+      }
+    }
+
+    public static final class OptPropertyBuilder0 {
+      private final Builder builder;
+
+      private OptPropertyBuilder0(Builder builder) {
+        this.builder = builder;
+      }
+
+      public OptPropertyBuilder1 setStatus(StatusEnum status) {
+        return new OptPropertyBuilder1(builder.setStatus(status));
+      }
+
+      public OptPropertyBuilder1 setStatus(Optional<StatusEnum> status) {
+        return new OptPropertyBuilder1(builder.setStatus(status));
+      }
+
+    }
+
+    public static final class OptPropertyBuilder1 {
+      private final Builder builder;
+
+      private OptPropertyBuilder1(Builder builder) {
+        this.builder = builder;
+      }
+
+      public OptPropertyBuilder2 setStatusList(List<StatusListEnum> statusList) {
+        return new OptPropertyBuilder2(builder.setStatusList(statusList));
+      }
+
+      public OptPropertyBuilder2 setStatusList(Optional<List<StatusListEnum>> statusList) {
+        return new OptPropertyBuilder2(builder.setStatusList(statusList));
+      }
+
+    }
+
+    public static final class OptPropertyBuilder2 {
+      private final Builder builder;
+
+      private OptPropertyBuilder2(Builder builder) {
+        this.builder = builder;
+      }
+
+      public OptPropertyBuilder3 setHistory(List<HistoryEnum> history) {
+        return new OptPropertyBuilder3(builder.setHistory(history));
+      }
+
+      public OptPropertyBuilder3 setHistory(Optional<List<HistoryEnum>> history) {
+        return new OptPropertyBuilder3(builder.setHistory(history));
+      }
+
+    }
+
+    public static final class OptPropertyBuilder3 {
+      private final Builder builder;
+
+      private OptPropertyBuilder3(Builder builder) {
+        this.builder = builder;
+      }
+
+      public OptPropertyBuilder4 setUserRole(RoleDto userRole) {
+        return new OptPropertyBuilder4(builder.setUserRole(userRole));
+      }
+
+      public OptPropertyBuilder4 setUserRole(Optional<RoleDto> userRole) {
+        return new OptPropertyBuilder4(builder.setUserRole(userRole));
+      }
+
+    }
+
+    public static final class OptPropertyBuilder4 {
+      private final Builder builder;
+
+      private OptPropertyBuilder4(Builder builder) {
+        this.builder = builder;
+      }
+
+      public OptPropertyBuilder4 addAdditionalProperty(String key, Object value) {
+        return new OptPropertyBuilder4(builder.addAdditionalProperty(key, value));
+      }
+
+      public OptPropertyBuilder4 addAdditionalProperty(String key, Tristate<Object> value) {
+        return new OptPropertyBuilder4(builder.addAdditionalProperty(key, value));
+      }
+
+      public OptPropertyBuilder4 setAdditionalProperties(Map<String, Object> additionalProperties) {
+        return new OptPropertyBuilder4(builder.setAdditionalProperties(additionalProperties));
+      }
+
+      public ObjectDto build(){
+        return builder.build();
+      }
+    }
+  }
+}
+]

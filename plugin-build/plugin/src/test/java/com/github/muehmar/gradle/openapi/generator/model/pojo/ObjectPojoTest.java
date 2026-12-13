@@ -1,5 +1,6 @@
 package com.github.muehmar.gradle.openapi.generator.model.pojo;
 
+import static com.github.muehmar.gradle.openapi.generator.model.name.ComponentNames.componentName;
 import static com.github.muehmar.gradle.openapi.generator.model.name.PojoNames.pojoName;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -15,6 +16,7 @@ import com.github.muehmar.gradle.openapi.generator.model.name.PojoName;
 import com.github.muehmar.gradle.openapi.generator.model.type.ObjectType;
 import com.github.muehmar.gradle.openapi.generator.model.type.StandardObjectType;
 import com.github.muehmar.gradle.openapi.generator.model.type.StringType;
+import com.github.muehmar.gradle.openapi.generator.settings.PojoNameMapping;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -308,5 +310,40 @@ class ObjectPojoTest {
             .map(ComponentName::getPojoName)
             .map(PojoName::asString)
             .orElse(""));
+  }
+
+  @Test
+  void getOriginName_when_notDerived_then_ownName() {
+    final ObjectPojo objectPojo = Pojos.objectPojo(PList.empty());
+
+    assertEquals(objectPojo.getName().getPojoName(), objectPojo.getOriginName());
+  }
+
+  @Test
+  void getOriginName_when_derivedTwice_then_nameOfFirstPojo() {
+    final ObjectPojo objectPojo =
+        Pojos.objectPojo(PList.empty()).withName(componentName("Sample", "Dto"));
+
+    final ObjectPojo derived =
+        objectPojo
+            .deriveWithName(componentName("RootSample", "Dto", "Sample"))
+            .deriveWithName(componentName("OtherRootSample", "Dto", "Sample"));
+
+    assertEquals("OtherRootSampleDto", derived.getName().getPojoName().asString());
+    assertEquals("SampleDto", derived.getOriginName().asString());
+  }
+
+  @Test
+  void applyMapping_when_derivedPojo_then_originNameMappedToo() {
+    final ObjectPojo derived =
+        Pojos.objectPojo(PList.empty())
+            .withName(componentName("Sample", "Dto"))
+            .deriveWithName(componentName("RootSample", "Dto", "Sample"));
+
+    final ObjectPojo mapped =
+        derived.applyMapping(PojoNameMapping.replaceConstant("Sample", "Example"));
+
+    assertEquals("RootExampleDto", mapped.getName().getPojoName().asString());
+    assertEquals("ExampleDto", mapped.getOriginName().asString());
   }
 }

@@ -134,3 +134,19 @@ components:
         nullableRequired:
           type: string
           nullable: true
+
+    # The inline enums of 'status' and 'Status' are both named StatusEnum after the property. The
+    # mapped 'Status' ('statusList') names its enum after the mapped name, i.e. StatusListEnum.
+    Status:
+      type: object
+      required:
+        - Status
+      properties:
+        status:
+          type: string
+          enum: [ active, inactive ]
+        Status:
+          type: array
+          items:
+            type: string
+            enum: [ active, inactive, pending ]

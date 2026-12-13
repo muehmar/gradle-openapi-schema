@@ -202,8 +202,24 @@ public class JavaEnumType extends NonGenericJavaType {
       return this;
     }
 
-    final QualifiedClassName newEnumClassName = enumClassName.asInnerClassOf(outerClassName);
+    return withEnumClassName(enumClassName.asInnerClassOf(outerClassName));
+  }
 
+  /**
+   * Renames an inline enum, which is generated as nested class of the dto and named after the
+   * property in the specification, to {@code <name>Enum}. A top-level enum is generated as its own
+   * dto and keeps its name.
+   */
+  public JavaEnumType renameInlineEnumAfter(JavaName name) {
+    if (level == TypeLevel.TOP_LEVEL) {
+      return this;
+    }
+
+    return withEnumClassName(
+        QualifiedClassName.ofName(name.getOriginalName().startUpperCase().append("Enum")));
+  }
+
+  private JavaEnumType withEnumClassName(QualifiedClassName newEnumClassName) {
     final PluginApiType pluginApiType = PluginApiType.useEnumAsApiType(newEnumClassName);
     final Optional<ApiType> newApiType =
         apiType.map(

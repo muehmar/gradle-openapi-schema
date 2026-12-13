@@ -11,6 +11,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaType;
 import com.github.muehmar.gradle.openapi.generator.model.Necessity;
 import com.github.muehmar.gradle.openapi.generator.model.name.Name;
+import java.util.Optional;
 import lombok.Value;
 
 @Value
@@ -40,6 +41,7 @@ public class JavaRequiredAdditionalProperty {
         .necessity(Necessity.REQUIRED)
         .type(JavaPojoMember.MemberType.ALL_OF_MEMBER)
         .memberXml(JavaPojoMemberXml.noDefinition())
+        .mappedJavaName(Optional.empty())
         .build();
   }
 
