@@ -103,7 +103,7 @@ public class PojoNames {
                 .map(ContractMethod::getName)
                 .concat(fixedValidationGetters(members, settings)));
     final JavaName plainPropertyCount = MethodNames.Framework.propertyCount();
-    final JavaName propertyCount = frameworkScope.resolveWithUnderscore(plainPropertyCount);
+    final JavaName propertyCount = frameworkScope.resolveWithCounter(plainPropertyCount);
     final PList<Warning> warnings =
         propertyCount.equals(plainPropertyCount)
             ? PList.empty()

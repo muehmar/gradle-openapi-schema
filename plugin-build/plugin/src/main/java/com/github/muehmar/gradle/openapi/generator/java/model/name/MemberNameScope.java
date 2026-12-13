@@ -49,7 +49,7 @@ public class MemberNameScope {
   /**
    * {@code plainName}, or the name suffixed with an underscore and then the lowest free counter if
    * it is taken, e.g. {@code isNamePresent_} next to the property {@code isNamePresent}. The rule
-   * for the private fields and the framework methods, e.g. {@code getPropertyCount_()}.
+   * for the private fields.
    */
   public JavaName resolveWithUnderscore(JavaName plainName) {
     if (isFree(plainName)) {

@@ -2062,7 +2062,7 @@ public class ObjectPojo1Dto {
   }
 
   @NotNull
-  private String getPropertyCount_1() {
+  private String getPropertyCount_() {
     return propertyCount;
   }
 
@@ -2096,7 +2096,7 @@ public class ObjectPojo1Dto {
   /**
    * Returns the number of present properties of this object.
    */
-  public int getPropertyCount_() {
+  public int getPropertyCount1() {
     return
       (propertyCount != null ? 1 : 0) +
       additionalProperties.size();

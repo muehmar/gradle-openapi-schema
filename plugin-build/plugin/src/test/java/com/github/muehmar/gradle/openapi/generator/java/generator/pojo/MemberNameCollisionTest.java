@@ -204,8 +204,8 @@ class MemberNameCollisionTest {
   void generatePojo_when_propertyNamedAfterFrameworkMethod_then_frameworkMethodRenamed() {
     final ObjectPojoGenerator generator = new ObjectPojoGenerator();
 
-    // getPropertyCount() must stay getter-shaped for bean validation, hence it is renamed and the
-    // validation getter of the property has to avoid it in turn.
+    // getPropertyCount() must stay getter-shaped for bean validation, hence it is renamed with a
+    // counter to getPropertyCount1(), leaving getPropertyCount_() to the validation getter.
     final JavaObjectPojo pojo = objectPojo(requiredStringNamed("propertyCount"));
 
     final String content = generator.generate(pojo, defaultTestSettings(), javaWriter()).asString();
