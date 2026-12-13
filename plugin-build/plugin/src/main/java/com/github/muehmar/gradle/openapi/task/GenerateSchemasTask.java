@@ -11,6 +11,7 @@ import com.github.muehmar.gradle.openapi.generator.Generators;
 import com.github.muehmar.gradle.openapi.generator.mapper.MapResult;
 import com.github.muehmar.gradle.openapi.generator.mapper.PojoMapperFactory;
 import com.github.muehmar.gradle.openapi.generator.mapper.SpecificationMapper;
+import com.github.muehmar.gradle.openapi.generator.mapper.resolver.PojoNameClashValidator;
 import com.github.muehmar.gradle.openapi.generator.model.Pojo;
 import com.github.muehmar.gradle.openapi.generator.model.specification.MainDirectory;
 import com.github.muehmar.gradle.openapi.generator.model.specification.OpenApiSpec;
@@ -132,7 +133,9 @@ public class GenerateSchemasTask extends DefaultTask {
     final MapResult mapResult =
         specificationMapper.map(
             mainDirectory, openApiSpec, pojoSettings.get().getExcludedSchemas());
-    return mapResult.mapPojos(pojo -> pojo.applyMapping(pojoNameMapping));
+    return MapResult.of(
+        PojoNameClashValidator.applyNameMapping(mapResult.getPojos(), pojoNameMapping),
+        mapResult.getUsedSpecs());
   }
 
   private Provider<FileCollection> usedSpecificationsProvider(

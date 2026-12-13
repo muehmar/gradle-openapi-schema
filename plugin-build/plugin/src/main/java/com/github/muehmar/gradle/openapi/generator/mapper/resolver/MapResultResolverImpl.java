@@ -46,8 +46,11 @@ public class MapResultResolverImpl implements MapResultResolver {
             .map(p -> inlineMemberReferences(p, pojoMemberReferences))
             .map(this::resolveEnumObjectPojos)
             .map(NullableRootPojoResolver::resolve)
+            // before the NestedRequiredPropertyResolver, which keeps only one pojo per name
+            .map(PojoNameClashValidator::validate)
             .map(NestedRequiredPropertyResolver::resolve)
             .map(p -> SchemaReferenceResolver.resolve(p, unresolvedSchemaReferences))
+            .map(PojoNameClashValidator::validate)
             .orElse(PList.empty());
 
     return MapResult.of(resolvedPojos, unresolvedMapResult.getUsedSpecs());
