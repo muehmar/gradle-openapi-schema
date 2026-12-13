@@ -230,7 +230,13 @@ class MemberNameCollisionTest {
             OpenApiGeneratorException.class,
             () -> generator.generate(pojo, defaultTestSettings(), javaWriter()));
 
-    assertTrue(exception.getMessage().contains("getPropertyName()"), exception.getMessage());
+    // The complete message, as the user sees it when the generation fails.
+    assertEquals(
+        "Cannot create DTO ObjectPojo1Dto: The method 'getPropertyName()' is generated for each of "
+            + "the property 'PropertyName', the property 'propertyName'. The method is part of the "
+            + "api of the dto and can therefore not be renamed, hence rename one of the properties "
+            + "or configure different getter suffixes.",
+        exception.getMessage());
   }
 
   @Test
