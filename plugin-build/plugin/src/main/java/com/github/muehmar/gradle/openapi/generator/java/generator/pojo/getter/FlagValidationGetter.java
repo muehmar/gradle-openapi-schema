@@ -42,7 +42,7 @@ public class FlagValidationGetter {
     }
   }
 
-  private static JavaName flagName(JavaPojoMember member) {
+  public static JavaName flagName(JavaPojoMember member) {
     if (member.isRequiredAndNullable()) {
       return member.getIsPresentFlagName();
     } else {
