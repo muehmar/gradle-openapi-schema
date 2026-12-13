@@ -18,6 +18,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMem
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMemberXml;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMembers;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaPojos;
 import com.github.muehmar.gradle.openapi.generator.model.Necessity;
@@ -64,7 +65,10 @@ class WitherGeneratorTest {
             JavaPojoMembers.fromMembers(
                 pojoTypeMapped
                     .getMembers()
-                    .map(member -> member.withName(member.getName().append("Mapped")))));
+                    .map(
+                        member ->
+                            member.withPropertyName(
+                                PropertyName.fromString(member.getPropertyName() + "Mapped")))));
     final WitherGenerator.WitherContent witherContentTypeMapped =
         pojoTypeMappedWithCorrectNames.getWitherContent();
     return pojo.getMembers()
@@ -116,7 +120,7 @@ class WitherGeneratorTest {
     final JavaPojoMember surnameMember =
         javaPojoMemberBuilder()
             .pojoName(invoiceName())
-            .name(JavaName.fromString("surname"))
+            .propertyName(PropertyName.fromString("surname"))
             .description("desc")
             .javaType(stringType().withNullability(NULLABLE))
             .necessity(Necessity.REQUIRED)
@@ -127,7 +131,7 @@ class WitherGeneratorTest {
     final JavaPojoMember nameMember =
         javaPojoMemberBuilder()
             .pojoName(invoiceName())
-            .name(JavaName.fromString("name"))
+            .propertyName(PropertyName.fromString("name"))
             .description("desc")
             .javaType(stringType().withNullability(NULLABLE))
             .necessity(Necessity.OPTIONAL)

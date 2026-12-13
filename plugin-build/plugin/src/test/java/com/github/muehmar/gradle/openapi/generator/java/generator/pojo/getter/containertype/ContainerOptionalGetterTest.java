@@ -17,7 +17,7 @@ import au.com.origin.snapshots.Expect;
 import au.com.origin.snapshots.annotations.SnapshotName;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter.definition.AccessorProfile.Visibility;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import com.github.muehmar.gradle.openapi.generator.settings.TypeMappings;
 import com.github.muehmar.gradle.openapi.snapshot.SnapshotTest;
@@ -55,10 +55,11 @@ class ContainerOptionalGetterTest {
             requiredNullableStringList(),
             requiredNullableListWithNullableItems(),
             optionalListWithNullableItems(fullTypeMappings)
-                .withName(JavaName.fromString("optionalListWithNullableItemsFullMapping")),
+                .withPropertyName(
+                    PropertyName.fromString("optionalListWithNullableItemsFullMapping")),
             requiredNullableMap(),
             requiredNullableMap(fullTypeMappings)
-                .withName(JavaName.fromString("optionalMapFullMapping")))
+                .withPropertyName(PropertyName.fromString("optionalMapFullMapping")))
         .map(Arguments::arguments);
   }
 

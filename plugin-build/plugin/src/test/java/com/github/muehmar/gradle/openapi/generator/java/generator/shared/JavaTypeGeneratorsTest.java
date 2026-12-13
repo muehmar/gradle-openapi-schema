@@ -9,9 +9,9 @@ import static io.github.muehmar.codegenerator.writer.Writer.javaWriter;
 import au.com.origin.snapshots.Expect;
 import au.com.origin.snapshots.annotations.SnapshotName;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.validation.ValidationAnnotationGenerator;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyInfoName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaType;
 import com.github.muehmar.gradle.openapi.generator.model.Type;
 import com.github.muehmar.gradle.openapi.generator.model.constraints.Constraints;
@@ -78,8 +78,8 @@ class JavaTypeGeneratorsTest {
         deepAnnotatedParameterizedClassName();
     final JavaType javaType = JavaType.wrap(type, TypeMappings.empty());
     final PropertyInfoName propertyInfoName =
-        PropertyInfoName.fromPojoNameAndMemberName(
-            JavaPojoNames.invoiceName(), JavaName.fromString("arrayProperty"));
+        PropertyInfoName.fromPojoNameAndPropertyName(
+            JavaPojoNames.invoiceName(), PropertyName.fromString("arrayProperty"));
     final ValidationAnnotationGenerator.PropertyType propertyType =
         new ValidationAnnotationGenerator.PropertyType(propertyInfoName, javaType);
 

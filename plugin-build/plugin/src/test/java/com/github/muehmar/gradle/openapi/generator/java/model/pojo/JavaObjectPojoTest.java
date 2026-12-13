@@ -28,6 +28,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.PojoType;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaAllOfComposition;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaAnyOfComposition;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaAnyOfCompositions;
+import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaDiscriminator;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaOneOfComposition;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaOneOfCompositions;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
@@ -36,6 +37,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.member.TestJavaPoj
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoNames;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.auxiliary.MultiPojoContainer;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.auxiliary.SinglePojoContainer;
 import com.github.muehmar.gradle.openapi.generator.java.model.promotion.PojoPromotionResult;
@@ -47,6 +49,7 @@ import com.github.muehmar.gradle.openapi.generator.model.PojoMember;
 import com.github.muehmar.gradle.openapi.generator.model.PojoMembers;
 import com.github.muehmar.gradle.openapi.generator.model.PojoXml;
 import com.github.muehmar.gradle.openapi.generator.model.PropertyScope;
+import com.github.muehmar.gradle.openapi.generator.model.composition.Discriminator;
 import com.github.muehmar.gradle.openapi.generator.model.composition.DiscriminatorType;
 import com.github.muehmar.gradle.openapi.generator.model.composition.UntypedDiscriminator;
 import com.github.muehmar.gradle.openapi.generator.model.constraints.Constraints;
@@ -57,6 +60,7 @@ import com.github.muehmar.gradle.openapi.generator.model.pojo.ObjectPojoBuilder;
 import com.github.muehmar.gradle.openapi.generator.model.type.ArrayType;
 import com.github.muehmar.gradle.openapi.generator.model.type.EnumType;
 import com.github.muehmar.gradle.openapi.generator.model.type.EnumTypeBuilder;
+import com.github.muehmar.gradle.openapi.generator.model.type.StringType;
 import com.github.muehmar.gradle.openapi.generator.settings.FormatTypeMapping;
 import com.github.muehmar.gradle.openapi.generator.settings.TypeMappings;
 import java.util.Comparator;
@@ -328,7 +332,7 @@ class JavaObjectPojoTest {
   void
       getRequiredPropertyCount_when_hasRequiredAdditionalProperties_then_countIncludesRequiredAdditionalProperties() {
     final JavaRequiredAdditionalProperty requiredAdditionalProperty =
-        new JavaRequiredAdditionalProperty(JavaName.fromString("addProp"), stringType());
+        new JavaRequiredAdditionalProperty(PropertyName.fromString("addProp"), stringType());
     final JavaObjectPojo noRequiredAdditionalProperties =
         objectPojo(requiredEmail(), requiredInteger(), optionalString());
     final JavaObjectPojo javaObjectPojo =
@@ -353,9 +357,9 @@ class JavaObjectPojoTest {
   @Test
   void promote_when_pojoWithAllCompositions_then_promotedCorrectly() {
     final JavaRequiredAdditionalProperty requiredBirthdateAddProp =
-        new JavaRequiredAdditionalProperty(optionalBirthdate().getName(), anyType());
+        new JavaRequiredAdditionalProperty(optionalBirthdate().getPropertyName(), anyType());
     final JavaRequiredAdditionalProperty requiredStringAddProp =
-        new JavaRequiredAdditionalProperty(optionalString().getName(), anyType());
+        new JavaRequiredAdditionalProperty(optionalString().getPropertyName(), anyType());
 
     final JavaObjectPojo allOfSubPojo =
         JavaPojos.objectPojo(optionalString(), requiredEmail())
@@ -490,5 +494,52 @@ class JavaObjectPojoTest {
     assertEquals(
         PList.of("InvoiceAnyOfContainerDto").toHashSet(),
         multiPojoContainers.map(container -> container.getContainerName().asString()).toHashSet());
+  }
+
+  @Test
+  void getDiscriminatorFieldName_when_memberOfPojo_then_javaNameOfMember() {
+    final JavaPojoMember member =
+        TestJavaPojoMembers.requiredString().withPropertyName(PropertyName.fromString("point."));
+    final JavaObjectPojo pojo = objectPojo(member);
+
+    final JavaName fieldName =
+        pojo.getDiscriminatorFieldName(discriminatorForProperty(Name.ofString("point.")));
+
+    assertEquals(member.getName(), fieldName);
+    assertEquals("point_", fieldName.asString());
+  }
+
+  @Test
+  void getDiscriminatorFieldName_when_memberOfComposedPojos_then_javaNameOfMemberOfThisPojo() {
+    final JavaObjectPojo parentPojo = oneOfPojo(sampleObjectPojo1(), sampleObjectPojo2());
+    final JavaPojoMember discriminatorMember = TestJavaPojoMembers.requiredString();
+
+    final JavaName fieldName =
+        parentPojo.getDiscriminatorFieldName(
+            discriminatorForProperty(discriminatorMember.getPropertyName().asName()));
+
+    final JavaPojoMember parentMember =
+        parentPojo
+            .getAllMembers()
+            .find(m -> m.getPropertyName().equals(discriminatorMember.getPropertyName()))
+            .orElseThrow(IllegalStateException::new);
+    assertEquals(parentMember.getName(), fieldName);
+  }
+
+  @Test
+  void getDiscriminatorFieldName_when_noMemberForDiscriminator_then_defaultJavaNameOfProperty() {
+    final JavaObjectPojo pojo = objectPojo(requiredEmail());
+
+    final JavaName fieldName =
+        pojo.getDiscriminatorFieldName(discriminatorForProperty(Name.ofString("first-name")));
+
+    assertEquals(PropertyName.fromString("first-name").asJavaName(), fieldName);
+  }
+
+  private static JavaDiscriminator discriminatorForProperty(Name propertyName) {
+    return JavaDiscriminator.wrap(
+        Discriminator.typeDiscriminator(
+            UntypedDiscriminator.fromPropertyName(propertyName),
+            DiscriminatorType.fromStringType(StringType.noFormat())));
   }
 }

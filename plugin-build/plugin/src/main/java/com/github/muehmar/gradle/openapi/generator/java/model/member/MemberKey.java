@@ -2,7 +2,7 @@ package com.github.muehmar.gradle.openapi.generator.java.model.member;
 
 import static com.github.muehmar.gradle.openapi.generator.model.Nullability.NOT_NULLABLE;
 
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaType;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -16,15 +16,15 @@ import lombok.ToString;
 @EqualsAndHashCode
 @ToString
 public class MemberKey {
-  private final JavaName name;
+  private final PropertyName propertyName;
   private final JavaType javaType;
 
-  private MemberKey(JavaName name, JavaType javaType) {
-    this.name = name;
+  private MemberKey(PropertyName propertyName, JavaType javaType) {
+    this.propertyName = propertyName;
     this.javaType = javaType;
   }
 
-  public static MemberKey memberKey(JavaName name, JavaType javaType) {
-    return new MemberKey(name, javaType.withNullability(NOT_NULLABLE));
+  public static MemberKey memberKey(PropertyName propertyName, JavaType javaType) {
+    return new MemberKey(propertyName, javaType.withNullability(NOT_NULLABLE));
   }
 }

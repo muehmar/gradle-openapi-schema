@@ -24,7 +24,7 @@ import au.com.origin.snapshots.Expect;
 import au.com.origin.snapshots.annotations.SnapshotName;
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaPojos;
 import com.github.muehmar.gradle.openapi.generator.settings.ClassTypeMappings;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
@@ -77,7 +77,10 @@ class GetterGeneratorTest {
                 requiredNullableStringList(fullConversion),
                 optionalStringList(fullConversion),
                 optionalNullableStringList(fullConversion))
-            .map(member -> member.withName(member.getName().append("-FullyMapped")));
+            .map(
+                member ->
+                    member.withPropertyName(
+                        PropertyName.fromString(member.getPropertyName() + "-FullyMapped")));
 
     final PList<JavaPojoMember> allNecessityAndNullabilityMapVariants =
         PList.of(requiredMap(), requiredNullableMap(), optionalMap(), optionalNullableMap());
@@ -88,19 +91,33 @@ class GetterGeneratorTest {
                 requiredNullableMap(fullConversion),
                 optionalMap(fullConversion),
                 optionalNullableMap(fullConversion))
-            .map(member -> member.withName(member.getName().append("-FullyMapped")));
+            .map(
+                member ->
+                    member.withPropertyName(
+                        PropertyName.fromString(member.getPropertyName() + "-FullyMapped")));
 
     final PList<JavaPojoMember> members =
         allNecessityAndNullabilityVariants()
             .concat(
                 allNecessityAndNullabilityVariants(fullConversion)
-                    .map(member -> member.withName(member.getName().append("-FullyMapped"))))
+                    .map(
+                        member ->
+                            member.withPropertyName(
+                                PropertyName.fromString(
+                                    member.getPropertyName() + "-FullyMapped"))))
             .concat(
                 allNecessityAndNullabilityVariants(stringConversion)
-                    .map(member -> member.withName(member.getName().append("-StringMapped"))))
+                    .map(
+                        member ->
+                            member.withPropertyName(
+                                PropertyName.fromString(
+                                    member.getPropertyName() + "-StringMapped"))))
             .concat(
                 allNecessityAndNullabilityVariants(listConversion)
-                    .map(member -> member.withName(member.getName().append("-ListMapped"))))
+                    .map(
+                        member ->
+                            member.withPropertyName(
+                                PropertyName.fromString(member.getPropertyName() + "-ListMapped"))))
             .concat(allNecessityAndNullabilityListVariants)
             .concat(allNecessityAndNullabilityListVariantsFullyMapped)
             .concat(allNecessityAndNullabilityMapVariants)
@@ -111,14 +128,16 @@ class GetterGeneratorTest {
             member ->
                 member
                     .withType(ANY_OF_MEMBER)
-                    .withName(JavaName.fromString(member.getName().asString() + "AnyOf")));
+                    .withPropertyName(
+                        PropertyName.fromString(member.getName().asString() + "AnyOf")));
 
     final PList<JavaPojoMember> allOfMembers =
         members.map(
             member ->
                 member
                     .withType(ALL_OF_MEMBER)
-                    .withName(JavaName.fromString(member.getName().asString() + "AllOf")));
+                    .withPropertyName(
+                        PropertyName.fromString(member.getName().asString() + "AllOf")));
 
     return members
         .concat(anyOfMembers)

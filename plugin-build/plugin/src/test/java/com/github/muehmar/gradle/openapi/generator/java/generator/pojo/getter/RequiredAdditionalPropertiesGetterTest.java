@@ -14,7 +14,7 @@ import static io.github.muehmar.codegenerator.writer.Writer.javaWriter;
 import au.com.origin.snapshots.Expect;
 import au.com.origin.snapshots.annotations.SnapshotName;
 import ch.bluecare.commons.data.PList;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaRequiredAdditionalProperty;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaEnumType;
@@ -47,7 +47,7 @@ class RequiredAdditionalPropertiesGetterTest {
             .withRequiredAdditionalProperties(
                 PList.single(
                     new JavaRequiredAdditionalProperty(
-                        JavaName.fromString("prop1"),
+                        PropertyName.fromString("prop1"),
                         JavaObjectType.wrap(
                             StandardObjectType.ofName(PojoName.ofName(Name.ofString("AdminDto"))),
                             TypeMappings.empty()))));
@@ -68,7 +68,7 @@ class RequiredAdditionalPropertiesGetterTest {
             .withRequiredAdditionalProperties(
                 PList.single(
                     new JavaRequiredAdditionalProperty(
-                        JavaName.fromString("prop1"),
+                        PropertyName.fromString("prop1"),
                         JavaObjectType.wrap(
                             StandardObjectType.ofName(PojoName.ofName(Name.ofString("AdminDto"))),
                             TypeMappings.empty()))));
@@ -98,7 +98,7 @@ class RequiredAdditionalPropertiesGetterTest {
             .withRequiredAdditionalProperties(
                 PList.single(
                     new JavaRequiredAdditionalProperty(
-                        JavaName.fromString("prop1"),
+                        PropertyName.fromString("prop1"),
                         JavaStringType.wrap(StringType.noFormat(), TypeMappings.empty()))));
 
     final Writer writer = generator.generate(pojo, defaultTestSettings(), javaWriter());
@@ -116,7 +116,7 @@ class RequiredAdditionalPropertiesGetterTest {
             .withRequiredAdditionalProperties(
                 PList.single(
                     new JavaRequiredAdditionalProperty(
-                        JavaName.fromString("prop1"),
+                        PropertyName.fromString("prop1"),
                         JavaEnumType.wrap(
                             EnumType.ofNameAndMembers(
                                 Name.ofString("Color"), PList.of("red", "green")),
@@ -137,7 +137,7 @@ class RequiredAdditionalPropertiesGetterTest {
             .withRequiredAdditionalProperties(
                 PList.single(
                     new JavaRequiredAdditionalProperty(
-                        JavaName.fromString("prop1"),
+                        PropertyName.fromString("prop1"),
                         JavaEnumType.wrap(
                                 EnumType.ofNameAndMembers(
                                     Name.ofString("Color"), PList.of("red", "green")),
@@ -159,7 +159,7 @@ class RequiredAdditionalPropertiesGetterTest {
             .withRequiredAdditionalProperties(
                 PList.single(
                     new JavaRequiredAdditionalProperty(
-                        JavaName.fromString("prop1"),
+                        PropertyName.fromString("prop1"),
                         JavaStringType.wrap(
                             StringType.noFormat(),
                             TypeMappings.ofSingleClassTypeMapping(
@@ -181,7 +181,7 @@ class RequiredAdditionalPropertiesGetterTest {
             .withRequiredAdditionalProperties(
                 PList.single(
                     new JavaRequiredAdditionalProperty(
-                        JavaName.fromString("prop1"),
+                        PropertyName.fromString("prop1"),
                         JavaStringType.wrap(
                                 StringType.noFormat(),
                                 TypeMappings.ofSingleClassTypeMapping(
@@ -211,7 +211,7 @@ class RequiredAdditionalPropertiesGetterTest {
             .withRequiredAdditionalProperties(
                 PList.single(
                     new JavaRequiredAdditionalProperty(
-                        JavaName.fromString("prop1"),
+                        PropertyName.fromString("prop1"),
                         JavaObjectType.wrap(
                             StandardObjectType.ofName(PojoName.ofName(Name.ofString("AdminDto"))),
                             TypeMappings.ofSingleDtoMapping(dtoMapping)))));
@@ -230,7 +230,8 @@ class RequiredAdditionalPropertiesGetterTest {
         sampleObjectPojo1()
             .withRequiredAdditionalProperties(
                 PList.single(
-                    new JavaRequiredAdditionalProperty(JavaName.fromString("prop1"), anyType())));
+                    new JavaRequiredAdditionalProperty(
+                        PropertyName.fromString("prop1"), anyType())));
 
     final Writer writer = generator.generate(pojo, defaultTestSettings(), javaWriter());
 
@@ -247,7 +248,7 @@ class RequiredAdditionalPropertiesGetterTest {
             .withRequiredAdditionalProperties(
                 PList.single(
                     new JavaRequiredAdditionalProperty(
-                        JavaName.fromString("prop1"), nullableStringType())));
+                        PropertyName.fromString("prop1"), nullableStringType())));
 
     final Writer writer = generator.generate(pojo, defaultTestSettings(), javaWriter());
 
@@ -264,7 +265,7 @@ class RequiredAdditionalPropertiesGetterTest {
             .withRequiredAdditionalProperties(
                 PList.single(
                     new JavaRequiredAdditionalProperty(
-                        JavaName.fromString("prop1"), nullableObjectType())));
+                        PropertyName.fromString("prop1"), nullableObjectType())));
 
     final Writer writer = generator.generate(pojo, defaultTestSettings(), javaWriter());
 
@@ -281,7 +282,7 @@ class RequiredAdditionalPropertiesGetterTest {
             .withRequiredAdditionalProperties(
                 PList.single(
                     new JavaRequiredAdditionalProperty(
-                        JavaName.fromString("prop1"), nullableStringListType())));
+                        PropertyName.fromString("prop1"), nullableStringListType())));
 
     final Writer writer = generator.generate(pojo, defaultTestSettings(), javaWriter());
 
@@ -298,7 +299,7 @@ class RequiredAdditionalPropertiesGetterTest {
             .withRequiredAdditionalProperties(
                 PList.single(
                     new JavaRequiredAdditionalProperty(
-                        JavaName.fromString("prop1"), nullableAnyType())));
+                        PropertyName.fromString("prop1"), nullableAnyType())));
 
     final Writer writer = generator.generate(pojo, defaultTestSettings(), javaWriter());
 

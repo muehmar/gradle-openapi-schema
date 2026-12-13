@@ -16,8 +16,8 @@ import au.com.origin.snapshots.annotations.SnapshotName;
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.TestJavaPojoMembers;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyInfoName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaIntegerType;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaStringType;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaType;
@@ -311,7 +311,8 @@ class ValidationAnnotationGeneratorTest {
         validationAnnotationsForPropertyType();
 
     final PropertyInfoName propertyInfoName =
-        PropertyInfoName.fromPojoNameAndMemberName(invoiceName(), JavaName.fromString("property"));
+        PropertyInfoName.fromPojoNameAndPropertyName(
+            invoiceName(), PropertyName.fromString("property"));
 
     final JavaStringType stringType =
         createStringType(Constraints.ofPattern(Pattern.ofUnescapedString("Hello")));
@@ -331,7 +332,8 @@ class ValidationAnnotationGeneratorTest {
         validationAnnotationsForPropertyType();
 
     final PropertyInfoName propertyInfoName =
-        PropertyInfoName.fromPojoNameAndMemberName(invoiceName(), JavaName.fromString("property"));
+        PropertyInfoName.fromPojoNameAndPropertyName(
+            invoiceName(), PropertyName.fromString("property"));
 
     final JavaStringType stringType =
         createStringType(Constraints.ofPattern(Pattern.ofUnescapedString("Hello")));
@@ -354,7 +356,8 @@ class ValidationAnnotationGeneratorTest {
     final TaskIdentifier taskIdentifier = TaskIdentifier.fromString(UUID.randomUUID().toString());
 
     final PropertyInfoName propertyInfoName =
-        PropertyInfoName.fromPojoNameAndMemberName(invoiceName(), JavaName.fromString("property"));
+        PropertyInfoName.fromPojoNameAndPropertyName(
+            invoiceName(), PropertyName.fromString("property"));
     final ValidationAnnotationGenerator.PropertyType propertyType =
         new ValidationAnnotationGenerator.PropertyType(
             propertyInfoName, javaType.withNullability(NULLABLE));

@@ -25,7 +25,7 @@ import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.TestJavaPojoMembers;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaPojoXml;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaPojos;
@@ -640,7 +640,8 @@ class ObjectPojoGeneratorTest {
         JavaPojos.objectPojo(requiredEmail(), optionalBirthdate())
             .withRequiredAdditionalProperties(
                 PList.single(
-                    new JavaRequiredAdditionalProperty(JavaName.fromString("name"), stringType())));
+                    new JavaRequiredAdditionalProperty(
+                        PropertyName.fromString("name"), stringType())));
 
     final ObjectPojoGenerator generator = new ObjectPojoGenerator();
 

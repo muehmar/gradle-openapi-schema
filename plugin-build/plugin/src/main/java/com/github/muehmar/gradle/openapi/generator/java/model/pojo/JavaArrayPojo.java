@@ -21,6 +21,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMem
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMemberXml;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaArrayType;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaType;
 import com.github.muehmar.gradle.openapi.generator.model.Necessity;
@@ -79,10 +80,10 @@ public class JavaArrayPojo implements JavaPojo {
 
   private static JavaPojoMember createItemTypeMember(
       ArrayPojo arrayPojo, JavaPojoName pojoName, JavaArrayType javaArrayType) {
-    final JavaName name = JavaName.fromString("items");
+    final PropertyName name = PropertyName.fromString("items");
     return javaPojoMemberBuilder()
         .pojoName(pojoName)
-        .name(name)
+        .propertyName(name)
         .description(arrayPojo.getDescription())
         .javaType(javaArrayType)
         .necessity(Necessity.REQUIRED)

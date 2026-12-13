@@ -11,10 +11,10 @@ class PropertyInfoNameTest {
   void asString_when_calledWithPojoNameAndMemberName_then_correctString() {
     final JavaPojoName javaPojoName =
         JavaPojoName.fromPojoName(PojoName.ofNameAndSuffix("Schema?Object", "Dto"));
-    final JavaName memberName = JavaName.fromString("property?Member");
+    final PropertyName propertyName = PropertyName.fromString("property?Member");
 
     final PropertyInfoName propertyInfoName =
-        PropertyInfoName.fromPojoNameAndMemberName(javaPojoName, memberName);
+        PropertyInfoName.fromPojoNameAndPropertyName(javaPojoName, propertyName);
 
     assertEquals("Schema_ObjectDto.property?Member", propertyInfoName.asString());
   }

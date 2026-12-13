@@ -1,5 +1,6 @@
 package com.github.muehmar.gradle.openapi.generator.java.model.name;
 
+import com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties;
 import lombok.EqualsAndHashCode;
 
 /**
@@ -15,9 +16,20 @@ public class PropertyInfoName {
     this.name = name;
   }
 
-  public static PropertyInfoName fromPojoNameAndMemberName(
-      JavaPojoName pojoName, JavaName memberName) {
-    return new PropertyInfoName(String.format("%s.%s", pojoName, memberName.getOriginalName()));
+  public static PropertyInfoName fromPojoNameAndPropertyName(
+      JavaPojoName pojoName, PropertyName propertyName) {
+    return new PropertyInfoName(String.format("%s.%s", pojoName, propertyName));
+  }
+
+  /**
+   * The name of the pseudo-property holding the additional properties of a DTO, used for the
+   * validation of the additional properties.
+   */
+  public static PropertyInfoName forAdditionalProperties(JavaPojoName pojoName) {
+    return fromPojoNameAndPropertyName(
+        pojoName,
+        PropertyName.fromName(
+            JavaAdditionalProperties.additionalPropertiesName().getOriginalName()));
   }
 
   public String asString() {

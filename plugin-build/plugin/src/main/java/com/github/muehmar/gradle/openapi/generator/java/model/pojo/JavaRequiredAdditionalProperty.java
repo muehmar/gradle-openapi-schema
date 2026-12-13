@@ -7,6 +7,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMem
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMemberXml;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaType;
 import com.github.muehmar.gradle.openapi.generator.model.Necessity;
 import com.github.muehmar.gradle.openapi.generator.model.name.Name;
@@ -14,21 +15,26 @@ import lombok.Value;
 
 @Value
 public class JavaRequiredAdditionalProperty {
-  JavaName name;
+  PropertyName propertyName;
   JavaType javaType;
 
   public static JavaRequiredAdditionalProperty fromNameAndType(Name name, JavaType javaType) {
-    return new JavaRequiredAdditionalProperty(JavaName.fromName(name), javaType);
+    return new JavaRequiredAdditionalProperty(PropertyName.fromName(name), javaType);
+  }
+
+  /** The name every identifier of this property in the generated code derives from. */
+  public JavaName getName() {
+    return propertyName.asJavaName();
   }
 
   public String getDescription() {
-    return String.format("Additional Property '%s'", name);
+    return String.format("Additional Property '%s'", propertyName);
   }
 
   public JavaPojoMember asMember(JavaPojoName pojoName) {
     return JavaPojoMemberBuilder.fullJavaPojoMemberBuilder()
         .pojoName(pojoName)
-        .name(name)
+        .propertyName(propertyName)
         .description(getDescription())
         .javaType(javaType)
         .necessity(Necessity.REQUIRED)

@@ -8,6 +8,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.name.IsPresentFlag
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyInfoName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaType;
 import com.github.muehmar.gradle.openapi.generator.model.Necessity;
 import com.github.muehmar.gradle.openapi.generator.model.Nullability;
@@ -33,7 +34,7 @@ import lombok.With;
 @With
 public class JavaPojoMember {
   private final JavaPojoName pojoName;
-  private final JavaName name;
+  private final PropertyName propertyName;
   private final String description;
   private final JavaType javaType;
   private final Necessity necessity;
@@ -47,7 +48,7 @@ public class JavaPojoMember {
 
   JavaPojoMember(
       JavaPojoName pojoName,
-      JavaName name,
+      PropertyName propertyName,
       String description,
       JavaType javaType,
       Necessity necessity,
@@ -55,7 +56,7 @@ public class JavaPojoMember {
       JavaPojoMemberXml memberXml) {
     this.pojoName = pojoName;
     this.javaType = javaType;
-    this.name = name;
+    this.propertyName = propertyName;
     this.description = description;
     this.necessity = necessity;
     this.type = type;
@@ -67,7 +68,7 @@ public class JavaPojoMember {
     final JavaType javaType = JavaType.wrap(pojoMember.getType(), typeMappings);
     return new JavaPojoMember(
         pojoName,
-        JavaName.fromName(pojoMember.getName()),
+        PropertyName.fromName(pojoMember.getName()),
         pojoMember.getDescription(),
         javaType,
         pojoMember.getNecessity(),
@@ -76,11 +77,17 @@ public class JavaPojoMember {
   }
 
   public PropertyInfoName getPropertyInfoName() {
-    return PropertyInfoName.fromPojoNameAndMemberName(pojoName, name);
+    return PropertyInfoName.fromPojoNameAndPropertyName(pojoName, propertyName);
   }
 
+  /** The name of the property in the specification, see {@link PropertyName}. */
+  public PropertyName getPropertyName() {
+    return propertyName;
+  }
+
+  /** The name every identifier of this member in the generated code derives from. */
   public JavaName getName() {
-    return name;
+    return propertyName.asJavaName();
   }
 
   public Nullability getNullability() {
@@ -112,7 +119,7 @@ public class JavaPojoMember {
   }
 
   public MemberKey getMemberKey() {
-    return MemberKey.memberKey(name, javaType);
+    return MemberKey.memberKey(propertyName, javaType);
   }
 
   public JavaPojoMember asAllOfMember() {
@@ -168,15 +175,15 @@ public class JavaPojoMember {
   }
 
   public JavaName getIsPresentFlagName() {
-    return IsPresentFlagName.fromName(name).getName();
+    return IsPresentFlagName.fromName(getName()).getName();
   }
 
   public JavaName getIsNullFlagName() {
-    return IsNullFlagName.fromName(name).getName();
+    return IsNullFlagName.fromName(getName()).getName();
   }
 
   public JavaName getIsNotNullFlagName() {
-    return IsNotNullFlagName.fromName(name).getName();
+    return IsNotNullFlagName.fromName(getName()).getName();
   }
 
   public JavaName getFlagGetterName() {
@@ -224,7 +231,7 @@ public class JavaPojoMember {
   }
 
   public JavaName prefixedMethodName(String prefix) {
-    return name.prefixedMethodName(prefix);
+    return getName().prefixedMethodName(prefix);
   }
 
   public PList<TechnicalPojoMember> getTechnicalMembers() {
@@ -307,7 +314,8 @@ public class JavaPojoMember {
   public JavaPojoMember asInnerEnumOf(JavaName javaPojoName) {
     final JavaType newType =
         javaType.mapEnumsDeep(enumType -> enumType.asInnerClassOf(javaPojoName));
-    return new JavaPojoMember(pojoName, name, description, newType, necessity, type, memberXml);
+    return new JavaPojoMember(
+        pojoName, propertyName, description, newType, necessity, type, memberXml);
   }
 
   public enum MemberType {

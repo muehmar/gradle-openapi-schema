@@ -23,7 +23,7 @@ public class JacksonAnnotationGenerator {
 
   public static Generator<JavaPojoMember, PojoSettings> jsonProperty() {
     return Generator.<JavaPojoMember, PojoSettings>emptyGen()
-        .append((f, s, w) -> w.println("@JsonProperty(\"%s\")", f.getName().getOriginalName()))
+        .append((f, s, w) -> w.println("@JsonProperty(\"%s\")", f.getPropertyName()))
         .append(w -> w.ref(JacksonRefs.JSON_PROPERTY))
         .filter(isJacksonJson());
   }
@@ -171,8 +171,7 @@ public class JacksonAnnotationGenerator {
                       .orElseGet(
                           () -> {
                             final Optional<String> name =
-                                Optional.of(
-                                    xml.getName().orElse(m.getName().getOriginalName().asString()));
+                                Optional.of(xml.getName().orElse(m.getPropertyName().asString()));
                             return PList.of(
                                 name.map(n -> String.format("localName = \"%s\"", n)),
                                 xml.getIsAttribute()

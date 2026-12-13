@@ -15,7 +15,7 @@ import au.com.origin.snapshots.Expect;
 import au.com.origin.snapshots.annotations.SnapshotName;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter.definition.AccessorProfile.Visibility;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import com.github.muehmar.gradle.openapi.generator.settings.TypeMappings;
 import com.github.muehmar.gradle.openapi.snapshot.SnapshotTest;
@@ -50,7 +50,8 @@ class ContainerTristateGetterTest {
             optionalNullableStringList(),
             optionalNullableListWithNullableItems(),
             optionalNullableListWithNullableItems(fullTypeMappings)
-                .withName(JavaName.fromString("optionalNullableListWithNullableItemsFullMapping")),
+                .withPropertyName(
+                    PropertyName.fromString("optionalNullableListWithNullableItemsFullMapping")),
             optionalNullableMap())
         .map(Arguments::arguments);
   }

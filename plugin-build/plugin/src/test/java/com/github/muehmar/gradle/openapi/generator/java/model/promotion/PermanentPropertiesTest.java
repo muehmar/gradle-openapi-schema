@@ -66,7 +66,8 @@ class PermanentPropertiesTest {
   void
       determinePromotableMembers_when_propertyAndRequiredPropertyWithSameNameButNotAnyType_then_noPromotableMembers() {
     final JavaRequiredAdditionalProperty requiredProperty =
-        new JavaRequiredAdditionalProperty(optionalBirthdate().getName(), JavaTypes.stringType());
+        new JavaRequiredAdditionalProperty(
+            optionalBirthdate().getPropertyName(), JavaTypes.stringType());
     final PermanentProperties permanentProperties =
         new PermanentProperties(PList.of(optionalBirthdate()), PList.of(requiredProperty));
 
@@ -81,7 +82,7 @@ class PermanentPropertiesTest {
       determinePromotableMembers_when_anyTypeRequiredAdditionalPropertyMatchesMember_then_correctRequiredMemberAsPromotableProperty() {
     final PList<JavaPojoMember> permanentMembers = PList.of(optionalString(), optionalBirthdate());
     final JavaRequiredAdditionalProperty requiredProperty1 =
-        new JavaRequiredAdditionalProperty(optionalString().getName(), anyType());
+        new JavaRequiredAdditionalProperty(optionalString().getPropertyName(), anyType());
 
     final PermanentProperties permanentProperties =
         new PermanentProperties(permanentMembers, PList.of(requiredProperty1));

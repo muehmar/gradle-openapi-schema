@@ -38,7 +38,7 @@ public interface DiscriminatableJavaComposition {
    */
   default JavaPojoMember tagDiscriminatorMember(JavaPojoMember member) {
     return getDiscriminator()
-        .filter(discriminator -> discriminator.getPropertyName().equals(member.getName()))
+        .filter(discriminator -> discriminator.getPropertyName().equals(member.getPropertyName()))
         .map(discriminator -> member.asDiscriminatorMember())
         .orElse(member);
   }

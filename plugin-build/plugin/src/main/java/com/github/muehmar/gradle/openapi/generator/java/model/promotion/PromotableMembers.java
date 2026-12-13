@@ -4,7 +4,7 @@ import static com.github.muehmar.gradle.openapi.generator.java.model.promotion.P
 
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import io.github.muehmar.pojobuilder.annotations.PojoBuilder;
 import java.util.Optional;
@@ -29,12 +29,12 @@ public class PromotableMembers {
         .build();
   }
 
-  public Optional<JavaPojoMember> findByName(JavaName name) {
-    return members.find(member -> member.getName().equals(name));
+  public Optional<JavaPojoMember> findByPropertyName(PropertyName propertyName) {
+    return members.find(member -> member.getPropertyName().equals(propertyName));
   }
 
-  public boolean isPromotable(JavaName name) {
-    return findByName(name).isPresent();
+  public boolean isPromotable(PropertyName propertyName) {
+    return findByPropertyName(propertyName).isPresent();
   }
 
   public PromotableMembers addSubPojo(JavaObjectPojo nextSubPojo) {

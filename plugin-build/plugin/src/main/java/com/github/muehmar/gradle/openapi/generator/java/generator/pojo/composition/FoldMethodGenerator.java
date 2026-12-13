@@ -232,7 +232,7 @@ public class FoldMethodGenerator {
                       "\"%s\".equals(%s) && ",
                       discriminator.getStringValueForSchemaName(
                           memberPojo.getSchemaName().getOriginalName()),
-                      discriminator.getPropertyName()))
+                      singleResultFoldContainer.getPojo().getDiscriminatorFieldName(discriminator)))
           .orElse("");
     }
 

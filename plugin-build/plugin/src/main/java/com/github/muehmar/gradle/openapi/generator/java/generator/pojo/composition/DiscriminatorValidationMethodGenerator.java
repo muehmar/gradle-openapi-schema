@@ -58,10 +58,16 @@ public class DiscriminatorValidationMethodGenerator {
 
   private static Generator<PojoAndDiscriminator, PojoSettings> methodContent() {
     return Generator.<PojoAndDiscriminator, PojoSettings>of(
-            (p, s, w) -> w.println("if (%s == null) {", p.getDiscriminator().getPropertyName()))
+            (p, s, w) ->
+                w.println(
+                    "if (%s == null) {",
+                    p.getPojo().getDiscriminatorFieldName(p.getDiscriminator())))
         .append(ofWriterFunction(w -> w.tab(1).println("return false;")))
         .append(constant("}"))
-        .append((p, s, w) -> w.println("switch(%s) {", p.getDiscriminator().getPropertyName()))
+        .append(
+            (p, s, w) ->
+                w.println(
+                    "switch(%s) {", p.getPojo().getDiscriminatorFieldName(p.getDiscriminator())))
         .appendList(pojoCaseGenerator().indent(1), PojoAndDiscriminator::getPojos)
         .append(constant("}"))
         .append(constant("return false;"));

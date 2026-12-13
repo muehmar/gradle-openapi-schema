@@ -19,6 +19,7 @@ import com.github.muehmar.gradle.openapi.generator.java.generator.shared.Setting
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.validation.ValidationAnnotationGenerator;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.DiscriminatableJavaComposition;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaDiscriminator;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
@@ -110,11 +111,8 @@ public class InvalidCompositionDtoGetterGenerator {
             .append(constant("return dtos;"), 1)
             .indent(2);
     return Generator.<NonEmptyList<DiscriminatorAndMemberPojo>, PojoSettings>emptyGen()
-        .append(
-            (l, s, w) ->
-                w.println("if(%s != null) {", l.head().getDiscriminator().getPropertyName()))
-        .append(
-            (l, s, w) -> w.tab(1).println("switch(%s) {", l.head().discriminator.getPropertyName()))
+        .append((l, s, w) -> w.println("if(%s != null) {", l.head().getDiscriminatorFieldName()))
+        .append((l, s, w) -> w.tab(1).println("switch(%s) {", l.head().getDiscriminatorFieldName()))
         .appendList(singleCaseStatement, Function.identity())
         .append(constant("}"), 1)
         .append(constant("}"));
@@ -172,6 +170,7 @@ public class InvalidCompositionDtoGetterGenerator {
 
   @Value
   private static class DiscriminatorAndMemberPojo {
+    JavaObjectPojo parentPojo;
     JavaDiscriminator discriminator;
     JavaObjectPojo memberPojo;
     DiscriminatableJavaComposition.Type compositionType;
@@ -181,16 +180,23 @@ public class InvalidCompositionDtoGetterGenerator {
       return container
           .getComposition()
           .getDiscriminator()
-          .map(discriminator -> fromDiscriminator(container.getComposition(), discriminator));
+          .map(discriminator -> fromDiscriminator(container, discriminator));
     }
 
     private static NonEmptyList<DiscriminatorAndMemberPojo> fromDiscriminator(
-        DiscriminatableJavaComposition composition, JavaDiscriminator discriminator) {
+        CompositionContainer container, JavaDiscriminator discriminator) {
+      final DiscriminatableJavaComposition composition = container.getComposition();
       return composition
           .getPojos()
           .map(
               memberPojo ->
-                  new DiscriminatorAndMemberPojo(discriminator, memberPojo, composition.getType()));
+                  new DiscriminatorAndMemberPojo(
+                      container.getParentPojo(), discriminator, memberPojo, composition.getType()));
+    }
+
+    /** The field of the parent pojo, which is the class the generated code lives in. */
+    public JavaName getDiscriminatorFieldName() {
+      return parentPojo.getDiscriminatorFieldName(discriminator);
     }
 
     public String getDiscriminatorStringValue() {
