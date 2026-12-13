@@ -499,17 +499,18 @@ class MemberNameCollisionTest {
   }
 
   @Test
-  @SnapshotName("jsonAndValidationAnchorsOfTheSameMemberColliding")
-  void generatePojo_when_validationSuffixIsJson_then_theTwoAnchorsOfAMemberDoNotCollide() {
+  @SnapshotName("jsonAndValidationAnchorsOfSiblingsColliding")
+  void generatePojo_when_validationGetterOfAPropertyIsTheJsonGetterOfASibling_then_noCollision() {
     final ObjectPojoGenerator generator = new ObjectPojoGenerator();
 
-    // With this suffix both anchors of 'name' plainly resolve to getNameJson(), the sibling's api.
+    // With this suffix the validation getter of 'name' and the json getter of 'nameRaw' plainly
+    // resolve to getNameRawJson(): the anchors have to avoid each other, not only the api.
     final JavaObjectPojo pojo =
-        objectPojo(requiredStringNamed("name"), requiredStringNamed("nameJson"));
+        objectPojo(requiredStringNamed("name"), requiredStringNamed("nameRaw"));
 
     final PojoSettings settings =
         defaultTestSettings()
-            .withValidationMethods(defaultValidationMethods().withGetterSuffix("Json"));
+            .withValidationMethods(defaultValidationMethods().withGetterSuffix("RawJson"));
 
     final String content = generator.generate(pojo, settings, javaWriter()).asString();
 

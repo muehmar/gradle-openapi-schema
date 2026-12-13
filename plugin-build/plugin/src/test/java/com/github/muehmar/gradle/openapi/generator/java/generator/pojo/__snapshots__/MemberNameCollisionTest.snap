@@ -3242,7 +3242,7 @@ public class ObjectPojo1Dto {
 ]
 
 
-jsonAndValidationAnchorsOfTheSameMemberColliding=[
+jsonAndValidationAnchorsOfSiblingsColliding=[
 package com.github.muehmar;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -3273,16 +3273,16 @@ import tools.jackson.databind.annotation.JsonPOJOBuilder;
     fieldVisibility = JsonAutoDetect.Visibility.NONE)
 public class ObjectPojo1Dto {
   private final String name;
-  private final String nameJson;
+  private final String nameRaw;
   private final Map<String, Object> additionalProperties;
 
   ObjectPojo1Dto(
       String name,
-      String nameJson,
+      String nameRaw,
       Map<String, Object> additionalProperties
     ) {
     this.name = name;
-    this.nameJson = nameJson;
+    this.nameRaw = nameRaw;
     this.additionalProperties = Collections.unmodifiableMap(additionalProperties);
   }
 
@@ -3295,32 +3295,32 @@ public class ObjectPojo1Dto {
 
   @JsonProperty("name")
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private String getNameJson1() {
+  private String getNameJson() {
     return name;
   }
 
   @NotNull
-  private String getNameJson2() {
+  private String getNameRawJson() {
     return name;
   }
 .
 .
   /**
-   * nameJson
+   * nameRaw
    */
-  public String getNameJson() {
-    return nameJson;
+  public String getNameRaw() {
+    return nameRaw;
   }
 
-  @JsonProperty("nameJson")
+  @JsonProperty("nameRaw")
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private String getNameJsonJson() {
-    return nameJson;
+  private String getNameRawJson1() {
+    return nameRaw;
   }
 
   @NotNull
-  private String getNameJsonJson1() {
-    return nameJson;
+  private String getNameRawRawJson() {
+    return nameRaw;
   }
 
   @Valid
@@ -3356,7 +3356,7 @@ public class ObjectPojo1Dto {
   public int getPropertyCount() {
     return
       (name != null ? 1 : 0) +
-      (nameJson != null ? 1 : 0) +
+      (nameRaw != null ? 1 : 0) +
       additionalProperties.size();
   }
 
@@ -3367,19 +3367,19 @@ public class ObjectPojo1Dto {
     return
       new ObjectPojo1Dto(
         name,
-        nameJson,
+        nameRaw,
         additionalProperties
       );
   }
 
   /**
-   * nameJson
+   * nameRaw
    */
-  public ObjectPojo1Dto withNameJson(String nameJson) {
+  public ObjectPojo1Dto withNameRaw(String nameRaw) {
     return
       new ObjectPojo1Dto(
         name,
-        nameJson,
+        nameRaw,
         additionalProperties
       );
   }
@@ -3393,8 +3393,8 @@ public class ObjectPojo1Dto {
       return name != null;
     }
 
-    private boolean isNameJsonValid() {
-      return nameJson != null;
+    private boolean isNameRawValid() {
+      return nameRaw != null;
     }
 
     private boolean isAdditionalPropertiesValid() {
@@ -3411,7 +3411,7 @@ public class ObjectPojo1Dto {
 
     private boolean isValid() {
       return isNameValid()
-          && isNameJsonValid()
+          && isNameRawValid()
           && isAdditionalPropertiesValid();
     }
   }
@@ -3422,7 +3422,7 @@ public class ObjectPojo1Dto {
     if (obj == null || this.getClass() != obj.getClass()) return false;
     final ObjectPojo1Dto other = (ObjectPojo1Dto) obj;
     return Objects.deepEquals(this.name, other.name)
-        && Objects.deepEquals(this.nameJson, other.nameJson)
+        && Objects.deepEquals(this.nameRaw, other.nameRaw)
         && Objects.deepEquals(this.additionalProperties, other.additionalProperties);
   }
 
@@ -3430,7 +3430,7 @@ public class ObjectPojo1Dto {
   public int hashCode() {
     return Objects.hash(
       name,
-      nameJson,
+      nameRaw,
       additionalProperties
     );
   }
@@ -3439,7 +3439,7 @@ public class ObjectPojo1Dto {
   public String toString() {
     return "ObjectPojo1Dto{" +
       "name=" + "'" + name + "'" + ", " +
-      "nameJson=" + "'" + nameJson + "'" + ", " +
+      "nameRaw=" + "'" + nameRaw + "'" + ", " +
       "additionalProperties=" + additionalProperties +
       "}";
   }
@@ -3457,11 +3457,11 @@ public class ObjectPojo1Dto {
     }
 
     private String name;
-    private String nameJson;
+    private String nameRaw;
     private Map<String, Object> additionalProperties = new HashMap<>();
 
     @JsonProperty("name")
-    private Builder setNameJson1(String name) {
+    private Builder setNameJson(String name) {
       this.name = name;
       return this;
     }
@@ -3474,17 +3474,17 @@ public class ObjectPojo1Dto {
       return this;
     }
 
-    @JsonProperty("nameJson")
-    private Builder setNameJsonJson(String nameJson) {
-      this.nameJson = nameJson;
+    @JsonProperty("nameRaw")
+    private Builder setNameRawJson(String nameRaw) {
+      this.nameRaw = nameRaw;
       return this;
     }
 
     /**
-     * nameJson
+     * nameRaw
      */
-    private Builder setNameJson(String nameJson) {
-      this.nameJson = nameJson;
+    private Builder setNameRaw(String nameRaw) {
+      this.nameRaw = nameRaw;
       return this;
     }
 
@@ -3509,9 +3509,9 @@ public class ObjectPojo1Dto {
 
     public ObjectPojo1Dto build() {
       additionalProperties.remove("name");
-      additionalProperties.remove("nameJson");
+      additionalProperties.remove("nameRaw");
 
-      return new ObjectPojo1Dto(name, nameJson, additionalProperties);
+      return new ObjectPojo1Dto(name, nameRaw, additionalProperties);
     }
   }
 
@@ -3578,10 +3578,10 @@ public class ObjectPojo1Dto {
       }
 
       /**
-       * nameJson
+       * nameRaw
        */
-      public FullOptPropertyBuilder0 setNameJson(String nameJson) {
-        return new FullOptPropertyBuilder0(builder.setNameJson(nameJson));
+      public FullOptPropertyBuilder0 setNameRaw(String nameRaw) {
+        return new FullOptPropertyBuilder0(builder.setNameRaw(nameRaw));
       }
 
     }
@@ -3634,10 +3634,10 @@ public class ObjectPojo1Dto {
       }
 
       /**
-       * nameJson
+       * nameRaw
        */
-      public PropertyBuilder2 setNameJson(String nameJson) {
-        return new PropertyBuilder2(builder.setNameJson(nameJson));
+      public PropertyBuilder2 setNameRaw(String nameRaw) {
+        return new PropertyBuilder2(builder.setNameRaw(nameRaw));
       }
 
     }

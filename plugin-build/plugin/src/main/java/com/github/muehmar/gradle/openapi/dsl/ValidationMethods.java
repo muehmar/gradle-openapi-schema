@@ -17,6 +17,7 @@ import org.gradle.api.InvalidUserDataException;
 public class ValidationMethods implements Serializable {
   private static final String DEFAULT_MODIFIER = JavaModifier.PRIVATE.getValue();
   private static final String DEFAULT_SUFFIX = "_";
+  private static final String JSON_GETTER_SUFFIX = "Json";
   private static final boolean DEFAULT_DEPRECATED_ANNOTATION = false;
 
   @Nullable String modifier;
@@ -71,8 +72,23 @@ public class ValidationMethods implements Serializable {
     return Optional.ofNullable(getterSuffix);
   }
 
+  /**
+   * The suffix of the validation getters. The suffix {@value #JSON_GETTER_SUFFIX} is rejected: the
+   * json getter of every property is named {@code get<Name>Json()}, so the validation getter of
+   * every property would have to be renamed, which moves the property path of each violation.
+   */
   public String getGetterSuffixOrDefault() {
-    return getGetterSuffix().orElse(DEFAULT_SUFFIX);
+    final String suffix = getGetterSuffix().orElse(DEFAULT_SUFFIX);
+    if (suffix.equals(JSON_GETTER_SUFFIX)) {
+      throw new InvalidUserDataException(
+          "Unsupported value for validationMethods.getterSuffix: '"
+              + JSON_GETTER_SUFFIX
+              + "'. The json getter of every property is named get<Name>"
+              + JSON_GETTER_SUFFIX
+              + "(), hence the validation getter of every property would collide with it. "
+              + "Use a different suffix.");
+    }
+    return suffix;
   }
 
   public Optional<Boolean> getDeprecatedAnnotation() {

@@ -144,9 +144,6 @@ specifications.addAll(issueNumbers.collect { issueNumber -> [name: "Issue${issue
 // let the build fail everywhere the schema is generated.
 specifications.add([name: "Issue438FrameworkMethod", file: "issues/openapi-issue-438-framework-method.yml", allowNameCollision: true])
 
-// Needs a validationMethods.getterSuffix of its own, which the issueNumbers loop cannot configure.
-specifications.add([name: "Issue438ValidationSuffix", file: "issues/openapi-issue-438-validation-suffix.yml"])
-
 compileJava.dependsOn compileNoJsonJava
 compileJava.dependsOn compileNoValidationJava
 compileJava.dependsOn compileNoJsonAndValidationJava
@@ -445,20 +442,6 @@ openApiGenerator {
                         inputSpec = "$projectDir/src/main/resources/issues/openapi-issue-${issueNumber}.yml"
                         packageName = "com.github.muehmar.gradle.openapi.issues.issue${issueNumber}"
                         jsonSupport = jsonSupportValue
-                    }
-                }
-            }
-
-            "${jacksonMajorVersion}Issue438ValidationSuffix" {
-                sourceSet = targetSourceSet
-                outputDir = targetOutputDir
-                inputSpec = "$projectDir/src/main/resources/issues/openapi-issue-438-validation-suffix.yml"
-                packageName = "com.github.muehmar.gradle.openapi.issues.issue438validationsuffix"
-                jsonSupport = jsonSupportValue
-
-                validation {
-                    validationMethods {
-                        getterSuffix = "Json"
                     }
                 }
             }
