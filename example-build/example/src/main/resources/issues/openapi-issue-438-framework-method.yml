@@ -11,8 +11,9 @@ components:
   schemas:
     # A property named after the public framework method getPropertyCount(). The method carries the
     # @Min/@Max constraints of minProperties/maxProperties and must stay getter-shaped, hence it is
-    # renamed - which changes the api of the dto and emits a NAME_COLLISION warning. The
-    # minProperties makes sure the renamed method still carries its constraint.
+    # renamed to getPropertyCount1() - which changes the api of the dto and emits a NAME_COLLISION
+    # warning. The minProperties makes sure the renamed method still carries its constraint, the
+    # minLength that the property keeps the property path of its validation getter.
     FrameworkMethodCollision:
       type: object
       minProperties: 2
@@ -21,5 +22,6 @@ components:
       properties:
         propertyCount:
           type: string
+          minLength: 5
         other:
           type: string
