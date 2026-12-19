@@ -1,6 +1,11 @@
 ## Change Log
 
 * next
+    * [#438](https://github.com/muehmar/gradle-openapi-schema/issues/438) - Fail the generation with a message
+      naming the colliding properties when a DTO would declare the same getter or field twice, e.g. for the properties
+      `name` and `nameJson`, `propertyName` and `PropertyName` or a property named `propertyCount`. Previously such a
+      DTO was generated but did not compile. The message shows how to resolve the collision with a
+      `propertyNameMapping`. See [Name Collisions](115_name_collisions.md#colliding-property-names)
     * [#443](https://github.com/muehmar/gradle-openapi-schema/issues/443) - Add the `propertyNameMapping`, which maps
       a property of a DTO to a different Java name while its JSON name stays the name in the specification. Every
       identifier generated for the property is derived from the Java name, hence a name collision which fails the
