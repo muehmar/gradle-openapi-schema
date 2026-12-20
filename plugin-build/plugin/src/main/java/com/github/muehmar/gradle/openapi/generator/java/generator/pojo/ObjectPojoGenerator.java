@@ -72,6 +72,7 @@ public class ObjectPojoGenerator implements Generator<JavaObjectPojo, PojoSettin
 
   @Override
   public Writer generate(JavaObjectPojo data, PojoSettings settings, Writer writer) {
+    NameCollisions.assertNoCollision(data, settings);
     return delegate.generate(data, settings, writer);
   }
 
