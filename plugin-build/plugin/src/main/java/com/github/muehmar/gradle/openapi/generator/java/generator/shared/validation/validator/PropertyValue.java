@@ -56,7 +56,8 @@ public class PropertyValue {
         RequiredAdditionalPropertiesGetter.internalValueGetterCall(additionalProperty);
     return fullPropertyValueBuilder()
         .propertyInfoName(
-            PropertyInfoName.fromPojoNameAndMemberName(pojoName, additionalProperty.getName()))
+            PropertyInfoName.fromPojoNameAndPropertyName(
+                pojoName, additionalProperty.getPropertyName()))
         .name(additionalProperty.getName())
         .accessor(accessor)
         .type(additionalProperty.getJavaType())
@@ -74,9 +75,7 @@ public class PropertyValue {
   public static PropertyValue fromAdditionalProperties(
       JavaAdditionalProperties additionalProperties, JavaPojoName pojoName) {
     return fullPropertyValueBuilder()
-        .propertyInfoName(
-            PropertyInfoName.fromPojoNameAndMemberName(
-                pojoName, JavaAdditionalProperties.additionalPropertiesName()))
+        .propertyInfoName(PropertyInfoName.forAdditionalProperties(pojoName))
         .name(JavaAdditionalProperties.additionalPropertiesName())
         .accessor(String.format("%s()", FrameworkAdditionalPropertiesGetter.METHOD_NAME))
         .type(additionalProperties.asTechnicalPojoMember().getJavaType())

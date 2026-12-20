@@ -13,7 +13,8 @@ import static com.github.muehmar.gradle.openapi.snapshot.SnapshotUtil.writerSnap
 import au.com.origin.snapshots.Expect;
 import au.com.origin.snapshots.annotations.SnapshotName;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.member.TestJavaPojoMembers;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaMapType;
 import com.github.muehmar.gradle.openapi.generator.model.PojoMembers;
 import com.github.muehmar.gradle.openapi.generator.model.name.Name;
@@ -31,14 +32,14 @@ class MapMemberMappingWriterTest {
   private Expect expect;
 
   private static final JavaPojoMember MEMBER =
-      JavaPojoMember.wrap(
+      TestJavaPojoMembers.wrap(
           PojoMembers.optionalMap(),
           invoiceName(),
           TypeMappings.ofClassTypeMappings(
               MAP_MAPPING_WITH_CONVERSION, STRING_MAPPING_WITH_CONVERSION));
 
   private static final JavaPojoMember NULLABLE_MEMBER =
-      JavaPojoMember.wrap(
+      TestJavaPojoMembers.wrap(
           PojoMembers.optionalNullableMapWithNullableValues(),
           invoiceName(),
           TypeMappings.ofClassTypeMappings(
@@ -159,13 +160,17 @@ class MapMemberMappingWriterTest {
             optionalMap(),
             optionalNullableMap(),
             requiredMap(fullMapping)
-                .withName(JavaName.fromName(Name.ofString("requiredMapWithFullMapping"))),
+                .withPropertyName(
+                    PropertyName.fromName(Name.ofString("requiredMapWithFullMapping"))),
             requiredNullableMap(fullMapping)
-                .withName(JavaName.fromName(Name.ofString("requiredNullableMapWithFullMapping"))),
+                .withPropertyName(
+                    PropertyName.fromName(Name.ofString("requiredNullableMapWithFullMapping"))),
             optionalMap(fullMapping)
-                .withName(JavaName.fromName(Name.ofString("optionalMapWithFullMapping"))),
+                .withPropertyName(
+                    PropertyName.fromName(Name.ofString("optionalMapWithFullMapping"))),
             optionalNullableMap(fullMapping)
-                .withName(JavaName.fromName(Name.ofString("optionalNullableMapWithFullMapping"))))
+                .withPropertyName(
+                    PropertyName.fromName(Name.ofString("optionalNullableMapWithFullMapping"))))
         .map(Arguments::arguments);
   }
 }

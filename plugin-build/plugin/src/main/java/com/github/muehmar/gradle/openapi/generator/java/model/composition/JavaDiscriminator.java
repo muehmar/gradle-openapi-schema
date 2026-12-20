@@ -3,6 +3,7 @@ package com.github.muehmar.gradle.openapi.generator.java.model.composition;
 import com.github.muehmar.gradle.openapi.exception.OpenApiGeneratorException;
 import com.github.muehmar.gradle.openapi.generator.java.model.EnumConstantName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaEnumType;
 import com.github.muehmar.gradle.openapi.generator.model.composition.Discriminator;
 import com.github.muehmar.gradle.openapi.generator.model.name.Name;
@@ -16,12 +17,12 @@ import lombok.ToString;
 @EqualsAndHashCode
 @ToString
 public class JavaDiscriminator {
-  private final JavaName propertyName;
+  private final PropertyName propertyName;
   private final JavaDiscriminatorType type;
   private final Optional<Map<String, Name>> mapping;
 
   JavaDiscriminator(
-      JavaName propertyName, JavaDiscriminatorType type, Optional<Map<String, Name>> mapping) {
+      PropertyName propertyName, JavaDiscriminatorType type, Optional<Map<String, Name>> mapping) {
     this.propertyName = propertyName;
     this.type = type;
     this.mapping = mapping;
@@ -29,12 +30,12 @@ public class JavaDiscriminator {
 
   public static JavaDiscriminator wrap(Discriminator discriminator) {
     return new JavaDiscriminator(
-        JavaName.fromName(discriminator.getPropertyName()),
+        PropertyName.fromName(discriminator.getPropertyName()),
         JavaDiscriminatorType.wrap(discriminator.getType()),
         discriminator.getMapping());
   }
 
-  public JavaName getPropertyName() {
+  public PropertyName getPropertyName() {
     return propertyName;
   }
 

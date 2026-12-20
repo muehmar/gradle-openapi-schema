@@ -1,8 +1,10 @@
 package com.github.muehmar.gradle.openapi.dsl;
 
 import static com.github.muehmar.gradle.openapi.generator.settings.PojoSettingsBuilder.fullPojoSettingsBuilder;
+import static com.github.muehmar.gradle.openapi.util.Booleans.not;
 
 import ch.bluecare.commons.data.PList;
+import com.github.muehmar.gradle.openapi.exception.OpenApiGeneratorException;
 import com.github.muehmar.gradle.openapi.generator.settings.EnumDescriptionSettings;
 import com.github.muehmar.gradle.openapi.generator.settings.GetterSuffixesBuilder;
 import com.github.muehmar.gradle.openapi.generator.settings.JsonSupport;
@@ -55,6 +57,8 @@ public class SingleSchemaExtension implements Serializable {
   private final List<FormatTypeMapping> formatTypeMappings;
   private final List<DtoMapping> dtoMappings;
   private final List<ConstantSchemaNameMapping> constantSchemaNameMappings;
+  private final List<PropertyNameMapping> propertyNameMappings;
+  private final List<PropertyNameMapping> commonPropertyNameMappings;
   private List<String> excludeSchemas;
   private WarningsConfig warnings;
 
@@ -68,6 +72,8 @@ public class SingleSchemaExtension implements Serializable {
     this.stagedBuilder = StagedBuilder.allUndefined();
     this.validation = objectFactory.newInstance(ValidationConfig.class);
     this.constantSchemaNameMappings = new ArrayList<>();
+    this.propertyNameMappings = new ArrayList<>();
+    this.commonPropertyNameMappings = new ArrayList<>();
     this.excludeSchemas = new ArrayList<>();
     this.warnings = WarningsConfig.allUndefined();
   }
@@ -293,6 +299,50 @@ public class SingleSchemaExtension implements Serializable {
     return PList.fromIter(dtoMappings);
   }
 
+  // DSL API
+  public void propertyNameMapping(Action<PropertyNameMapping> action) {
+    final PropertyNameMapping propertyNameMapping = new PropertyNameMapping();
+    action.execute(propertyNameMapping);
+    propertyNameMapping.assertComplete();
+    propertyNameMappings.add(propertyNameMapping);
+  }
+
+  SingleSchemaExtension withCommonPropertyNameMappings(List<PropertyNameMapping> other) {
+    commonPropertyNameMappings.addAll(other);
+    return this;
+  }
+
+  /**
+   * The property name mappings of this schema, including the common ones. A mapping of this schema
+   * overrides a common mapping of the same property.
+   *
+   * @throws OpenApiGeneratorException if a property of a dto is mapped more than once by this
+   *     schema or more than once by the common mappings
+   */
+  PList<PropertyNameMapping> getPropertyNameMappings() {
+    final PList<PropertyNameMapping> schemaMappings = PList.fromIter(propertyNameMappings);
+    final PList<PropertyNameMapping> commonMappings = PList.fromIter(commonPropertyNameMappings);
+    assertNoPropertyMappedTwice(schemaMappings, "of this schema");
+    assertNoPropertyMappedTwice(commonMappings, "of the common configuration");
+    return schemaMappings.concat(
+        commonMappings.filter(
+            common -> not(schemaMappings.exists(mapping -> mapping.mapsSamePropertyAs(common)))));
+  }
+
+  private void assertNoPropertyMappedTwice(PList<PropertyNameMapping> mappings, String origin) {
+    mappings
+        .filter(mapping -> mappings.filter(other -> other.mapsSamePropertyAs(mapping)).size() > 1)
+        .headOption()
+        .ifPresent(
+            mapping -> {
+              throw new OpenApiGeneratorException(
+                  "Invalid configuration for schema '%s': The property '%s' of the dto '%s' is "
+                      + "mapped by more than one propertyNameMapping %s. Remove all but one of "
+                      + "them.",
+                  name, mapping.getPropertyName(), mapping.getDtoName(), origin);
+            });
+  }
+
   public void enumDescriptionExtraction(Action<EnumDescriptionExtension> action) {
     enumDescriptionExtension = new EnumDescriptionExtension();
     action.execute(enumDescriptionExtension);
@@ -404,6 +454,8 @@ public class SingleSchemaExtension implements Serializable {
         .formatTypeMappings(
             getFormatTypeMappings().map(FormatTypeMapping::toSettingsFormatTypeMapping))
         .dtoMappings(getDtoMappings().map(DtoMapping::toSettingsDtoMapping))
+        .propertyNameMappings(
+            getPropertyNameMappings().map(PropertyNameMapping::toSettingsPropertyNameMapping))
         .enumDescriptionSettings(
             getEnumDescriptionExtension()
                 .map(EnumDescriptionExtension::toEnumDescriptionSettings)

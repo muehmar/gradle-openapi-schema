@@ -3,6 +3,7 @@ package com.github.muehmar.gradle.openapi.task;
 import static com.github.muehmar.gradle.openapi.util.Booleans.not;
 
 import ch.bluecare.commons.data.NonEmptyList;
+import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.dsl.SingleSchemaExtension;
 import com.github.muehmar.gradle.openapi.dsl.WarningsConfig;
 import com.github.muehmar.gradle.openapi.exception.OpenApiGeneratorException;
@@ -11,6 +12,7 @@ import com.github.muehmar.gradle.openapi.generator.Generators;
 import com.github.muehmar.gradle.openapi.generator.mapper.MapResult;
 import com.github.muehmar.gradle.openapi.generator.mapper.PojoMapperFactory;
 import com.github.muehmar.gradle.openapi.generator.mapper.SpecificationMapper;
+import com.github.muehmar.gradle.openapi.generator.mapper.resolver.PojoNameClashValidator;
 import com.github.muehmar.gradle.openapi.generator.model.Pojo;
 import com.github.muehmar.gradle.openapi.generator.model.specification.MainDirectory;
 import com.github.muehmar.gradle.openapi.generator.model.specification.OpenApiSpec;
@@ -23,6 +25,8 @@ import com.github.muehmar.gradle.openapi.warnings.WarningsHandler;
 import com.github.muehmar.gradle.openapi.writer.BaseDirFileWriter;
 import com.github.muehmar.gradle.openapi.writer.FileWriter;
 import com.github.muehmar.gradle.openapi.writer.GeneratedFile;
+import com.github.muehmar.gradle.openapi.writer.GeneratedFileClashValidator;
+import com.github.muehmar.gradle.openapi.writer.GeneratedFileClashValidator.OriginatedFile;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -84,13 +88,32 @@ public class GenerateSchemasTask extends DefaultTask {
     final MapResult mapResult = cachedMapping.get();
     final Generators generators = GeneratorFactory.create(Language.JAVA);
 
+    final PList<GeneratedFile> files = generateFiles(mapResult, generators);
+
     cleanOutputDir();
 
-    mapResult.getPojos().flatMap(pojo -> createPojo(pojo, generators)).forEach(this::writeFile);
-
-    generators.getUtilsGenerator().generateUtils(pojoSettings.get()).forEach(this::writeFile);
+    files.forEach(this::writeFile);
 
     handleWarnings();
+  }
+
+  private PList<GeneratedFile> generateFiles(MapResult mapResult, Generators generators) {
+    final PList<OriginatedFile> pojoFiles =
+        mapResult
+            .getPojos()
+            .flatMap(
+                pojo ->
+                    createPojo(pojo, generators)
+                        .map(
+                            file ->
+                                OriginatedFile.ofSchema(
+                                    pojo.getName().getSchemaName().asString(), file)));
+    final PList<OriginatedFile> utilFiles =
+        generators
+            .getUtilsGenerator()
+            .generateUtils(pojoSettings.get())
+            .map(file -> new OriginatedFile("the utility classes", file));
+    return GeneratedFileClashValidator.validate(pojoFiles.concat(utilFiles));
   }
 
   private void handleWarnings() {
@@ -132,7 +155,9 @@ public class GenerateSchemasTask extends DefaultTask {
     final MapResult mapResult =
         specificationMapper.map(
             mainDirectory, openApiSpec, pojoSettings.get().getExcludedSchemas());
-    return mapResult.mapPojos(pojo -> pojo.applyMapping(pojoNameMapping));
+    return MapResult.of(
+        PojoNameClashValidator.applyNameMapping(mapResult.getPojos(), pojoNameMapping),
+        mapResult.getUsedSpecs());
   }
 
   private Provider<FileCollection> usedSpecificationsProvider(

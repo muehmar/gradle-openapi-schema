@@ -2,6 +2,21 @@
 
 ### Breaking Changes
 
+* [#443](https://github.com/muehmar/gradle-openapi-schema/issues/443) - **Different schemas leading to the same DTO
+  name fail the generation.** Previously one DTO silently overwrote the other, e.g. the DTOs of two inline schemas
+  deriving the same name, of an inline schema deriving the name of a component schema, of different schemas mapped
+  to the same name by a `constantSchemaNameMapping` or of a schema named like a DTO derived from another schema, e.g.
+  `UserRequest` next to the `UserRequestDto` of a schema `User` with `readOnly` or `writeOnly` properties, and the
+  properties referencing the lost one were typed with the other. Rename the schemas or properties in the
+  specification, or adjust the `constantSchemaNameMapping` if it causes the clash, so that the DTO names differ, see
+  [Name Collisions](115_name_collisions.md#two-schemas-with-the-same-dto-name).
+
+* [#443](https://github.com/muehmar/gradle-openapi-schema/issues/443) - **An `allOf` marking different properties of
+  a referenced schema as required, depending on the property through which it is reached, fails the generation**, e.g.
+  `street` of the `Address` referenced by `home` but `city` of the same `Address` referenced by `work`. Previously one
+  of the required constraints was silently dropped. Declare the required properties in the referenced schema itself or
+  use distinct schemas for these properties.
+
 * [#414](https://github.com/muehmar/gradle-openapi-schema/issues/414) - **The property path of constraint violations
   gains the validation-method getter suffix, whose default changed from `Raw` to `_`.** Every property now carries its
   constraints on a dedicated validation getter instead of on the public getter where that happened to be possible, so

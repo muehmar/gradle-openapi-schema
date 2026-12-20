@@ -8,16 +8,19 @@ import com.github.muehmar.gradle.openapi.generator.java.model.name.IsPresentFlag
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyInfoName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaType;
 import com.github.muehmar.gradle.openapi.generator.model.Necessity;
 import com.github.muehmar.gradle.openapi.generator.model.Nullability;
 import com.github.muehmar.gradle.openapi.generator.model.PojoMember;
+import com.github.muehmar.gradle.openapi.generator.model.name.PojoName;
 import com.github.muehmar.gradle.openapi.generator.model.type.EnumType;
 import com.github.muehmar.gradle.openapi.generator.settings.GetterSuffixes;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import com.github.muehmar.gradle.openapi.generator.settings.TypeMappings;
 import io.github.muehmar.pojobuilder.annotations.PojoBuilder;
 import java.util.Optional;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import lombok.With;
@@ -29,11 +32,21 @@ import lombok.With;
  */
 @EqualsAndHashCode
 @ToString
-@PojoBuilder
 @With
 public class JavaPojoMember {
   private final JavaPojoName pojoName;
-  private final JavaName name;
+
+  @With(AccessLevel.NONE)
+  private final PropertyName propertyName;
+
+  /**
+   * The Java name of the property, see {@link #getName()}. It is resolved when the member is
+   * created, from a property name mapping or else from the {@link #propertyName}, and changed only
+   * by {@link #withPropertyName(PropertyName)}, which derives it from the new property name.
+   */
+  @With(AccessLevel.NONE)
+  private final JavaName javaName;
+
   private final String description;
   private final JavaType javaType;
   private final Necessity necessity;
@@ -45,9 +58,10 @@ public class JavaPojoMember {
   private static final String TRISTATE_TO_ISNULL_FLAG =
       "onValue(ignore -> false).onNull(() -> true).onAbsent(() -> false)";
 
-  JavaPojoMember(
+  private JavaPojoMember(
       JavaPojoName pojoName,
-      JavaName name,
+      PropertyName propertyName,
+      JavaName javaName,
       String description,
       JavaType javaType,
       Necessity necessity,
@@ -55,19 +69,68 @@ public class JavaPojoMember {
       JavaPojoMemberXml memberXml) {
     this.pojoName = pojoName;
     this.javaType = javaType;
-    this.name = name;
+    this.propertyName = propertyName;
+    this.javaName = javaName;
     this.description = description;
     this.necessity = necessity;
     this.type = type;
     this.memberXml = memberXml;
   }
 
-  public static JavaPojoMember wrap(
-      PojoMember pojoMember, JavaPojoName pojoName, TypeMappings typeMappings) {
-    final JavaType javaType = JavaType.wrap(pojoMember.getType(), typeMappings);
+  /**
+   * Creates a member for the property {@code propertyName}. Its Java name is {@code mappedJavaName}
+   * if present, else the default Java name of the property.
+   */
+  @PojoBuilder(builderName = "JavaPojoMemberBuilder")
+  static JavaPojoMember javaPojoMember(
+      JavaPojoName pojoName,
+      PropertyName propertyName,
+      Optional<JavaName> mappedJavaName,
+      String description,
+      JavaType javaType,
+      Necessity necessity,
+      MemberType type,
+      JavaPojoMemberXml memberXml) {
     return new JavaPojoMember(
         pojoName,
-        JavaName.fromName(pojoMember.getName()),
+        propertyName,
+        mappedJavaName.orElseGet(propertyName::asJavaName),
+        description,
+        javaType,
+        necessity,
+        type,
+        memberXml);
+  }
+
+  /**
+   * Wraps the member of the pojo {@code pojoName}, which is a dto generated for the schema of the
+   * dto {@code originPojoName}. A property name mapping for the property of {@code originPojoName}
+   * applies to every dto generated for the schema, i.e. to the request and response dtos too, and
+   * to the dtos derived from it (see {@link
+   * com.github.muehmar.gradle.openapi.generator.model.pojo.ObjectPojo#getOriginName()}). The inline
+   * enums of a mapped property are named after the mapped name, as the property names they derive
+   * from in the specification may collide.
+   */
+  public static JavaPojoMember wrap(
+      PojoMember pojoMember,
+      JavaPojoName pojoName,
+      PojoName originPojoName,
+      TypeMappings typeMappings) {
+    final Optional<JavaName> mappedJavaName =
+        typeMappings
+            .findPropertyJavaName(originPojoName, pojoMember.getName())
+            .map(JavaName::fromString);
+    final JavaType javaType =
+        mappedJavaName
+            .map(
+                name ->
+                    JavaType.wrap(pojoMember.getType(), typeMappings)
+                        .mapEnumsDeep(enumType -> enumType.renameInlineEnumAfter(name)))
+            .orElseGet(() -> JavaType.wrap(pojoMember.getType(), typeMappings));
+    return javaPojoMember(
+        pojoName,
+        PropertyName.fromName(pojoMember.getName()),
+        mappedJavaName,
         pojoMember.getDescription(),
         javaType,
         pojoMember.getNecessity(),
@@ -76,11 +139,41 @@ public class JavaPojoMember {
   }
 
   public PropertyInfoName getPropertyInfoName() {
-    return PropertyInfoName.fromPojoNameAndMemberName(pojoName, name);
+    return PropertyInfoName.fromPojoNameAndPropertyName(pojoName, propertyName);
   }
 
+  /** The name of the property in the specification, see {@link PropertyName}. */
+  public PropertyName getPropertyName() {
+    return propertyName;
+  }
+
+  /**
+   * The name every identifier of this member in the generated code derives from. It is the Java
+   * name the property is mapped to, if any, else the default Java name of the property.
+   */
   public JavaName getName() {
-    return name;
+    return javaName;
+  }
+
+  /**
+   * Renames the property in the specification to {@code propertyName}. The Java name derives from
+   * the new property name, i.e. a property name mapping of this member is dropped.
+   */
+  public JavaPojoMember withPropertyName(PropertyName propertyName) {
+    return new JavaPojoMember(
+        pojoName,
+        propertyName,
+        propertyName.asJavaName(),
+        description,
+        javaType,
+        necessity,
+        type,
+        memberXml);
+  }
+
+  /** The name of the dto declaring this member. */
+  public JavaPojoName getPojoName() {
+    return pojoName;
   }
 
   public Nullability getNullability() {
@@ -112,7 +205,7 @@ public class JavaPojoMember {
   }
 
   public MemberKey getMemberKey() {
-    return MemberKey.memberKey(name, javaType);
+    return MemberKey.memberKey(propertyName, javaType);
   }
 
   public JavaPojoMember asAllOfMember() {
@@ -168,15 +261,15 @@ public class JavaPojoMember {
   }
 
   public JavaName getIsPresentFlagName() {
-    return IsPresentFlagName.fromName(name).getName();
+    return IsPresentFlagName.fromName(getName()).getName();
   }
 
   public JavaName getIsNullFlagName() {
-    return IsNullFlagName.fromName(name).getName();
+    return IsNullFlagName.fromName(getName()).getName();
   }
 
   public JavaName getIsNotNullFlagName() {
-    return IsNotNullFlagName.fromName(name).getName();
+    return IsNotNullFlagName.fromName(getName()).getName();
   }
 
   public JavaName getFlagGetterName() {
@@ -224,7 +317,7 @@ public class JavaPojoMember {
   }
 
   public JavaName prefixedMethodName(String prefix) {
-    return name.prefixedMethodName(prefix);
+    return getName().prefixedMethodName(prefix);
   }
 
   public PList<TechnicalPojoMember> getTechnicalMembers() {
@@ -307,7 +400,8 @@ public class JavaPojoMember {
   public JavaPojoMember asInnerEnumOf(JavaName javaPojoName) {
     final JavaType newType =
         javaType.mapEnumsDeep(enumType -> enumType.asInnerClassOf(javaPojoName));
-    return new JavaPojoMember(pojoName, name, description, newType, necessity, type, memberXml);
+    return new JavaPojoMember(
+        pojoName, propertyName, javaName, description, newType, necessity, type, memberXml);
   }
 
   public enum MemberType {

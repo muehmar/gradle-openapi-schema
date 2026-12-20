@@ -21,6 +21,7 @@ import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.generator.enumpojo.EnumGenerator;
 import com.github.muehmar.gradle.openapi.generator.java.model.EnumConstantName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaEnumType;
 import com.github.muehmar.gradle.openapi.generator.model.Necessity;
 import com.github.muehmar.gradle.openapi.generator.model.Nullability;
@@ -103,7 +104,7 @@ class JavaPojoMemberTest {
   void
       getValidationGetterName_when_nameEndsWithSuffixAfterSanitizing_then_suffixRepeatedToAvoidApiGetterName() {
     final JavaPojoMember member =
-        TestJavaPojoMembers.requiredString().withName(JavaName.fromString("point."));
+        TestJavaPojoMembers.requiredString().withPropertyName(PropertyName.fromString("point."));
 
     final PojoSettings settings = defaultTestSettings();
 

@@ -171,6 +171,36 @@ class OpenApiSchemaExtensionTest {
         });
   }
 
+  @Test
+  void getSchemaExtensions_when_commonPropertyNameMapping_then_appendedToSchemaMappings() {
+    final TestExtensionSetup setup = createExtensionWithSchemas("apiV1");
+    setup.schemas.get(0).propertyNameMapping(propertyNameMapping("UserDto", "Name", "nameUpper"));
+
+    setup.extension.propertyNameMapping(propertyNameMapping("AddressDto", "Street", "street2"));
+
+    final PList<SingleSchemaExtension> schemas = setup.extension.getSchemaExtensions();
+
+    assertEquals(
+        PList.of(
+            new com.github.muehmar.gradle.openapi.generator.settings.PropertyNameMapping(
+                "UserDto", "Name", "nameUpper"),
+            new com.github.muehmar.gradle.openapi.generator.settings.PropertyNameMapping(
+                "AddressDto", "Street", "street2")),
+        schemas
+            .head()
+            .getPropertyNameMappings()
+            .map(PropertyNameMapping::toSettingsPropertyNameMapping));
+  }
+
+  private static Action<PropertyNameMapping> propertyNameMapping(
+      String dtoName, String propertyName, String javaName) {
+    return mapping -> {
+      mapping.setDtoName(dtoName);
+      mapping.setPropertyName(propertyName);
+      mapping.setJavaName(javaName);
+    };
+  }
+
   private static class TestExtensionSetup {
     final OpenApiSchemaExtension extension;
     final List<SingleSchemaExtension> schemas;

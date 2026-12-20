@@ -4,7 +4,7 @@ public class PropertyInfoNames {
   private PropertyInfoNames() {}
 
   public static PropertyInfoName invoiceNumber() {
-    return PropertyInfoName.fromPojoNameAndMemberName(
-        JavaPojoNames.invoiceName(), JavaName.fromString("number"));
+    return PropertyInfoName.fromPojoNameAndPropertyName(
+        JavaPojoNames.invoiceName(), PropertyName.fromString("number"));
   }
 }

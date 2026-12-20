@@ -2,9 +2,9 @@ package com.github.muehmar.gradle.openapi.warnings;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyInfoName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaTypes;
 import com.github.muehmar.gradle.openapi.generator.java.model.validation.ConstraintType;
 import org.junit.jupiter.api.Test;
@@ -14,8 +14,8 @@ class WarningTest {
   @Test
   void unsupportedValidation_when_called_then_correctTypeAndMessage() {
     final PropertyInfoName propertyInfoName =
-        PropertyInfoName.fromPojoNameAndMemberName(
-            JavaPojoNames.invoiceName(), JavaName.fromString("member"));
+        PropertyInfoName.fromPojoNameAndPropertyName(
+            JavaPojoNames.invoiceName(), PropertyName.fromString("member"));
 
     final Warning warning =
         Warning.unsupportedValidation(

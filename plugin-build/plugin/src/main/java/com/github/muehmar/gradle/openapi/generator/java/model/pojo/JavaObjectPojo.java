@@ -29,6 +29,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaAl
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaAllOfComposition.AllOfCompositionPromotionResult;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaAnyOfComposition;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaAnyOfComposition.AnyOfCompositionPromotionResult;
+import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaDiscriminator;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaOneOfComposition;
 import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaOneOfComposition.OneOfCompositionPromotionResult;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
@@ -36,6 +37,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMem
 import com.github.muehmar.gradle.openapi.generator.java.model.member.TechnicalPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.QualifiedClassNames;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.auxiliary.MultiPojoContainer;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.auxiliary.SinglePojoContainer;
@@ -51,6 +53,7 @@ import java.util.Optional;
 import java.util.function.Function;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+import lombok.Value;
 import lombok.With;
 
 @PojoBuilder(packagePrivateBuilder = true)
@@ -100,6 +103,8 @@ public class JavaObjectPojo implements JavaPojo {
         name, members, allOfComposition, oneOfComposition, anyOfComposition);
     assertDiscriminatorPropertiesAreNotMappedWithoutConversion(
         name, oneOfComposition, anyOfComposition);
+    assertPropertiesHaveTheSameJavaName(
+        name, members, allOfComposition, oneOfComposition, anyOfComposition);
   }
 
   /**
@@ -125,7 +130,9 @@ public class JavaObjectPojo implements JavaPojo {
                                 .flatMap(pojo -> pojo.getAllMembers())
                                 .find(
                                     member ->
-                                        member.getName().equals(discriminator.getPropertyName()))
+                                        member
+                                            .getPropertyName()
+                                            .equals(discriminator.getPropertyName()))
                                 .filter(JavaObjectPojo::isMappedWithoutConversion)
                                 .map(member -> discriminator)))
         .headOption()
@@ -175,7 +182,7 @@ public class JavaObjectPojo implements JavaPojo {
             .filter(
                 member1 ->
                     allMembers.exists(member2 -> sameNameButDifferentAttributes(member1, member2)))
-            .duplicates(Comparator.comparing(m -> m.getName().asString()));
+            .duplicates(Comparator.comparing(m -> m.getPropertyName().asString()));
 
     if (invalidMembers.nonEmpty()) {
       throw new OpenApiGeneratorException(
@@ -183,12 +190,81 @@ public class JavaObjectPojo implements JavaPojo {
               "Cannot create DTO %s: Two or more properties (defined either in properties or in one of the schemas used "
                   + "for a composition (allOf, oneOf or anyOf) have the same name but different attributes (e.g. type, "
                   + "constraints)! Invalid properties: [%s].",
-              name, invalidMembers.map(JavaPojoMember::getName).mkString(", ")));
+              name, invalidMembers.map(JavaPojoMember::getPropertyName).mkString(", ")));
+    }
+  }
+
+  /**
+   * A property ends up as a single member of a dto, even if the dto and several of the schemas it
+   * is composed of declare it. The declarations are merged into the first one, which keeps its Java
+   * name, hence a property mapped to another Java name in only some of the declarations would
+   * silently lose the mapping or change the api of the other declarations. A member of a composed
+   * schema is attributed to the dto declaring it, which may be nested in further compositions.
+   */
+  private static void assertPropertiesHaveTheSameJavaName(
+      JavaPojoName name,
+      JavaPojoMembers members,
+      Optional<JavaAllOfComposition> allOfComposition,
+      Optional<JavaOneOfComposition> oneOfComposition,
+      Optional<JavaAnyOfComposition> anyOfComposition) {
+    final PList<JavaObjectPojo> composedPojos =
+        PList.fromOptional(allOfComposition.map(JavaAllOfComposition::getPojos))
+            .concat(PList.fromOptional(oneOfComposition.map(JavaOneOfComposition::getPojos)))
+            .concat(PList.fromOptional(anyOfComposition.map(JavaAnyOfComposition::getPojos)))
+            .flatMap(NonEmptyList::toPList);
+    final PList<DeclaredMember> declaredMembers =
+        members
+            .asList()
+            .map(member -> new DeclaredMember(name, member))
+            .concat(
+                composedPojos
+                    .flatMap(JavaObjectPojo::getAllMembersForComposition)
+                    .map(member -> new DeclaredMember(member.getPojoName(), member)));
+
+    declaredMembers
+        .map(DeclaredMember::getPropertyName)
+        .distinct(Function.identity())
+        .map(
+            propertyName ->
+                declaredMembers.filter(declared -> declared.getPropertyName().equals(propertyName)))
+        .filter(declarations -> declarations.distinct(DeclaredMember::getJavaName).size() > 1)
+        .headOption()
+        .ifPresent(
+            declarations -> {
+              throw new OpenApiGeneratorException(
+                  "Cannot create DTO %s: The property '%s' has different Java names in the DTO "
+                      + "and the schemas it is composed of (allOf, oneOf or anyOf): [%s]. Map the "
+                      + "property with a propertyNameMapping to the same Java name in every DTO "
+                      + "declaring it.",
+                  name,
+                  declarations.head().getPropertyName(),
+                  declarations
+                      .distinct(DeclaredMember::getDeclaringPojo)
+                      .map(DeclaredMember::describe)
+                      .mkString(", "));
+            });
+  }
+
+  @Value
+  private static class DeclaredMember {
+    JavaPojoName declaringPojo;
+    JavaPojoMember member;
+
+    PropertyName getPropertyName() {
+      return member.getPropertyName();
+    }
+
+    JavaName getJavaName() {
+      return member.getName();
+    }
+
+    String describe() {
+      return String.format("'%s' in %s", member.getName(), declaringPojo);
     }
   }
 
   private static boolean sameNameButDifferentAttributes(JavaPojoMember m1, JavaPojoMember m2) {
-    return m1.getName().equals(m2.getName()) && not(m1.isTechnicallyEquals(m2));
+    return m1.getPropertyName().equals(m2.getPropertyName()) && not(m1.isTechnicallyEquals(m2));
   }
 
   public static JavaPojoWrapResult wrap(ObjectPojo objectPojo, TypeMappings typeMappings) {
@@ -218,7 +294,10 @@ public class JavaObjectPojo implements JavaPojo {
         objectPojo
             .getMembers()
             .filter(member -> type.includesPropertyScope(member.getPropertyScope()))
-            .map(member -> JavaPojoMember.wrap(member, pojoName, typeMappings));
+            .map(
+                member ->
+                    JavaPojoMember.wrap(
+                        member, pojoName, objectPojo.getOriginName(), typeMappings));
     final JavaAdditionalProperties javaAdditionalProperties =
         JavaAdditionalProperties.wrap(objectPojo.getAdditionalProperties(), typeMappings);
     final PList<JavaRequiredAdditionalProperty> requiredAdditionalProperties =
@@ -275,13 +354,15 @@ public class JavaObjectPojo implements JavaPojo {
     final JavaPojoMembers promotedMembers =
         members.map(
             originalMember ->
-                promotableMembers.findByName(originalMember.getName()).orElse(originalMember));
+                promotableMembers
+                    .findByPropertyName(originalMember.getPropertyName())
+                    .orElse(originalMember));
     final PList<JavaPojoMember> promotedRequiredAdditionalProperties =
         requiredAdditionalProperties.flatMapOptional(
-            prop -> promotableMembers.findByName(prop.getName()));
+            prop -> promotableMembers.findByPropertyName(prop.getPropertyName()));
     final PList<JavaRequiredAdditionalProperty> remainingRequiredAdditionalProperties =
         requiredAdditionalProperties.filter(
-            prop -> not(promotableMembers.isPromotable(prop.getName())));
+            prop -> not(promotableMembers.isPromotable(prop.getPropertyName())));
     final Optional<AllOfCompositionPromotionResult> promotedAllOfComposition =
         allOfComposition.map(
             composition -> composition.promote(rootName.orElse(name), promotableMembers));
@@ -393,6 +474,24 @@ public class JavaObjectPojo implements JavaPojo {
 
   public PList<JavaPojoMember> getAllMembers() {
     return members.add(getComposedMembers()).asList();
+  }
+
+  /**
+   * The name of the field of <b>this</b> pojo which holds the property of the given discriminator.
+   * It is the java name of the member of this pojo representing the discriminator property, which
+   * is not necessarily the same as the java name of the corresponding member in another pojo.
+   *
+   * <p>A pojo mapped from a specification always contains the discriminator property, as the
+   * mapping rejects a discriminator whose property is missing in one of the composed schemas. The
+   * fallback to the default java name of the property applies only to models built without that
+   * check, e.g. in tests, and keeps the output for them unchanged.
+   */
+  public JavaName getDiscriminatorFieldName(JavaDiscriminator discriminator) {
+    final PropertyName propertyName = discriminator.getPropertyName();
+    return getAllMembers()
+        .find(member -> member.getPropertyName().equals(propertyName))
+        .map(JavaPojoMember::getName)
+        .orElseGet(propertyName::asJavaName);
   }
 
   public PList<TechnicalPojoMember> getTechnicalMembers() {

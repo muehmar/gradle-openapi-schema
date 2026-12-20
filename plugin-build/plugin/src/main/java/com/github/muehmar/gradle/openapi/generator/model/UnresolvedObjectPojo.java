@@ -68,6 +68,7 @@ public class UnresolvedObjectPojo {
           .oneOfComposition(resolvedOneOf)
           .anyOfComposition(resolvedAnyOf)
           .discriminator(discriminator)
+          .derivedFrom(Optional.empty())
           .build()
           .asObjectPojo();
     } else {

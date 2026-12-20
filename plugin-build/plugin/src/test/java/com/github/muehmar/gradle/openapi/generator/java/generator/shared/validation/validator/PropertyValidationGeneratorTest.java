@@ -19,7 +19,7 @@ import au.com.origin.snapshots.Expect;
 import au.com.origin.snapshots.annotations.SnapshotName;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.TestJavaPojoMembers;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.QualifiedClassName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaIntegerType;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaNumericType;
@@ -479,7 +479,9 @@ class PropertyValidationGeneratorTest {
     final Generator<JavaPojoMember, PojoSettings> generator = memberValidationGenerator();
 
     final JavaPojoMember javaPojoMember =
-        requiredString().withName(JavaName.fromString("unsupported")).withJavaType(javaType);
+        requiredString()
+            .withPropertyName(PropertyName.fromString("unsupported"))
+            .withJavaType(javaType);
     final TaskIdentifier taskIdentifier = TaskIdentifier.fromString(UUID.randomUUID().toString());
 
     final Writer writer =

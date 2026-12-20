@@ -133,11 +133,44 @@ def issueNumbers = [
         '408',
         '412',
         '421',
-        '437']
+        '437',
+        '443']
 
 def jacksonMajorVersions = ['jackson2', 'jackson3']
 
-specifications.addAll(issueNumbers.collect { issueNumber -> [name: "Issue${issueNumber}", file: "issues/openapi-issue-${issueNumber}.yml"] })
+// Properties mapped to a different Java name (propertyNameMapping), per specification. They are
+// applied to every variant generated from the specification rather than in a per-issue block: the
+// noJson/noValidation variants don't receive those blocks, but would hit the same name collisions
+// without the mappings.
+def propertyNameMappings = [
+        Issue443: [
+                [dtoName: "CasingDto", propertyName: "PropertyName", javaName: "propertyNameUpper"],
+                [dtoName: "SampleDto", propertyName: "PropertyName", javaName: "propertyNameUpper"],
+                [dtoName: "MemberCollisionDto", propertyName: "memberDto", javaName: "memberValue"],
+                [dtoName: "CatDto", propertyName: "type", javaName: "kind"],
+                [dtoName: "DogDto", propertyName: "type", javaName: "kind"],
+                [dtoName: "FlagsDto", propertyName: "Value", javaName: "valueUpper"],
+                [dtoName: "FlagsDto", propertyName: "nullableRequired", javaName: "mandatory"],
+                [dtoName: "StatusDto", propertyName: "Status", javaName: "statusList"]
+        ]
+]
+
+def applyPropertyNameMappings = { schema, mappings ->
+    mappings.each { mapping ->
+        schema.propertyNameMapping {
+            it.dtoName = mapping.dtoName
+            it.propertyName = mapping.propertyName
+            it.javaName = mapping.javaName
+        }
+    }
+}
+
+def issueSpecifications = issueNumbers.collect { issueNumber ->
+    def name = "Issue${issueNumber}".toString()
+    [name: name, number: issueNumber, file: "issues/openapi-issue-${issueNumber}.yml", propertyNameMappings: propertyNameMappings[name] ?: []]
+}
+
+specifications.addAll(issueSpecifications)
 
 compileJava.dependsOn compileNoJsonJava
 compileJava.dependsOn compileNoValidationJava
@@ -429,14 +462,15 @@ openApiGenerator {
                 }
             }
 
-            issueNumbers.forEach { issueNumber ->
+            issueSpecifications.forEach { spec ->
                 {
-                    "${jacksonMajorVersion}Issue${issueNumber}" {
+                    "${jacksonMajorVersion}${spec.name}" {
                         sourceSet = targetSourceSet
                         outputDir = targetOutputDir
-                        inputSpec = "$projectDir/src/main/resources/issues/openapi-issue-${issueNumber}.yml"
-                        packageName = "com.github.muehmar.gradle.openapi.issues.issue${issueNumber}"
+                        inputSpec = "$projectDir/src/main/resources/${spec.file}"
+                        packageName = "com.github.muehmar.gradle.openapi.issues.issue${spec.number}"
                         jsonSupport = jsonSupportValue
+                        applyPropertyNameMappings(delegate, spec.propertyNameMappings)
                     }
                 }
             }
@@ -622,6 +656,8 @@ openApiGenerator {
                     validation {
                         enabled = false
                     }
+
+                    applyPropertyNameMappings(delegate, spec.propertyNameMappings ?: [])
                 }
             }
         }
@@ -634,6 +670,8 @@ openApiGenerator {
                     inputSpec = "$projectDir/src/main/resources/${spec.file}"
                     packageName = "${project.group}.${project.name}.api.nojsonsupport.${spec.name}.model"
                     jsonSupport = "none"
+
+                    applyPropertyNameMappings(delegate, spec.propertyNameMappings ?: [])
                 }
             }
         }
@@ -650,6 +688,8 @@ openApiGenerator {
                     validation {
                         enabled = false
                     }
+
+                    applyPropertyNameMappings(delegate, spec.propertyNameMappings ?: [])
                 }
             }
         }

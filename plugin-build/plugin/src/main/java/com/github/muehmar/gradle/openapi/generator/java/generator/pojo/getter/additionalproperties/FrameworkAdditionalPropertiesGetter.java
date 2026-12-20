@@ -55,8 +55,7 @@ public class FrameworkAdditionalPropertiesGetter {
   private static ValidationAnnotationGenerator.PropertyType
       createPropertyTypeForAdditionalProperties(JavaObjectPojo pojo) {
     final PropertyInfoName propertyInfoName =
-        PropertyInfoName.fromPojoNameAndMemberName(
-            pojo.getJavaPojoName(), additionalPropertiesName());
+        PropertyInfoName.forAdditionalProperties(pojo.getJavaPojoName());
     return new ValidationAnnotationGenerator.PropertyType(
         propertyInfoName, pojo.getAdditionalProperties().getMapContainerType());
   }

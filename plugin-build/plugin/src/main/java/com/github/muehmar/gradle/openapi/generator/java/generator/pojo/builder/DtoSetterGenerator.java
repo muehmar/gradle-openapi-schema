@@ -231,7 +231,7 @@ public class DtoSetterGenerator {
                   new OpenApiGeneratorException(
                       String.format(
                           "Unable to determine the discriminator value for the property '%s' of schema '%s'.",
-                          member.getName(), schemaName)));
+                          member.getPropertyName(), schemaName)));
     }
 
     String setterCondition() {
@@ -250,7 +250,7 @@ public class DtoSetterGenerator {
 
     private boolean isDiscriminatorMember() {
       return discriminator
-          .filter(discriminator -> discriminator.getPropertyName().equals(member.getName()))
+          .filter(discriminator -> discriminator.getPropertyName().equals(member.getPropertyName()))
           .isPresent();
     }
   }

@@ -14,7 +14,7 @@ import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMemberXml;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.TestJavaPojoMembers;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaPojos;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaIntegerType;
@@ -44,7 +44,7 @@ class MultipleOfValidationMethodGeneratorTest {
   private static final JavaPojoMember INTEGER_MEMBER =
       javaPojoMemberBuilder()
           .pojoName(invoiceName())
-          .name(JavaName.fromString("intVal"))
+          .propertyName(PropertyName.fromString("intVal"))
           .description("Description")
           .javaType(
               JavaIntegerType.wrap(
@@ -60,7 +60,7 @@ class MultipleOfValidationMethodGeneratorTest {
   private static final JavaPojoMember LONG_MEMBER =
       javaPojoMemberBuilder()
           .pojoName(invoiceName())
-          .name(JavaName.fromString("longVal"))
+          .propertyName(PropertyName.fromString("longVal"))
           .description("Description")
           .javaType(
               JavaIntegerType.wrap(
@@ -76,7 +76,7 @@ class MultipleOfValidationMethodGeneratorTest {
   private static final JavaPojoMember FLOAT_MEMBER =
       javaPojoMemberBuilder()
           .pojoName(invoiceName())
-          .name(JavaName.fromString("floatVal"))
+          .propertyName(PropertyName.fromString("floatVal"))
           .description("Description")
           .javaType(
               JavaNumericType.wrap(
@@ -92,7 +92,7 @@ class MultipleOfValidationMethodGeneratorTest {
   private static final JavaPojoMember DOUBLE_MEMBER =
       javaPojoMemberBuilder()
           .pojoName(invoiceName())
-          .name(JavaName.fromString("doubleVal"))
+          .propertyName(PropertyName.fromString("doubleVal"))
           .description("Description")
           .javaType(
               JavaNumericType.wrap(

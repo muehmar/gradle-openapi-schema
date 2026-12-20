@@ -95,6 +95,13 @@ openApiGenerator {
                 replacement = ""
             }
 
+            // Additional mapping of a property to a different Java name
+            propertyNameMapping {
+                dtoName = "UserDto"
+                propertyName = "PropertyName"
+                javaName = "propertyNameUpper"
+            }
+
             getterSuffixes {
                 requiredSuffix = "Req"
                 requiredNullableSuffix = "Opt"
@@ -180,6 +187,7 @@ specification if necessary.
 | formatTypeMapping         | &check;               | DSL                          | -                                                      | See [Format Type Mappings](#format-type-mappings)                                                                                                                                                                                                                                    |
 | dtoMapping                | &check;               | DSL                          | -                                                      | See [DTO Mapping](#dto-mapping)                                                                                                                                                                                                                                                      |
 | constantSchemaNameMapping | &check;               | DSL                          | -                                                      | See [Schema Name Mappings](#schema-name-mappings)                                                                                                                                                                                                                                    |
+| propertyNameMapping       | &check;               | DSL                          | -                                                      | See [Property Name Mappings](#property-name-mappings)                                                                                                                                                                                                                                |
 | enumDescriptionExtraction | &check;               | DSL                          | -                                                      | See [Enum description extraction](#enum-description-extraction)                                                                                                                                                                                                                      |
 | getterSuffixes            | &check;               | DSL                          | -                                                      | See [Getter suffixes](#getter-suffixes)                                                                                                                                                                                                                                              |
 | validation                | &check;               | DSL                          | -                                                      | See [Validation](#validation)                                                                                                                                                                                                                                                        |
@@ -366,6 +374,56 @@ constantSchemaNameMapping {
 ```
 
 Multiple configured constant mappings are applied in the order they are configured.
+
+### Property Name Mappings
+
+The name of a property in the specification defines the names of its getters, withers, builder setters and so on. A
+property name mapping gives a property of a DTO a different Java name, e.g. to resolve a
+[name collision](115_name_collisions.md) in a specification which cannot be changed. The JSON and XML names of the
+property are not affected by the mapping (an explicit `xml.name` still applies).
+
+```groovy
+propertyNameMapping {
+    dtoName = "UserDto"
+    propertyName = "PropertyName"
+    javaName = "propertyNameUpper"
+}
+```
+
+| Key          | Data Type | Default | Description                                                                                                                                                               |
+|--------------|-----------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| dtoName      | String    |         | The name of the DTO declaring the property. The complete name including the suffix should be used. The mapping applies also to its `Request` and `Response` variants.     |
+| propertyName | String    |         | The name of the property in the specification.                                                                                                                            |
+| javaName     | String    |         | The Java name of the property, from which every generated identifier is derived instead.                                                                                  |
+
+With the mapping above, the property `PropertyName` of the `UserDto` is still serialized as `"PropertyName"`, but its
+field, getter, wither and builder setters are generated from `propertyNameUpper`, e.g. `getPropertyNameUpper()`. This
+holds for every identifier derived from the property, including the property path and the message of a constraint
+violation (e.g. `mandatory is required but it is not present` for a property mapped to `mandatory`), and an inline
+enum of the property is named after the Java name as well (`PropertyNameUpperEnum`).
+
+The `dtoName` is the name of the default DTO class of the schema including the suffix, i.e. the final name after any
+[Schema Name Mappings](#schema-name-mappings) - not the name of its `Request` or `Response` variant. A property
+declared by a member of an `allOf` composition is mapped in the DTO of that member, not in the composed DTO. A mapping
+matching no property is silently ignored, without an error or a warning.
+
+A composed DTO (`allOf`, `oneOf` or `anyOf`) takes over the Java name from the DTO declaring the property. If several
+DTOs of a composition declare the same property, e.g. the discriminator of a `oneOf` composition, map it to the same
+Java name in each of them, otherwise the generation fails.
+
+A DTO which is a copy of the DTO of another schema inherits the mappings of that DTO. Such a copy is created if an
+`allOf` composition makes properties of a schema required which is referenced by a property of one of its members:
+e.g. the `allOf` of `Root` requiring the property `PropertyName` of the schema `Sample`, which is referenced by a
+member of the composition, creates the `RootSampleDto` with the required property, which inherits the mapping of
+`PropertyName` configured for the `SampleDto`. The mappings are configured for the DTO of the referenced schema
+(`SampleDto`), a mapping for the name of the copy (`RootSampleDto`) has no effect.
+
+All attributes are mandatory. Repeat this block for each property to map. A property may be mapped only once on the
+same level; a mapping of a schema overrides a globally configured mapping of the same property of the same DTO.
+
+A property name mapping cannot rename a required property which is only listed in `required` without a definition (a
+required additional property), nor the DTO of an inline object schema, whose name is still derived from the name of the
+property in the specification.
 
 ### Enum description extraction
 

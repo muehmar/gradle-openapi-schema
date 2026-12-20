@@ -43,6 +43,30 @@ public class ObjectPojo implements Pojo {
   AdditionalProperties additionalProperties;
   Optional<UntypedDiscriminator> discriminator;
 
+  /**
+   * The name of the pojo this pojo is a copy of, if it is derived from another pojo, e.g. by the
+   * promotion of nested required properties. Empty if the pojo is not derived from another one.
+   */
+  Optional<PojoName> derivedFrom;
+
+  /**
+   * Returns a copy of this pojo named {@code name}, which remembers the pojo it originates from
+   * (see {@link #getOriginName()}).
+   */
+  public ObjectPojo deriveWithName(ComponentName name) {
+    return withName(name).withDerivedFrom(Optional.of(getOriginName()));
+  }
+
+  /**
+   * The name of the pojo this pojo originates from, i.e. the name of the pojo it is (possibly
+   * transitively) derived from or its own name if it is not derived from another pojo. Settings
+   * which refer to a DTO by its name, like a property name mapping, apply also to the pojos derived
+   * from it.
+   */
+  public PojoName getOriginName() {
+    return derivedFrom.orElse(name.getPojoName());
+  }
+
   @Override
   public ObjectPojo replaceObjectType(
       PojoName objectTypeName, String newObjectTypeDescription, InlinableType newType) {
@@ -76,6 +100,7 @@ public class ObjectPojo implements Pojo {
         .oneOfComposition(mappedOneOfComposition)
         .anyOfComposition(mappedAnyOfComposition)
         .discriminator(discriminator)
+        .derivedFrom(derivedFrom)
         .build();
   }
 
@@ -104,6 +129,7 @@ public class ObjectPojo implements Pojo {
         .oneOfComposition(mappedOneOfComposition)
         .anyOfComposition(mappedAnyOfComposition)
         .discriminator(discriminator)
+        .derivedFrom(derivedFrom)
         .build();
   }
 
@@ -132,6 +158,7 @@ public class ObjectPojo implements Pojo {
         .oneOfComposition(mappedOneOfComposition)
         .anyOfComposition(mappedAnyOfComposition)
         .discriminator(discriminator)
+        .derivedFrom(derivedFrom.map(pojoNameMapping::map))
         .build();
   }
 
@@ -150,6 +177,7 @@ public class ObjectPojo implements Pojo {
         .oneOfComposition(oneOfComposition)
         .anyOfComposition(anyOfComposition)
         .discriminator(discriminator)
+        .derivedFrom(derivedFrom)
         .build();
   }
 

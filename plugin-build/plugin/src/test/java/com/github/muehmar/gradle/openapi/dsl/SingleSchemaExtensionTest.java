@@ -13,6 +13,7 @@ import com.github.muehmar.gradle.openapi.exception.OpenApiGeneratorException;
 import com.github.muehmar.gradle.openapi.generator.settings.JsonSupport;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoNameMappings;
 import com.github.muehmar.gradle.openapi.generator.settings.XmlSupport;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Optional;
 import org.gradle.api.Action;
@@ -426,6 +427,136 @@ class SingleSchemaExtensionTest {
     extension.withCommonJsonSupport(Optional.of("none"));
 
     assertEquals(jsonSupport, extension.getJsonSupport());
+  }
+
+  @Test
+  void withCommonPropertyNameMappings_when_oneAdditionalMapping_then_concatenated() {
+    final SingleSchemaExtension extension = createExtension("apiV1");
+    extension.propertyNameMapping(propertyNameMapping("UserDto", "Name", "nameUpper"));
+
+    final PropertyNameMapping commonMapping = new PropertyNameMapping();
+    propertyNameMapping("AddressDto", "Street", "streetUpper").execute(commonMapping);
+
+    // method call
+    extension.withCommonPropertyNameMappings(Collections.singletonList(commonMapping));
+
+    assertEquals(
+        PList.of(
+            new com.github.muehmar.gradle.openapi.generator.settings.PropertyNameMapping(
+                "UserDto", "Name", "nameUpper"),
+            new com.github.muehmar.gradle.openapi.generator.settings.PropertyNameMapping(
+                "AddressDto", "Street", "streetUpper")),
+        extension
+            .getPropertyNameMappings()
+            .map(PropertyNameMapping::toSettingsPropertyNameMapping));
+  }
+
+  @Test
+  void getPropertyNameMappings_when_schemaMapsPropertyOfCommonMapping_then_schemaMappingWins() {
+    final SingleSchemaExtension extension = createExtension("apiV1");
+    extension.propertyNameMapping(propertyNameMapping("UserDto", "Name", "nameUpper"));
+
+    final PropertyNameMapping commonMapping = new PropertyNameMapping();
+    propertyNameMapping("UserDto", "Name", "otherName").execute(commonMapping);
+    final PropertyNameMapping otherCommonMapping = new PropertyNameMapping();
+    propertyNameMapping("UserDto", "Street", "streetUpper").execute(otherCommonMapping);
+    extension.withCommonPropertyNameMappings(Arrays.asList(commonMapping, otherCommonMapping));
+
+    assertEquals(
+        PList.of(
+            new com.github.muehmar.gradle.openapi.generator.settings.PropertyNameMapping(
+                "UserDto", "Name", "nameUpper"),
+            new com.github.muehmar.gradle.openapi.generator.settings.PropertyNameMapping(
+                "UserDto", "Street", "streetUpper")),
+        extension
+            .getPropertyNameMappings()
+            .map(PropertyNameMapping::toSettingsPropertyNameMapping));
+  }
+
+  @Test
+  void getPropertyNameMappings_when_schemaMapsSamePropertyTwice_then_throws() {
+    final SingleSchemaExtension extension = createExtension("apiV1");
+    extension.propertyNameMapping(propertyNameMapping("UserDto", "Name", "nameUpper"));
+    extension.propertyNameMapping(propertyNameMapping("UserDto", "Name", "otherName"));
+
+    final OpenApiGeneratorException exception =
+        assertThrows(OpenApiGeneratorException.class, extension::getPropertyNameMappings);
+
+    assertEquals(
+        "Invalid configuration for schema 'apiV1': The property 'Name' of the dto 'UserDto' is "
+            + "mapped by more than one propertyNameMapping of this schema. Remove all but one of "
+            + "them.",
+        exception.getMessage());
+  }
+
+  @Test
+  void getPropertyNameMappings_when_commonMappingsMapSamePropertyTwice_then_throws() {
+    final SingleSchemaExtension extension = createExtension("apiV1");
+    final PropertyNameMapping commonMapping = new PropertyNameMapping();
+    propertyNameMapping("UserDto", "Name", "nameUpper").execute(commonMapping);
+    final PropertyNameMapping otherCommonMapping = new PropertyNameMapping();
+    propertyNameMapping("UserDto", "Name", "otherName").execute(otherCommonMapping);
+    extension.withCommonPropertyNameMappings(Arrays.asList(commonMapping, otherCommonMapping));
+
+    final OpenApiGeneratorException exception =
+        assertThrows(OpenApiGeneratorException.class, extension::getPropertyNameMappings);
+
+    assertEquals(
+        "Invalid configuration for schema 'apiV1': The property 'Name' of the dto 'UserDto' is "
+            + "mapped by more than one propertyNameMapping of the common configuration. Remove "
+            + "all but one of them.",
+        exception.getMessage());
+  }
+
+  @Test
+  void getPropertyNameMappings_when_samePropertyOfDifferentDtos_then_noException() {
+    final SingleSchemaExtension extension = createExtension("apiV1");
+    extension.propertyNameMapping(propertyNameMapping("UserDto", "Name", "nameUpper"));
+    extension.propertyNameMapping(propertyNameMapping("AddressDto", "Name", "nameUpper"));
+
+    assertEquals(2, extension.getPropertyNameMappings().size());
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"dtoName", "propertyName", "javaName"})
+  void propertyNameMapping_when_attributeMissing_then_throws(String missingAttribute) {
+    final SingleSchemaExtension extension = createExtension("apiV1");
+    final Action<PropertyNameMapping> action =
+        propertyNameMapping(
+            missingAttribute.equals("dtoName") ? null : "UserDto",
+            missingAttribute.equals("propertyName") ? null : "Name",
+            missingAttribute.equals("javaName") ? null : "nameUpper");
+
+    final OpenApiGeneratorException exception =
+        assertThrows(OpenApiGeneratorException.class, () -> extension.propertyNameMapping(action));
+
+    assertTrue(
+        exception.getMessage().contains(missingAttribute + " must be set and must not be blank"),
+        exception.getMessage());
+  }
+
+  @Test
+  void propertyNameMapping_when_javaNameBlank_then_throws() {
+    final SingleSchemaExtension extension = createExtension("apiV1");
+
+    final OpenApiGeneratorException exception =
+        assertThrows(
+            OpenApiGeneratorException.class,
+            () -> extension.propertyNameMapping(propertyNameMapping("UserDto", "Name", "  ")));
+
+    assertEquals(
+        "Invalid configuration for propertyNameMapping with dtoName 'UserDto', propertyName "
+            + "'Name' and javaName '  ': javaName must be set and must not be blank.",
+        exception.getMessage());
+  }
+
+  private static Action<PropertyNameMapping> propertyNameMapping(
+      String dtoName, String propertyName, String javaName) {
+    return mapping -> {
+      mapping.setDtoName(dtoName);
+      mapping.setPropertyName(propertyName);
+      mapping.setJavaName(javaName);
+    };
   }
 
   private static SingleSchemaExtension createExtension(String name) {

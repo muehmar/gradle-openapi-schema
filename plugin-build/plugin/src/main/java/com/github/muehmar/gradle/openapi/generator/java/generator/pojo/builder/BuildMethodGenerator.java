@@ -28,9 +28,7 @@ public class BuildMethodGenerator {
     return Generator.<JavaObjectPojo, PojoSettings>emptyGen()
         .appendList(
             (m, s, w) ->
-                w.println(
-                    "%s.remove(\"%s\");",
-                    additionalPropertiesName(), m.getName().getOriginalName()),
+                w.println("%s.remove(\"%s\");", additionalPropertiesName(), m.getPropertyName()),
             JavaObjectPojo::getAllMembers)
         .append(
             Generator.<JavaObjectPojo, PojoSettings>newLine()

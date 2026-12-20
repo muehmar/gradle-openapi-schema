@@ -25,8 +25,8 @@ import com.github.muehmar.gradle.openapi.generator.java.model.composition.JavaOn
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMemberXml;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.TestJavaPojoMembers;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoNames;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaPojos;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaEnumType;
@@ -190,7 +190,7 @@ class DtoSetterGeneratorTest {
             new FormatTypeMapping("Color", "com.custom.CustomColor", Optional.of(typeConversion)));
     return javaPojoMemberBuilder()
         .pojoName(JavaPojoNames.invoiceName())
-        .name(JavaName.fromString("color"))
+        .propertyName(PropertyName.fromString("color"))
         .description("Color")
         .javaType(JavaEnumType.wrap(colorEnumType(), typeMappings))
         .necessity(REQUIRED)

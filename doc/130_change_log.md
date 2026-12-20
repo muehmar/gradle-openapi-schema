@@ -1,6 +1,26 @@
 ## Change Log
 
 * next
+    * [#443](https://github.com/muehmar/gradle-openapi-schema/issues/443) - Add the `propertyNameMapping`, which maps
+      a property of a DTO to a different Java name while its JSON name stays the name in the specification. Every
+      identifier generated for the property is derived from the Java name, hence a name collision which fails the
+      generation can be resolved without changing the specification. See
+      [Property Name Mappings](010_configuration.md#property-name-mappings)
+    * [#443](https://github.com/muehmar/gradle-openapi-schema/issues/443) - **Breaking:** Fail the generation when
+      different schemas lead to the same DTO name, e.g. two inline schemas deriving the same name, an inline schema
+      deriving the name of a component schema, the same schema name defined differently in several specification
+      files, a `constantSchemaNameMapping` mapping different DTOs to the same name or a schema named like a DTO derived
+      from another schema, e.g. `UserRequest` next to the `UserRequestDto` of a schema `User` with `readOnly` or
+      `writeOnly` properties. Previously one DTO silently overwrote the other, hence a build which succeeded may now
+      fail with a message naming the schemas; rename the schemas or properties in the specification, or adjust the
+      `constantSchemaNameMapping` if it causes the clash, so that the DTO names differ. See
+      [Name Collisions](115_name_collisions.md#two-schemas-with-the-same-dto-name)
+    * [#443](https://github.com/muehmar/gradle-openapi-schema/issues/443) - **Breaking:** Fail the generation when an
+      `allOf` marks different properties of a referenced schema as required depending on the property through which
+      it is reached, e.g. `street` of the `Address` referenced by `home` but `city` of the same `Address` referenced
+      by `work`. Previously one of the required constraints was silently dropped; declare the required properties in
+      the referenced schema itself or use distinct schemas for these properties. See
+      [Name Collisions](115_name_collisions.md#two-schemas-with-the-same-dto-name)
     * [#437](https://github.com/muehmar/gradle-openapi-schema/issues/437) - Reject a nullable discriminator property
       with a descriptive error instead of generating a DTO for it. The OpenAPI specification requires the
       discriminator property to be listed in `required`, and a `null` value can never resolve the schema of the

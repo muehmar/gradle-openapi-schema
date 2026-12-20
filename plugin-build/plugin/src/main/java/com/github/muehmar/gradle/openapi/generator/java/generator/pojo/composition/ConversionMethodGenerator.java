@@ -74,9 +74,7 @@ public class ConversionMethodGenerator {
     return Generator.<JavaPojoMember, PojoSettings>emptyGen()
         .append(addPropertyToMapCondition())
         .append(
-            (m, s, w) ->
-                w.println("props.put(\"%s\", %s);", m.getName().getOriginalName(), m.getName()),
-            1)
+            (m, s, w) -> w.println("props.put(\"%s\", %s);", m.getPropertyName(), m.getName()), 1)
         .append(constant("}"));
   }
 
@@ -120,7 +118,7 @@ public class ConversionMethodGenerator {
                   not(
                       composedPojo
                           .getAllMembers()
-                          .exists(m2 -> m1.getName().equals(m2.getName()))));
+                          .exists(m2 -> m1.getPropertyName().equals(m2.getPropertyName()))));
     }
 
     PList<PojoAndMember> getComposedPojoAndMembers() {

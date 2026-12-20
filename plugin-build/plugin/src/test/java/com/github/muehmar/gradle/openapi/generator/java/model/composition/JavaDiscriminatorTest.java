@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import com.github.muehmar.gradle.openapi.exception.OpenApiGeneratorException;
-import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
+import com.github.muehmar.gradle.openapi.generator.java.model.name.PropertyName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaTypes;
 import com.github.muehmar.gradle.openapi.generator.model.name.Name;
 import java.util.Collections;
@@ -23,7 +23,7 @@ class JavaDiscriminatorTest {
       Name schemaName, String expectedStringValue) {
     final JavaDiscriminator discriminator =
         new JavaDiscriminator(
-            JavaName.fromString("prop"),
+            PropertyName.fromString("prop"),
             JavaDiscriminatorType.fromStringType(JavaTypes.stringType()),
             Optional.of(Collections.singletonMap("-user-", Name.ofString("User"))));
 
@@ -38,7 +38,7 @@ class JavaDiscriminatorTest {
       Name schemaName, String expectedStringValue) {
     final JavaDiscriminator discriminator =
         new JavaDiscriminator(
-            JavaName.fromString("prop"),
+            PropertyName.fromString("prop"),
             JavaDiscriminatorType.fromStringType(JavaTypes.stringType()),
             Optional.of(Collections.singletonMap("-user-", Name.ofString("User"))));
 
@@ -60,7 +60,7 @@ class JavaDiscriminatorTest {
   void getValueForSchemaName_when_enumType_then_enumTypeMappingExecutedWithCorrectEnumValue() {
     final JavaDiscriminator discriminator =
         new JavaDiscriminator(
-            JavaName.fromString("prop"),
+            PropertyName.fromString("prop"),
             JavaDiscriminatorType.fromEnumType(JavaTypes.enumType()),
             Optional.of(Collections.singletonMap("male", Name.ofString("Male"))));
 
@@ -77,7 +77,7 @@ class JavaDiscriminatorTest {
   void getValueForSchemaName_when_enumTypeButInvalidMapping_then_throws() {
     final JavaDiscriminator discriminator =
         new JavaDiscriminator(
-            JavaName.fromString("prop"),
+            PropertyName.fromString("prop"),
             JavaDiscriminatorType.fromEnumType(JavaTypes.enumType()),
             Optional.of(Collections.singletonMap("male", Name.ofString("Male"))));
 

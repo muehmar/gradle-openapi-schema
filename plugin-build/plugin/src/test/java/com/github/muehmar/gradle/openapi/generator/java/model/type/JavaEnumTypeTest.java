@@ -248,7 +248,8 @@ class JavaEnumTypeTest {
             .build();
 
     final TypeMappings typeMappings =
-        new TypeMappings(PList.empty(), PList.empty(), PList.empty(), allowNullableEnums);
+        new TypeMappings(
+            PList.empty(), PList.empty(), PList.empty(), PList.empty(), allowNullableEnums);
 
     // method call
     final JavaType javaType = JavaEnumType.wrap(enumType, typeMappings);
@@ -519,6 +520,7 @@ class JavaEnumTypeTest {
             PList.single(
                 new DtoMapping(
                     "GenderDto", "com.github.muehmar.gradle.openapi.DtoGender", Optional.empty())),
+            PList.empty(),
             false);
 
     final JavaType javaType = JavaEnumType.wrapAsObjectType(enumObjectType, typeMappings);

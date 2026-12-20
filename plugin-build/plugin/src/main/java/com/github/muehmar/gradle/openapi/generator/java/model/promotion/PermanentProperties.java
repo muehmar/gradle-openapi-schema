@@ -40,7 +40,9 @@ class PermanentProperties {
   PList<JavaPojoMember> determinePromotableMembers() {
     return requiredAdditionalProperties
         .filter(JavaRequiredAdditionalProperty::isAnyType)
-        .flatMapOptional(props -> members.find(member -> member.getName().equals(props.getName())))
+        .flatMapOptional(
+            props ->
+                members.find(member -> member.getPropertyName().equals(props.getPropertyName())))
         .map(m -> m.withNecessity(Necessity.REQUIRED));
   }
 }
