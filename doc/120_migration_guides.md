@@ -108,6 +108,9 @@
   well, uniform for all shapes. This is only observable with an `ObjectMapper` that serializes dates as timestamps;
   with `WRITE_DATES_AS_TIMESTAMPS` disabled (the default in Jackson 3) the output is unchanged.
 
+  A required not-nullable property holding `null`, which is only possible for an invalid DTO, is always omitted now.
+  Previously it was either omitted or serialized as `null`, depending on the type of the property.
+
 * [#415](https://github.com/muehmar/gradle-openapi-schema/issues/415) - The order of the serialized
   properties is not defined and not enforced by the generated DTOs. With Jackson 2, required properties used to be
   serialized in the order of the specification, this is no longer the case and the order may even differ between two

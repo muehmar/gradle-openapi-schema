@@ -1,116 +1,45 @@
 ## Change Log
 
 * next
-    * [#444](https://github.com/muehmar/gradle-openapi-schema/issues/444) - **Breaking:** Generate the helper classes
-      like `Tristate` or `AdditionalProperty` into the sub-package `util` of the DTO package instead of the fixed package
-      `com.github.muehmar.openapi.util`, so that each package of DTOs gets its own, matching helper classes. See the
-      [Migration Guide](120_migration_guides.md#migrating-from-v4x-to-5x)
-    * [#438](https://github.com/muehmar/gradle-openapi-schema/issues/438) - Fail the generation with a message
-      naming the colliding properties when a DTO would declare the same getter or field twice, e.g. for the properties
-      `name` and `nameJson`, `propertyName` and `PropertyName` or a property named `propertyCount`. Previously most
-      of these DTOs were generated but did not compile. The message shows how to resolve the collision with a
-      `propertyNameMapping`. See [Name Collisions](115_name_collisions.md#colliding-property-names)
-    * [#443](https://github.com/muehmar/gradle-openapi-schema/issues/443) - Add the `propertyNameMapping`, which maps
-      a property of a DTO to a different Java name while its JSON name stays the name in the specification. Every
-      identifier generated for the property is derived from the Java name, hence a name collision which fails the
-      generation can be resolved without changing the specification. See
-      [Property Name Mappings](010_configuration.md#property-name-mappings)
-    * [#443](https://github.com/muehmar/gradle-openapi-schema/issues/443) - **Breaking:** Fail the generation when
-      different schemas lead to the same DTO name, e.g. two inline schemas deriving the same name, an inline schema
-      deriving the name of a component schema, the same schema name defined differently in several specification
-      files, a `constantSchemaNameMapping` mapping different DTOs to the same name or a schema named like a DTO derived
-      from another schema, e.g. `UserRequest` next to the `UserRequestDto` of a schema `User` with `readOnly` or
-      `writeOnly` properties. Previously one DTO silently overwrote the other, hence a build which succeeded may now
-      fail with a message naming the schemas; rename the schemas or properties in the specification, or adjust the
-      `constantSchemaNameMapping` if it causes the clash, so that the DTO names differ. See
-      [Name Collisions](115_name_collisions.md#two-schemas-with-the-same-dto-name)
-    * [#443](https://github.com/muehmar/gradle-openapi-schema/issues/443) - **Breaking:** Fail the generation when an
-      `allOf` marks different properties of a referenced schema as required depending on the property through which
-      it is reached, e.g. `street` of the `Address` referenced by `home` but `city` of the same `Address` referenced
-      by `work`. Previously one of the required constraints was silently dropped; declare the required properties in
-      the referenced schema itself or use distinct schemas for these properties. See
-      [Name Collisions](115_name_collisions.md#two-schemas-with-the-same-dto-name)
-    * [#437](https://github.com/muehmar/gradle-openapi-schema/issues/437) - **Breaking:** Reject a nullable
-      discriminator property with a descriptive error instead of generating a DTO for it. The OpenAPI specification
-      requires the discriminator property to be listed in `required`, and a `null` value can never resolve the schema of
-      the composition. Previously it generated silently and reconstructed an absent discriminator as present-and-null when
-      converting between composed DTOs. A spec with a `nullable` discriminator now fails generation and has to drop the
-      nullability. See the [migration guide](120_migration_guides.md#breaking-changes)
-    * [#437](https://github.com/muehmar/gradle-openapi-schema/issues/437) - Make the getter of the discriminator
-      property public on a generated oneOf/anyOf composition DTO. Unlike any other flat property of such a DTO, the
-      discriminator is guaranteed to be present on every variant, so reading the tag no longer requires
-      `foldOneOf(...)` or the deprecated framework getter. All other flat getters remain package-private
-    * [#436](https://github.com/muehmar/gradle-openapi-schema/issues/436) - Annotate the generated DTOs and their
-      builders with `@JsonAutoDetect` and switch Jackson's auto-detection off, instead of annotating every method
-      which must not be serialized with `@JsonIgnore`. Every serialized member carries an explicit annotation
-      already, so only the explicitly annotated members take part in the (de)serialisation. The serialized JSON is
-      unchanged, apart from the order of the properties; a DTO simply carries far fewer Jackson annotations
-    * [#415](https://github.com/muehmar/gradle-openapi-schema/issues/415) - Serialize every property through a
-      dedicated JSON getter instead of through the public getter where its shape allowed it. The public getter no
-      longer takes part in the (de)serialisation, hence adding a type mapping to a property no longer relocates
-      `@JsonProperty` between getters. The order of the serialized properties is not defined and may change. Apart
-      from that, the serialized JSON is unchanged, except for two edge cases: a required
-      not-nullable property holding `null` — a state only reachable through an invalid DTO — is now uniformly omitted
-      (previously it was either omitted or serialized as `null`, depending on the property's container shape and type
-      mapping), and a required not-nullable `date-time` property is now serialized as an ISO-8601 string like all
-      other `date-time` shapes, also with an `ObjectMapper` which writes dates as timestamps. See the
-      [migration guide](120_migration_guides.md#changes-in-runtime-behaviour)
+    * [#444](https://github.com/muehmar/gradle-openapi-schema/issues/444) - Generate the helper classes into the
+      sub-package `util` of the DTO package
+    * [#443](https://github.com/muehmar/gradle-openapi-schema/issues/443) - Map a property to a different Java name
+    * [#438](https://github.com/muehmar/gradle-openapi-schema/issues/438) - Fail the generation for colliding property
+      names
+    * [#437](https://github.com/muehmar/gradle-openapi-schema/issues/437) - Make the discriminator getter public and
+      reject nullable discriminators
+    * [#436](https://github.com/muehmar/gradle-openapi-schema/issues/436) - Disable Jackson auto-detection for the DTOs
+    * [#415](https://github.com/muehmar/gradle-openapi-schema/issues/415) - Serialize every property through a dedicated
+      JSON getter
     * [#414](https://github.com/muehmar/gradle-openapi-schema/issues/414) - Generate a dedicated validation getter for
-      every property instead of placing the constraint annotations on the public getter where its shape allowed it. The
-      public getter serves the api, the validation getter carries the constraints and always returns the internal
-      representation, hence the property path of a violation is uniform for all property shapes. The default
-      validation-method getter suffix changed from `Raw` to `_`. The validation getters are omitted entirely when
-      validation is disabled. See the
-      [migration guide](120_migration_guides.md#breaking-changes)
-    * [#383](https://github.com/muehmar/gradle-openapi-schema/issues/383) - Apply a `formatTypeMapping` also to an
-      enum schema which is referenced via `$ref`: the format of a component-level enum schema was discarded, hence the
-      mapping was silently ignored although it is applied for the identical inline enum and for `$ref`'d plain string
-      schemas. A `dtoMapping` for the same enum still takes precedence, as it addresses the enum by name
-    * [#412](https://github.com/muehmar/gradle-openapi-schema/issues/412) - Generate the all-args constructor of a DTO
-      package-private instead of `public`: it takes the companion flags of required-nullable and optional-not-nullable
-      properties as positional `boolean` arguments and hence allowed constructing DTOs in a state no intended
-      construction path can reach, which yields inconsistent validation results. Use the (staged) builder instead. See
-      the [migration guide](120_migration_guides.md#breaking-changes)
-    * [#396](https://github.com/muehmar/gradle-openapi-schema/issues/396) - Map a `type: number` property which
-      declares no format (or an unknown one) to `Double` instead of `Float`: JSON numbers are double-precision, hence
-      a round-trip of such a property silently lost precision. See the
-      [migration guide](120_migration_guides.md#breaking-changes)
-    * [#381](https://github.com/muehmar/gradle-openapi-schema/issues/381) - Match a `formatTypeMapping` for numeric
-      properties against the format declared in the specification instead of the normalized format `int32`/`float`: a
-      mapping for a custom format such as `decimal` is applied now, while a mapping for `int32`/`float` is no longer
-      wrongly applied to properties declaring a different format or no format at all
-    * [#376](https://github.com/muehmar/gradle-openapi-schema/issues/376) - Round fractional `minimum`/`maximum` of
-      integer properties towards the valid range instead of truncating towards zero: `minimum: 5.5` now yields
-      `@Min(6)` and `maximum: 100.5` yields `@Max(100)`, in the bean-validation annotations as well as in the
-      generated `isValid()` conditions
-    * [#421](https://github.com/muehmar/gradle-openapi-schema/issues/421) - Ensure by the type system that the value
-      type of additional properties is never a container: such a value type is mapped to a dedicated DTO and
-      referenced as object type, hence no conversion nested within a container has to be supported
-    * [#377](https://github.com/muehmar/gradle-openapi-schema/issues/377) - Render `minLength`/`maxLength` of a
-      `format: binary` property as `@Size` annotation: Bean Validation supports `@Size` on `byte[]`, hence the size
-      constraint is no longer reported as unsupported validation
-    * [#266](https://github.com/muehmar/gradle-openapi-schema/issues/266) - Improve deserialisation of enums: an
-      out-of-range enum value no longer throws during deserialisation, it is reported as a constraint violation when
-      the DTO is validated. This includes arrays of arrays of an inline enum. This changes the runtime behaviour, see
-      the [migration guide](120_migration_guides.md#changes-in-runtime-behaviour)
-    * [#385](https://github.com/muehmar/gradle-openapi-schema/issues/385) - Fix uncompilable generated code for
-      xml-only Jackson configs (`jsonSupport` 'none' combined with a Jackson `xmlSupport`)
-    * [#386](https://github.com/muehmar/gradle-openapi-schema/issues/386) - Reject mixing Jackson generations between
-      `jsonSupport` and `xmlSupport` with a clear error
-    * [#408](https://github.com/muehmar/gradle-openapi-schema/issues/408) - Respect type mappings with conversion for
-      required additional properties (the staged builder generated uncompilable code)
-    * [#394](https://github.com/muehmar/gradle-openapi-schema/issues/394) - Fix uncompilable generated code and
-      incorrect validation for required additional properties with a nullable value schema. This changes the generated
-      API for such a property, see the [migration guide](120_migration_guides.md#migrating-from-v4x-to-5x)
-    * [#391](https://github.com/muehmar/gradle-openapi-schema/issues/391) - Coerce non-string enum literals to strings
-      for `type: string` enums in OpenAPI 3.1 specs instead of failing with a `ClassCastException`
+      every property
+    * [#412](https://github.com/muehmar/gradle-openapi-schema/issues/412) - Make the all-args constructor of the DTOs
+      package-private
+    * [#396](https://github.com/muehmar/gradle-openapi-schema/issues/396) - Use Double for numbers without a format
+    * [#383](https://github.com/muehmar/gradle-openapi-schema/issues/383) - Apply format mappings to referenced enums
+    * [#381](https://github.com/muehmar/gradle-openapi-schema/issues/381) - Fix format mappings for numeric properties
+    * [#421](https://github.com/muehmar/gradle-openapi-schema/issues/421) - Ensure that the value type of additional
+      properties is never a container
+    * [#377](https://github.com/muehmar/gradle-openapi-schema/issues/377) - Support size constraints for binary
+      properties
+    * [#376](https://github.com/muehmar/gradle-openapi-schema/issues/376) - Fix rounding of fractional bounds for
+      integer properties
+    * [#375](https://github.com/muehmar/gradle-openapi-schema/issues/375) - Fix validation annotations for nested
+      containers
+    * [#266](https://github.com/muehmar/gradle-openapi-schema/issues/266) - Improve deserialisation of enums
+    * [#385](https://github.com/muehmar/gradle-openapi-schema/issues/385) - Fix uncompilable code for XML-only Jackson
+      configurations
+    * [#386](https://github.com/muehmar/gradle-openapi-schema/issues/386) - Reject mixed Jackson generations for JSON
+      and XML
+    * [#408](https://github.com/muehmar/gradle-openapi-schema/issues/408) - Fix type mappings with conversion for
+      required additional properties
+    * [#394](https://github.com/muehmar/gradle-openapi-schema/issues/394) - Fix required additional properties with a
+      nullable value schema
+    * [#391](https://github.com/muehmar/gradle-openapi-schema/issues/391) - Support non-string enum literals for OpenAPI
+      3.1
     * [#342](https://github.com/muehmar/gradle-openapi-schema/issues/342) - Support referenced files containing only
-      schemas, i.e. without the `openapi`, `info` and `components` fields
-    * [#397](https://github.com/muehmar/gradle-openapi-schema/issues/397) - Fix stale option names, wrong samples and
-      dead links in the documentation
-    * [#375](https://github.com/muehmar/gradle-openapi-schema/issues/375) - Render bean-validation annotations for all
-      nesting levels of nested containers (e.g. an array of arrays), which were silently dropped beyond the first
-      generic level
+      schemas
+    * [#397](https://github.com/muehmar/gradle-openapi-schema/issues/397) - Fix outdated documentation
 * 4.0.2
     * [#374](https://github.com/muehmar/gradle-openapi-schema/issues/374) - Fix NPE in `uniqueItems` validation for
       absent optional arrays
