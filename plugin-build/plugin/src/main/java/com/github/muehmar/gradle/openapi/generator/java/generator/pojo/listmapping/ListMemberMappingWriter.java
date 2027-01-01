@@ -4,6 +4,7 @@ import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.li
 import static io.github.muehmar.codegenerator.writer.Writer.javaWriter;
 
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ConversionGenerationMode;
+import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.DeepTypeConversion;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ToApiTypeConversionRenderer;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaArrayType;
@@ -60,14 +61,7 @@ public class ListMemberMappingWriter {
     }
 
     static Function<JavaPojoMember, Writer> mapListItemType(JavaArrayType javaArrayType) {
-      return member ->
-          javaArrayType
-              .getItemType()
-              .getApiType()
-              .map(itemApiType -> conversionWriter(itemApiType, "i"))
-              .map(
-                  writer -> javaWriter().print("i -> %s", writer.asString()).refs(writer.getRefs()))
-              .orElse(javaWriter().print("Function.identity()").ref(JavaRefs.JAVA_UTIL_FUNCTION));
+      return member -> DeepTypeConversion.toApiTypeFunction(javaArrayType.getItemType());
     }
 
     static Function<JavaPojoMember, Writer> autoMapListItemType() {

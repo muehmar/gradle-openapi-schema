@@ -6,6 +6,7 @@ import static io.github.muehmar.codegenerator.writer.Writer.javaWriter;
 
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.listmapping.UnmapListMethod;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ConversionGenerationMode;
+import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.DeepTypeConversion;
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.FromApiTypeConversionRenderer;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.LocalVariableName;
@@ -163,20 +164,9 @@ public class ListAssigmentWriter {
     }
 
     static Function<JavaPojoMember, Writer> unmapListItemType(JavaArrayType javaArrayType) {
-      return member -> {
-        final LocalVariableName variableName =
-            LocalVariableName.of("i").withPojoMemberAsMethodArgument(member);
-        return javaArrayType
-            .getItemType()
-            .getApiType()
-            .map(itemApiType -> conversionWriter(itemApiType, variableName.asString()))
-            .map(
-                writer ->
-                    javaWriter()
-                        .print("%s -> %s", variableName, writer.asString())
-                        .refs(writer.getRefs()))
-            .orElse(javaWriter().print(FUNCTION_IDENTITY).ref(JavaRefs.JAVA_UTIL_FUNCTION));
-      };
+      return member ->
+          DeepTypeConversion.fromApiTypeFunction(
+              javaArrayType.getItemType(), name -> name.withPojoMemberAsMethodArgument(member));
     }
 
     static Function<JavaPojoMember, Writer> autoUnmapListItemType(JavaPojoMember member) {

@@ -227,3 +227,94 @@ components:
         mapping:
           book: '#/components/schemas/MappedBook'
           movie: '#/components/schemas/MappedMovie'
+
+    # Nested arrays of an inline enum: the string-backed representation has to be
+    # converted on every level of the nesting, for each necessity and nullability
+    # of the property as well as for an outer array with its own api type (Set).
+    Board:
+      type: object
+      required:
+        - cells
+        - nullableCells
+      properties:
+        cells:
+          type: array
+          items:
+            type: array
+            items:
+              type: string
+              enum:
+                - empty
+                - taken
+        nullableCells:
+          type: array
+          nullable: true
+          items:
+            type: array
+            items:
+              type: string
+              enum:
+                - empty
+                - taken
+        optionalCells:
+          type: array
+          items:
+            type: array
+            items:
+              type: string
+              enum:
+                - empty
+                - taken
+        optionalNullableCells:
+          type: array
+          nullable: true
+          items:
+            type: array
+            items:
+              type: string
+              enum:
+                - empty
+                - taken
+        cube:
+          type: array
+          items:
+            type: array
+            items:
+              type: array
+              items:
+                type: string
+                enum:
+                  - empty
+                  - taken
+        uniqueCells:
+          type: array
+          uniqueItems: true
+          items:
+            type: array
+            items:
+              type: string
+              enum:
+                - empty
+                - taken
+        nullableRows:
+          type: array
+          items:
+            type: array
+            nullable: true
+            items:
+              type: string
+              enum:
+                - empty
+                - taken
+
+    # A component-level array of arrays of an inline enum, which is generated as
+    # array dto.
+    BoardArray:
+      type: array
+      items:
+        type: array
+        items:
+          type: string
+          enum:
+            - empty
+            - taken
