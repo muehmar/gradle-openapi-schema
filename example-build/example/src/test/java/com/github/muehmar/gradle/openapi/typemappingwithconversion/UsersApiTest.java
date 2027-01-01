@@ -11,8 +11,8 @@ import static java.util.Optional.empty;
 import static java.util.stream.Collectors.toList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.github.muehmar.openapi.util.AdditionalProperty;
-import com.github.muehmar.openapi.util.Tristate;
+import com.github.muehmar.gradle.openapi.typemappingwithconversion.util.AdditionalProperty;
+import com.github.muehmar.gradle.openapi.typemappingwithconversion.util.Tristate;
 import java.util.Arrays;
 import org.junit.jupiter.api.Test;
 

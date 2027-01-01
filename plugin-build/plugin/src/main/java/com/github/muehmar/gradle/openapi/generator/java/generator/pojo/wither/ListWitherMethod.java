@@ -13,6 +13,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.name.WriteablePara
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaArrayType;
 import com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs;
 import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
+import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.writer.Writer;
 import java.util.HashMap;
 import java.util.Map;
@@ -127,7 +128,7 @@ class ListWitherMethod extends WitherMethod {
   }
 
   @Override
-  Writer addRefs(Writer writer) {
+  Writer addRefs(Writer writer, PojoSettings settings) {
     final boolean optionalList =
         (pojoMember.isRequiredAndNullable() || pojoMember.isOptionalAndNotNullable())
             && witherListType == WitherListType.OVERLOADED;
@@ -140,7 +141,7 @@ class ListWitherMethod extends WitherMethod {
 
     return writer
         .refs(optionalRef ? singletonList(JavaRefs.JAVA_UTIL_OPTIONAL) : emptyList())
-        .refs(tristateList ? singletonList(OpenApiUtilRefs.TRISTATE) : emptyList());
+        .refs(tristateList ? singletonList(OpenApiUtilRefs.tristate(settings)) : emptyList());
   }
 
   @Override

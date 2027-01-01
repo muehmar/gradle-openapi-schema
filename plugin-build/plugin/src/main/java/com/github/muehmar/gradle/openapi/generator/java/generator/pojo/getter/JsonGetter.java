@@ -1,6 +1,6 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter;
 
-import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.ref;
+import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.utilRef;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.Filters.isJacksonXml;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.jackson.JacksonAnnotationGenerator.*;
 import static io.github.muehmar.codegenerator.java.JavaModifier.PRIVATE;
@@ -65,7 +65,7 @@ public class JsonGetter {
                 w.println(
                     "return %s ? new JacksonNullContainer<>(%s) : null;",
                     m.getIsPresentFlagName(), m.getName()))
-        .append(ref(OpenApiUtilRefs.JACKSON_NULL_CONTAINER))
+        .append(utilRef(OpenApiUtilRefs::jacksonNullContainer))
         .filter(JavaPojoMember::isRequiredAndNullable);
   }
 
@@ -76,7 +76,7 @@ public class JsonGetter {
                 w.println(
                     "return %s ? new JacksonNullContainer<>(%s) : %s;",
                     m.getIsNullFlagName(), m.getName(), m.getName()))
-        .append(ref(OpenApiUtilRefs.JACKSON_NULL_CONTAINER))
+        .append(utilRef(OpenApiUtilRefs::jacksonNullContainer))
         .filter(JavaPojoMember::isOptionalAndNullable);
   }
 }

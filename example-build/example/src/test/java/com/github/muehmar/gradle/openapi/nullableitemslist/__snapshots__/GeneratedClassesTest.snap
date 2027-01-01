@@ -8,4 +8,9 @@ SuperOneOfUserOneOfDto
 SuperUserAllOfDto
 SuperUserDto
 UserDto
+util.AdditionalProperty
+util.EmailValidator
+util.JacksonNullContainer
+util.NullableAdditionalProperty
+util.Tristate
 ]

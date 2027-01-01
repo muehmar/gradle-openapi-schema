@@ -3,6 +3,7 @@ package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ConversionGenerationMode.NO_NULL_CHECK;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ToApiTypeConversionRenderer.toApiTypeConversion;
 
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter.definition.AccessorProfile.Visibility;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
@@ -34,7 +35,7 @@ public class TristateGetter {
                     "return Tristate.ofNullableAndNullFlag(%s, %s)%s;",
                     f.getName(), f.getIsNullFlagName(), apiMapping(f)))
         .build()
-        .append(w -> w.ref(OpenApiUtilRefs.TRISTATE));
+        .append(RefsGenerator.utilRef(OpenApiUtilRefs::tristate));
   }
 
   private static String apiMapping(JavaPojoMember member) {

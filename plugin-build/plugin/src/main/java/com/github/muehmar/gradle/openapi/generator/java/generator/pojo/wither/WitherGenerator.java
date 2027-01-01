@@ -38,7 +38,7 @@ public class WitherGenerator {
     return JavaDocGenerator.<PojoSettings>javaDoc()
         .contraMap(WitherMethod::javaDocString)
         .append(method)
-        .append((wm, s, w) -> wm.addRefs(w));
+        .append((wm, s, w) -> wm.addRefs(w, s));
   }
 
   private static Generator<WitherMethod, PojoSettings> methodContent() {

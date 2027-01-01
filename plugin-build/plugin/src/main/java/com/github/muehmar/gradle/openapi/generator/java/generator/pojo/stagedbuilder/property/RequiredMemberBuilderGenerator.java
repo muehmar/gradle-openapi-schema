@@ -23,14 +23,14 @@ public class RequiredMemberBuilderGenerator {
           .type(SetterBuilderImpl.SetterType.DEFAULT)
           .includeInBuilder(ignore -> true)
           .typeFormat("%s")
-          .addRefs(writer -> writer)
+          .addRefs((writer, settings) -> writer)
           .build();
   private static final Setter OPTIONAL_SETTER =
       fullSetterBuilder()
           .type(SetterBuilderImpl.SetterType.DEFAULT)
           .includeInBuilder(ms -> ms.getMember().isNullable())
           .typeFormat("Optional<%s>")
-          .addRefs(writer -> writer.ref(JAVA_UTIL_OPTIONAL))
+          .addRefs((writer, settings) -> writer.ref(JAVA_UTIL_OPTIONAL))
           .build();
 
   private RequiredMemberBuilderGenerator() {}

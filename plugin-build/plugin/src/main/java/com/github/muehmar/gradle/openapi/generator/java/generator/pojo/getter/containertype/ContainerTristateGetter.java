@@ -1,5 +1,6 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter.containertype;
 
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter.definition.AccessorProfile.Visibility;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
@@ -25,8 +26,8 @@ public class ContainerTristateGetter {
         .methodName(JavaPojoMember::getGetterNameWithSuffix)
         .noArguments()
         .doesNotThrow()
-        .content((member, s, w) -> w.append(ContainerRendering.returnMappedContainer(member)))
+        .content((member, s, w) -> w.append(ContainerRendering.returnMappedContainer(member, s)))
         .build()
-        .append(w -> w.ref(OpenApiUtilRefs.TRISTATE));
+        .append(RefsGenerator.utilRef(OpenApiUtilRefs::tristate));
   }
 }

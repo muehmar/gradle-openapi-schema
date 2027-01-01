@@ -15,7 +15,7 @@ private Optional<String> castAdditionalProperty(Object property) {
 
 
 additionalPropertiesTypeIsNullableString=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 private Tristate<String> castAdditionalProperty(Object property) {
   if (property == null) {

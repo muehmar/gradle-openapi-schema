@@ -2,6 +2,7 @@ package com.github.muehmar.gradle.openapi.generator.java.model;
 
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaPojo;
+import com.github.muehmar.gradle.openapi.generator.settings.PackageName;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import java.io.File;
 import java.nio.file.Path;
@@ -17,8 +18,8 @@ public class JavaFileName {
     this.path = path;
   }
 
-  public static JavaFileName fromRef(String ref) {
-    return new JavaFileName(Path.of(ref.replace(".", File.separator) + ".java"));
+  public static JavaFileName fromPackageAndClassname(PackageName packageName, String className) {
+    return new JavaFileName(packageName.asPath().resolve(className + ".java"));
   }
 
   public static JavaFileName fromSettingsAndPojo(PojoSettings settings, JavaPojo pojo) {

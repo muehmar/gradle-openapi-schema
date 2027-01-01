@@ -1,7 +1,7 @@
 containerMembers[optionalNullableListWithNullableItemsFullMapping]=[
 com.custom.CustomList
 com.custom.CustomString
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Optional
 
 /**
@@ -20,7 +20,7 @@ public Tristate<CustomList<Optional<CustomString>>> getOptionalNullableListWithN
 
 
 containerMembers[optionalNullableListWithNullableItems]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Optional
 java.util.function.Function
 
@@ -40,7 +40,7 @@ public Tristate<List<Optional<String>>> getOptionalNullableListWithNullableItems
 
 
 containerMembers[optionalNullableMap]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.function.Function
 
 /**
@@ -59,7 +59,7 @@ public Tristate<Map<String, String>> getOptionalNullableMap() {
 
 
 containerMembers[optionalNullableStringList]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.function.Function
 
 /**
@@ -78,7 +78,7 @@ public Tristate<List<String>> getOptionalNullableStringList() {
 
 
 visibility[PACKAGE_PRIVATE]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 Tristate<List<String>> getRequiredStringList() {
   return requiredStringList;
@@ -87,7 +87,7 @@ Tristate<List<String>> getRequiredStringList() {
 
 
 visibility[PUBLIC]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 /**
  * List

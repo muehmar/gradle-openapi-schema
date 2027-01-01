@@ -23,4 +23,9 @@ Root2Leaf1BDto
 Root2Leaf2CDto
 Root2OneOfContainerDto
 Root2Prop2RequiredDto
+util.AdditionalProperty
+util.EmailValidator
+util.JacksonNullContainer
+util.NullableAdditionalProperty
+util.Tristate
 ]

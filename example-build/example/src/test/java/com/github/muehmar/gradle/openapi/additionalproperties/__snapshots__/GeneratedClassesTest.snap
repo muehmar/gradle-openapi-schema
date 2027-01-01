@@ -9,4 +9,9 @@ ObjectAdditionalPropertiesDto
 ObjectAdditionalPropertiesPropertyDto
 RequiredAdditionalPropertiesDto
 StringAdditionalPropertiesDto
+util.AdditionalProperty
+util.EmailValidator
+util.JacksonNullContainer
+util.NullableAdditionalProperty
+util.Tristate
 ]

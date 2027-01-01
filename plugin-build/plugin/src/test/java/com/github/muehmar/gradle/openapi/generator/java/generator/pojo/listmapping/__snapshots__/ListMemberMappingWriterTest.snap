@@ -20,7 +20,7 @@ mapList(
 
 
 autoMapped[optionalNullableListWithNullableItems]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Optional
 java.util.function.Function
 
@@ -152,7 +152,7 @@ mapList(
 
 
 wrapTristateList=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.function.Function
 
 mapList(

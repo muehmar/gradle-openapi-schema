@@ -25,4 +25,9 @@ OneOfMemberReferenceOneOfDto
 UserDto
 UserRequestDto
 UserResponseDto
+util.AdditionalProperty
+util.EmailValidator
+util.JacksonNullContainer
+util.NullableAdditionalProperty
+util.Tristate
 ]

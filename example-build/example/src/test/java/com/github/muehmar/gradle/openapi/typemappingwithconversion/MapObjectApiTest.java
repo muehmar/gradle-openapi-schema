@@ -7,7 +7,7 @@ import static com.github.muehmar.gradle.openapi.typemappingwithconversion.MapObj
 import static java.util.Optional.empty;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.github.muehmar.openapi.util.Tristate;
+import com.github.muehmar.gradle.openapi.typemappingwithconversion.util.Tristate;
 import org.junit.jupiter.api.Test;
 
 public class MapObjectApiTest {

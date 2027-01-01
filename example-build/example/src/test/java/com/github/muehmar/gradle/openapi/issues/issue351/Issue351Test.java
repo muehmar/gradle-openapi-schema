@@ -2,7 +2,7 @@ package com.github.muehmar.gradle.openapi.issues.issue351;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.github.muehmar.openapi.util.Tristate;
+import com.github.muehmar.gradle.openapi.issues.issue351.util.Tristate;
 import org.junit.jupiter.api.Test;
 
 public class Issue351Test {

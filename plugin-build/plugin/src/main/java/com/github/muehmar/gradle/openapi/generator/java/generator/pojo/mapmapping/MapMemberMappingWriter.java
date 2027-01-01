@@ -10,6 +10,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaMapType;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.api.ApiType;
 import com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs;
 import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
+import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.writer.Writer;
 import io.github.muehmar.pojobuilder.annotations.BuildMethod;
 import io.github.muehmar.pojobuilder.annotations.FieldBuilder;
@@ -28,14 +29,15 @@ public class MapMemberMappingWriter {
   private final Function<JavaPojoMember, Writer> wrapMap;
   private final boolean trailingSemicolon;
 
-  public static Writer fullAutoMapMemberMappingWriter(JavaPojoMember member, String prefix) {
+  public static Writer fullAutoMapMemberMappingWriter(
+      JavaPojoMember member, String prefix, PojoSettings settings) {
     return fullMapMemberMappingWriterBuilder()
         .member(member)
         .prefix(prefix)
         .autoMapMapItemType()
         .autoWrapMapItem()
         .autoMapMapType()
-        .autoWrapMap()
+        .autoWrapMap(settings)
         .trailingSemicolon()
         .build();
   }
@@ -134,21 +136,21 @@ public class MapMemberMappingWriter {
       return member -> javaWriter().print("Optional::ofNullable").ref(JavaRefs.JAVA_UTIL_OPTIONAL);
     }
 
-    static Function<JavaPojoMember, Writer> wrapTristateMap() {
+    static Function<JavaPojoMember, Writer> wrapTristateMap(PojoSettings settings) {
       return member ->
           javaWriter()
               .print("m -> Tristate.ofNullableAndNullFlag(m, %s)", member.getIsNullFlagName())
-              .ref(OpenApiUtilRefs.TRISTATE);
+              .ref(OpenApiUtilRefs.tristate(settings));
     }
 
-    static Function<JavaPojoMember, Writer> autoWrapMap() {
+    static Function<JavaPojoMember, Writer> autoWrapMap(PojoSettings settings) {
       return member -> {
         if (member.isRequiredAndNotNullable()) {
           return wrapMapNotNecessary().apply(member);
         } else if (member.isRequiredAndNullable() || member.isOptionalAndNotNullable()) {
           return wrapOptionalMap().apply(member);
         } else {
-          return wrapTristateMap().apply(member);
+          return wrapTristateMap(settings).apply(member);
         }
       };
     }

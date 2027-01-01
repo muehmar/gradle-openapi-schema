@@ -1,5 +1,5 @@
 notNullableAnyType=[
-com.github.muehmar.openapi.util.AdditionalProperty
+com.github.muehmar.util.AdditionalProperty
 java.util.List
 java.util.stream.Collectors
 
@@ -12,7 +12,7 @@ public List<AdditionalProperty<Object>> getAdditionalProperties() {
 
 
 notNullableContainerValuePojoType=[
-com.github.muehmar.openapi.util.AdditionalProperty
+com.github.muehmar.util.AdditionalProperty
 java.util.List
 java.util.stream.Collectors
 java.util.stream.Stream
@@ -31,7 +31,7 @@ public List<AdditionalProperty<UserPropertyDto>> getAdditionalProperties() {
 
 
 notNullableObjectType=[
-com.github.muehmar.openapi.util.AdditionalProperty
+com.github.muehmar.util.AdditionalProperty
 java.util.List
 java.util.stream.Collectors
 java.util.stream.Stream
@@ -50,7 +50,7 @@ public List<AdditionalProperty<ObjectDto>> getAdditionalProperties() {
 
 
 notNullableStringTypeWithMapping=[
-com.github.muehmar.openapi.util.AdditionalProperty
+com.github.muehmar.util.AdditionalProperty
 java.util.List
 java.util.stream.Collectors
 java.util.stream.Stream
@@ -70,7 +70,7 @@ public List<AdditionalProperty<CustomString>> getAdditionalProperties() {
 
 
 nullableAnyType=[
-com.github.muehmar.openapi.util.NullableAdditionalProperty
+com.github.muehmar.util.NullableAdditionalProperty
 java.util.List
 java.util.stream.Collectors
 
@@ -83,7 +83,7 @@ public List<NullableAdditionalProperty<Object>> getAdditionalProperties() {
 
 
 nullableContainerValuePojoType=[
-com.github.muehmar.openapi.util.NullableAdditionalProperty
+com.github.muehmar.util.NullableAdditionalProperty
 java.util.List
 java.util.stream.Collectors
 java.util.stream.Stream
@@ -102,7 +102,7 @@ public List<NullableAdditionalProperty<UserPropertyDto>> getAdditionalProperties
 
 
 nullableObjectType=[
-com.github.muehmar.openapi.util.NullableAdditionalProperty
+com.github.muehmar.util.NullableAdditionalProperty
 java.util.List
 java.util.stream.Collectors
 java.util.stream.Stream
@@ -121,7 +121,7 @@ public List<NullableAdditionalProperty<ObjectDto>> getAdditionalProperties() {
 
 
 nullableStringTypeWithMapping=[
-com.github.muehmar.openapi.util.NullableAdditionalProperty
+com.github.muehmar.util.NullableAdditionalProperty
 java.util.List
 java.util.stream.Collectors
 java.util.stream.Stream

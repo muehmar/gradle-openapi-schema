@@ -342,7 +342,7 @@ private boolean isStringValValid() {
 
 
 stringWithEmail=[
-com.github.muehmar.openapi.util.EmailValidator
+com.github.muehmar.util.EmailValidator
 
 private boolean isStringValValid() {
   if(stringVal != null) {

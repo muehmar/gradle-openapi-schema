@@ -47,7 +47,7 @@ public class SingleMemberSetterGenerator {
     return JavaDocGenerator.<PojoSettings>javaDoc()
         .<SetterMember>contraMap(m -> m.getMember().getDescription())
         .append(method)
-        .append(setter::addRefs)
+        .append((m, s, w) -> setter.addRefs(w, s))
         .filter(setter::includeInBuilder);
   }
 }

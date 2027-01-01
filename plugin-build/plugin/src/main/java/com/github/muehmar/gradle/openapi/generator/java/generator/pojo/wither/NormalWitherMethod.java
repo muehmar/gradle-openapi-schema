@@ -7,6 +7,7 @@ import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.WriteableParameterizedClassName;
+import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.writer.Writer;
 import java.util.HashMap;
 import java.util.Map;
@@ -48,7 +49,7 @@ class NormalWitherMethod extends WitherMethod {
   }
 
   @Override
-  Writer addRefs(Writer writer) {
+  Writer addRefs(Writer writer, PojoSettings settings) {
     return writer;
   }
 }

@@ -1,6 +1,10 @@
 ## Change Log
 
 * next
+    * [#444](https://github.com/muehmar/gradle-openapi-schema/issues/444) - **Breaking:** Generate the helper classes
+      like `Tristate` or `AdditionalProperty` into the sub-package `util` of the DTO package instead of the fixed package
+      `com.github.muehmar.openapi.util`, so that each package of DTOs gets its own, matching helper classes. See the
+      [Migration Guide](120_migration_guides.md#migrating-from-v4x-to-5x)
     * [#438](https://github.com/muehmar/gradle-openapi-schema/issues/438) - Fail the generation with a message
       naming the colliding properties when a DTO would declare the same getter or field twice, e.g. for the properties
       `name` and `nameJson`, `propertyName` and `PropertyName` or a property named `propertyCount`. Previously such a

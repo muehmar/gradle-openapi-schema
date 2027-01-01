@@ -1075,7 +1075,7 @@ private class Validator {
 
 
 sampleObjectPojo2=[
-com.github.muehmar.openapi.util.EmailValidator
+com.github.muehmar.util.EmailValidator
 
 private class Validator {
   private boolean isStringValValid() {

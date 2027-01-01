@@ -6,8 +6,8 @@ import static java.util.Collections.singletonMap;
 import static java.util.Comparator.comparing;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.github.muehmar.openapi.util.NullableAdditionalProperty;
-import com.github.muehmar.openapi.util.Tristate;
+import com.github.muehmar.gradle.openapi.typemappingwithconversion.util.NullableAdditionalProperty;
+import com.github.muehmar.gradle.openapi.typemappingwithconversion.util.Tristate;
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.stream.Collectors;

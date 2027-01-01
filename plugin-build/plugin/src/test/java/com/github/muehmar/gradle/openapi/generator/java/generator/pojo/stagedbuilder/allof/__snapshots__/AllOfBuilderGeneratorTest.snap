@@ -255,7 +255,7 @@ public static final class FullAllOfBuilderObjectPojo1 {
 
 
 allOfPojoWithAllNecessityAndNullabilityVariants=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Map
 java.util.Optional
@@ -707,7 +707,7 @@ allOfPojoWithAllNecessityAndNullabilityVariantsFullyTypeMapped=[
 com.custom.CustomList
 com.custom.CustomMap
 com.custom.CustomString
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Map
 java.util.Optional

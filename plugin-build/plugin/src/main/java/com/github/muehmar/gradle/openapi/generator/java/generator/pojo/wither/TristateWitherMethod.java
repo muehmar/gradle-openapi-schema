@@ -8,6 +8,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMem
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.WriteableParameterizedClassName;
 import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
+import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.writer.Writer;
 import java.util.HashMap;
 import java.util.Map;
@@ -58,7 +59,7 @@ class TristateWitherMethod extends WitherMethod {
   }
 
   @Override
-  Writer addRefs(Writer writer) {
-    return writer.ref(OpenApiUtilRefs.TRISTATE);
+  Writer addRefs(Writer writer, PojoSettings settings) {
+    return writer.ref(OpenApiUtilRefs.tristate(settings));
   }
 }

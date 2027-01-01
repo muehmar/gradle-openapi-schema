@@ -1,5 +1,5 @@
 nullableAdditionalPropertyClassGenerator=[
-package com.github.muehmar.openapi.util;
+package com.github.muehmar.util;
 
 import java.util.Objects;
 import java.util.Optional;

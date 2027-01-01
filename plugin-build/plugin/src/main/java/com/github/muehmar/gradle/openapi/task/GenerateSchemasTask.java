@@ -32,6 +32,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Comparator;
+import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -47,6 +48,17 @@ import org.gradle.api.tasks.InputFiles;
 import org.gradle.api.tasks.OutputDirectory;
 
 public class GenerateSchemasTask extends DefaultTask {
+  private static final Path LEGACY_UTIL_PACKAGE_PATH =
+      Path.of("com", "github", "muehmar", "openapi", "util");
+  private static final List<String> LEGACY_UTIL_CLASS_NAMES =
+      List.of(
+          "Tristate",
+          "AdditionalProperty",
+          "NullableAdditionalProperty",
+          "EmailValidator",
+          "JacksonNullContainer",
+          "ZonedDateTimeDeserializer");
+
   private final String inputSpec;
   private final MainDirectory mainDirectory;
   private final Provider<FileCollection> usedSpecifications;
@@ -91,6 +103,7 @@ public class GenerateSchemasTask extends DefaultTask {
     final PList<GeneratedFile> files = generateFiles(mapResult, generators);
 
     cleanOutputDir();
+    deleteLegacyUtilFiles();
 
     files.forEach(this::writeFile);
 
@@ -138,6 +151,32 @@ public class GenerateSchemasTask extends DefaultTask {
         throw new OpenApiGeneratorException(
             "Error while cleaning the output directory: " + e.getMessage(), e);
       }
+    }
+  }
+
+  /**
+   * Removes the helper classes which were generated into a fixed package before version 5. They
+   * would otherwise stay in the output directory, which is a source directory, and conflict with
+   * the helper classes generated into the util package of the DTOs. Only these known files are
+   * deleted, the directory itself only if it is empty afterwards.
+   */
+  private void deleteLegacyUtilFiles() {
+    final Path legacyDirectory = Path.of(outputDir.get()).resolve(LEGACY_UTIL_PACKAGE_PATH);
+    if (not(Files.isDirectory(legacyDirectory))) {
+      return;
+    }
+    try {
+      for (final String className : LEGACY_UTIL_CLASS_NAMES) {
+        Files.deleteIfExists(legacyDirectory.resolve(className + ".java"));
+      }
+      try (final Stream<Path> remaining = Files.list(legacyDirectory)) {
+        if (remaining.findAny().isEmpty()) {
+          Files.delete(legacyDirectory);
+        }
+      }
+    } catch (IOException e) {
+      throw new OpenApiGeneratorException(
+          "Error while deleting the legacy utility classes: " + e.getMessage(), e);
     }
   }
 

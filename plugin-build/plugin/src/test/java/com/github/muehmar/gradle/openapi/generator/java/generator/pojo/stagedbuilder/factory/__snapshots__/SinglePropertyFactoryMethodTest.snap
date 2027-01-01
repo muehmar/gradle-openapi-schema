@@ -14,7 +14,7 @@ public static ObjectPojo1Dto fromBirthdate(LocalDate birthdate) {
 
 
 members[optionalNullableStringVal]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 /**
  * Convenience factory method for DTO's with a single property. Instantiates

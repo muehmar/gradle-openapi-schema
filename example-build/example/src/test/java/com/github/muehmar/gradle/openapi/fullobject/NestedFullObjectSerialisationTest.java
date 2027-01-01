@@ -4,10 +4,10 @@ import static java.util.stream.Collectors.toMap;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import com.github.muehmar.gradle.openapi.fullobject.util.NullableAdditionalProperty;
+import com.github.muehmar.gradle.openapi.fullobject.util.Tristate;
 import com.github.muehmar.gradle.openapi.util.JsonMapper;
 import com.github.muehmar.gradle.openapi.util.MapperFactory;
-import com.github.muehmar.openapi.util.NullableAdditionalProperty;
-import com.github.muehmar.openapi.util.Tristate;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;

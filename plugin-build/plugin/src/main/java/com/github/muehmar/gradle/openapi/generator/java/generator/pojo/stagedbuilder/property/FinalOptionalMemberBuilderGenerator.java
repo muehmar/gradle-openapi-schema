@@ -3,7 +3,6 @@ package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.stagedbu
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.ref;
 import static com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties.additionalPropertiesName;
 import static com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs.JAVA_UTIL_OPTIONAL;
-import static com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs.TRISTATE;
 import static io.github.muehmar.codegenerator.Generator.constant;
 import static io.github.muehmar.codegenerator.Generator.newLine;
 import static io.github.muehmar.codegenerator.java.JavaModifier.PUBLIC;
@@ -15,6 +14,7 @@ import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.stagedbui
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.stagedbuilder.StagedBuilderVariant;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
 import com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs;
+import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
 import io.github.muehmar.codegenerator.java.MethodGen.Argument;
@@ -28,12 +28,12 @@ public class FinalOptionalMemberBuilderGenerator {
   private FinalOptionalMemberBuilderGenerator() {}
 
   private static final SingleSetterMethod STANDARD_SETTER_METHOD =
-      new SingleSetterMethod(valueType -> valueType, Optional.empty(), stage -> true);
+      new SingleSetterMethod(valueType -> valueType, settings -> Optional.empty(), stage -> true);
 
   private static final SingleSetterMethod OPTIONAL_SETTER_METHOD =
       new SingleSetterMethod(
           valueType -> String.format("Optional<%s>", valueType),
-          Optional.of(JAVA_UTIL_OPTIONAL),
+          settings -> Optional.of(JAVA_UTIL_OPTIONAL),
           stage ->
               stage
                   .getParentPojo()
@@ -45,7 +45,7 @@ public class FinalOptionalMemberBuilderGenerator {
   private static final SingleSetterMethod TRISTATE_SETTER_METHOD =
       new SingleSetterMethod(
           valueType -> String.format("Tristate<%s>", valueType),
-          Optional.of(TRISTATE),
+          settings -> Optional.of(OpenApiUtilRefs.tristate(settings)),
           stage ->
               stage
                   .getParentPojo()
@@ -134,7 +134,9 @@ public class FinalOptionalMemberBuilderGenerator {
                 String.format(
                     "return new %s(builder.addAdditionalProperty(key, value));", stage.getName()))
         .build()
-        .append(ref(singleSetterMethod.getRef()))
+        .append(
+            (stage, settings, writer) ->
+                singleSetterMethod.getRef().apply(settings).map(writer::ref).orElse(writer))
         .filter(singleSetterMethod.getFilter());
   }
 
@@ -170,7 +172,7 @@ public class FinalOptionalMemberBuilderGenerator {
   @Value
   private static class SingleSetterMethod {
     Function<String, String> valueTypeToArgumentType;
-    Optional<String> ref;
+    Function<PojoSettings, Optional<String>> ref;
     Predicate<LastOptionalPropertyBuilderStage> filter;
   }
 }

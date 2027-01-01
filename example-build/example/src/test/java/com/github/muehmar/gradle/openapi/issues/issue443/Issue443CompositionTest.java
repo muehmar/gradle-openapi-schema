@@ -5,9 +5,9 @@ import static com.github.muehmar.gradle.openapi.util.ViolationFormatter.formatVi
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
+import com.github.muehmar.gradle.openapi.issues.issue443.util.Tristate;
 import com.github.muehmar.gradle.openapi.util.JsonMapper;
 import com.github.muehmar.gradle.openapi.util.MapperFactory;
-import com.github.muehmar.openapi.util.Tristate;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;

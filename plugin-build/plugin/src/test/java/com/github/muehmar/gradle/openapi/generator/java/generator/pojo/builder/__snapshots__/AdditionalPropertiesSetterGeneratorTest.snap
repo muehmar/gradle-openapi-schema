@@ -1,6 +1,6 @@
 allNecessityAndNullabilityVariantsPojo=[
 com.fasterxml.jackson.annotation.JsonAnySetter
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.HashMap
 java.util.Map
 
@@ -28,7 +28,7 @@ public Builder setAdditionalProperties(Map<String, Object> additionalProperties)
 nullableStringTypeWithMappingAdditionalProperties=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonAnySetter
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.HashMap
 java.util.Map
 
@@ -61,7 +61,7 @@ public Builder setAdditionalProperties(Map<String, CustomString> additionalPrope
 
 objectPojoAnyTypeAdditionalProperties=[
 com.fasterxml.jackson.annotation.JsonAnySetter
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.HashMap
 java.util.Map
 

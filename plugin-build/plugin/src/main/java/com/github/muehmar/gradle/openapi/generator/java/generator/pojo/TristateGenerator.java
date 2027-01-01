@@ -8,7 +8,7 @@ import static io.github.muehmar.codegenerator.java.JavaModifier.PUBLIC;
 import static io.github.muehmar.codegenerator.writer.Writer.javaWriter;
 
 import com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs;
-import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
+import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
 import io.github.muehmar.codegenerator.java.JavaGenerators;
 
@@ -26,12 +26,12 @@ public class TristateGenerator {
 
   private TristateGenerator() {}
 
-  public static <A, B> Generator<A, B> tristateClass() {
-    return JavaGenerators.<A, B>classGen()
+  public static <A> Generator<A, PojoSettings> tristateClass() {
+    return JavaGenerators.<A, PojoSettings>classGen()
         .clazz()
         .topLevel()
         .packageGen(
-            (a, b, writer) -> writer.println("package %s;", OpenApiUtilRefs.OPENAPI_UTIL_PACKAGE))
+            (a, settings, writer) -> writer.println("package %s;", settings.getUtilPackageName()))
         .noJavaDoc()
         .noAnnotations()
         .modifiers(PUBLIC, FINAL)

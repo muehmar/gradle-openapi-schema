@@ -17,6 +17,17 @@ public class PackageName implements Serializable {
     return new PackageName(packageName);
   }
 
+  /** Returns the package with the given name nested in this package. */
+  public PackageName subPackage(String subPackageName) {
+    return name.isEmpty()
+        ? new PackageName(subPackageName)
+        : new PackageName(name + "." + subPackageName);
+  }
+
+  public String qualifiedClassName(String className) {
+    return name.isEmpty() ? className : name + "." + className;
+  }
+
   public String getName() {
     return name;
   }

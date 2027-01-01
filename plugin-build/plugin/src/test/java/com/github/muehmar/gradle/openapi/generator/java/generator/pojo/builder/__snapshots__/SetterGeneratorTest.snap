@@ -87,7 +87,7 @@ public Builder setOptionalListWithNullableItems_(Optional<List<Optional<CustomSt
 allArraysNecessityAndNullabilityVariantsWithArrayXml[optionalNullableListWithNullableItems]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -395,7 +395,7 @@ allListNecessityAndNullabilityVariantsFullyTypeMapped[optionalNullableListWithNu
 com.custom.CustomList
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -691,7 +691,7 @@ public Builder setOptionalListWithNullableItems_(Optional<CustomList<Optional<St
 allListNecessityAndNullabilityVariantsOnlyListTypeMapped[optionalNullableListWithNullableItems]=[
 com.custom.CustomList
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -955,7 +955,7 @@ allMapNecessityAndNullabilityVariantsFullyTypeMapped[optionalNullableMap]=[
 com.custom.CustomMap
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Map
 java.util.function.Function
 .
@@ -1138,7 +1138,7 @@ public Builder setOptionalMap(Optional<CustomMap<String, String>> optionalMap) {
 allMapNecessityAndNullabilityVariantsOnlyMapTypeMapped[optionalNullableMap]=[
 com.custom.CustomMap
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Map
 java.util.function.Function
 .
@@ -1483,7 +1483,7 @@ public Builder setOptionalMap(Optional<Map<String, CustomString>> optionalMap) {
 allNecessityAndNullabilityVariantsTypeMapped[optionalNullableListWithNullableItems]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -1566,7 +1566,7 @@ public Builder setOptionalNullableListWithNullableItems_(Tristate<List<Optional<
 allNecessityAndNullabilityVariantsTypeMapped[optionalNullableMapWithNullableValues]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Map
 java.util.Optional
 java.util.function.Function
@@ -1649,7 +1649,7 @@ public Builder setOptionalNullableMapWithNullableValues_(Tristate<Map<String, Op
 allNecessityAndNullabilityVariantsTypeMapped[optionalNullableMap]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Map
 java.util.function.Function
 .
@@ -1699,7 +1699,7 @@ public Builder setOptionalNullableMap(Tristate<Map<String, CustomString>> option
 allNecessityAndNullabilityVariantsTypeMapped[optionalNullableStringVal]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 .
 .
 @JsonProperty("optionalNullableStringVal")
@@ -2334,7 +2334,7 @@ public Builder setOptionalMap(Optional<Map<String, String>> optionalMap) {
 
 allNecessityAndNullabilityVariants[optionalNullableListWithNullableItems]=[
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -2404,7 +2404,7 @@ public Builder setOptionalNullableListWithNullableItems_(Tristate<List<Optional<
 
 allNecessityAndNullabilityVariants[optionalNullableMapWithNullableValues]=[
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Map
 java.util.Optional
 java.util.function.Function
@@ -2474,7 +2474,7 @@ public Builder setOptionalNullableMapWithNullableValues_(Tristate<Map<String, Op
 
 allNecessityAndNullabilityVariants[optionalNullableMap]=[
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Map
 tools.jackson.dataformat.xml.annotation.JacksonXmlProperty
 .
@@ -2510,7 +2510,7 @@ public Builder setOptionalNullableMap(Tristate<Map<String, String>> optionalNull
 
 allNecessityAndNullabilityVariants[optionalNullableStringVal]=[
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 tools.jackson.dataformat.xml.annotation.JacksonXmlProperty
 .
 .
@@ -3085,7 +3085,7 @@ public Builder setOptionalMap(Optional<Map<String, String>> optionalMap) {
 
 allOneOfNecessityAndNullabilityVariants[optionalNullableListWithNullableItems]=[
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3153,7 +3153,7 @@ public Builder setOptionalNullableListWithNullableItems_(Tristate<List<Optional<
 
 allOneOfNecessityAndNullabilityVariants[optionalNullableMapWithNullableValues]=[
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Map
 java.util.Optional
 java.util.function.Function
@@ -3221,7 +3221,7 @@ public Builder setOptionalNullableMapWithNullableValues_(Tristate<Map<String, Op
 
 allOneOfNecessityAndNullabilityVariants[optionalNullableMap]=[
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Map
 .
 .
@@ -3255,7 +3255,7 @@ public Builder setOptionalNullableMap(Tristate<Map<String, String>> optionalNull
 
 allOneOfNecessityAndNullabilityVariants[optionalNullableStringVal]=[
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 .
 .
 @JsonProperty("optionalNullableStringVal")

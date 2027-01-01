@@ -705,7 +705,7 @@ public NecessityAndNullabilityDto withOptionalMap(Optional<Map<String, String>> 
 
 allNullabilityAndNecessityVariants[optionalNullableListWithNullableItemsMapped]=[
 com.custom.CustomString
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Optional
 java.util.function.Function
 
@@ -888,7 +888,7 @@ public NecessityAndNullabilityDto withOptionalNullableListWithNullableItemsMappe
 
 
 allNullabilityAndNecessityVariants[optionalNullableListWithNullableItems]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Optional
 java.util.function.Function
 
@@ -1060,7 +1060,7 @@ public NecessityAndNullabilityDto withOptionalNullableListWithNullableItems_(Tri
 
 allNullabilityAndNecessityVariants[optionalNullableMapMapped]=[
 com.custom.CustomString
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.function.Function
 
 /**
@@ -1155,7 +1155,7 @@ public NecessityAndNullabilityDto withOptionalNullableMapMapped(Tristate<Map<Str
 
 allNullabilityAndNecessityVariants[optionalNullableMapWithNullableValuesMapped]=[
 com.custom.CustomString
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.function.Function
 
 /**
@@ -1249,7 +1249,7 @@ public NecessityAndNullabilityDto withOptionalNullableMapWithNullableValuesMappe
 
 
 allNullabilityAndNecessityVariants[optionalNullableMapWithNullableValues]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 /**
  * OptionalNullableMapWithNullableValues
@@ -1330,7 +1330,7 @@ public NecessityAndNullabilityDto withOptionalNullableMapWithNullableValues(Tris
 
 
 allNullabilityAndNecessityVariants[optionalNullableMap]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 /**
  * OptionalNullableMap
@@ -1412,7 +1412,7 @@ public NecessityAndNullabilityDto withOptionalNullableMap(Tristate<Map<String, S
 
 allNullabilityAndNecessityVariants[optionalNullableStringValMapped]=[
 com.custom.CustomString
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 /**
  * OptionalNullableStringVal
@@ -1493,7 +1493,7 @@ public NecessityAndNullabilityDto withOptionalNullableStringValMapped(Tristate<C
 
 
 allNullabilityAndNecessityVariants[optionalNullableStringVal]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 /**
  * OptionalNullableStringVal
@@ -3060,7 +3060,7 @@ public NecessityAndNullabilityDto withRequiredStringVal(String requiredStringVal
 
 
 illegalIdentifierPojo=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 /**
  * Switch
@@ -3137,7 +3137,7 @@ public ObjectDto withStringVal(String stringVal) {
 
 
 propertyNameMatchesSubstringOfOtherProperty=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Optional
 
 /**

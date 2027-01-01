@@ -8,6 +8,7 @@ import static com.github.muehmar.gradle.openapi.generator.java.model.member.Test
 import static com.github.muehmar.gradle.openapi.generator.java.model.name.JavaPojoNames.invoiceName;
 import static com.github.muehmar.gradle.openapi.generator.settings.ClassTypeMappings.MAP_MAPPING_WITH_CONVERSION;
 import static com.github.muehmar.gradle.openapi.generator.settings.ClassTypeMappings.STRING_MAPPING_WITH_CONVERSION;
+import static com.github.muehmar.gradle.openapi.generator.settings.TestPojoSettings.defaultTestSettings;
 import static com.github.muehmar.gradle.openapi.snapshot.SnapshotUtil.writerSnapshot;
 
 import au.com.origin.snapshots.Expect;
@@ -91,7 +92,7 @@ class MapMemberMappingWriterTest {
             .mapMapItemTypeNotNecessary()
             .wrapMapItemNotNecessary()
             .mapMapTypeNotNecessary()
-            .wrapTristateMap()
+            .wrapTristateMap(defaultTestSettings())
             .noTrailingSemicolon()
             .build();
 
@@ -143,7 +144,7 @@ class MapMemberMappingWriterTest {
             .autoMapMapItemType()
             .autoWrapMapItem()
             .autoMapMapType()
-            .autoWrapMap()
+            .autoWrapMap(defaultTestSettings())
             .noTrailingSemicolon()
             .build();
 

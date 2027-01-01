@@ -10,6 +10,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaArrayType
 import com.github.muehmar.gradle.openapi.generator.java.model.type.api.ApiType;
 import com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs;
 import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
+import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.writer.Writer;
 import io.github.muehmar.pojobuilder.annotations.BuildMethod;
 import io.github.muehmar.pojobuilder.annotations.FieldBuilder;
@@ -28,14 +29,15 @@ public class ListMemberMappingWriter {
   private final Function<JavaPojoMember, Writer> wrapList;
   private final boolean trailingSemicolon;
 
-  public static Writer fullAutoListMemberMappingWriter(JavaPojoMember member, String prefix) {
+  public static Writer fullAutoListMemberMappingWriter(
+      JavaPojoMember member, String prefix, PojoSettings settings) {
     return fullListMemberMappingWriterBuilder()
         .member(member)
         .prefix(prefix)
         .autoMapListItemType()
         .autoWrapListItem()
         .autoMapListType()
-        .autoWrapList()
+        .autoWrapList(settings)
         .trailingSemicolon()
         .build();
   }
@@ -134,21 +136,21 @@ public class ListMemberMappingWriter {
       return ignore -> javaWriter().print("Optional::ofNullable").ref(JavaRefs.JAVA_UTIL_OPTIONAL);
     }
 
-    static Function<JavaPojoMember, Writer> wrapTristateList() {
+    static Function<JavaPojoMember, Writer> wrapTristateList(PojoSettings settings) {
       return member ->
           javaWriter()
               .print("l -> Tristate.ofNullableAndNullFlag(l, %s)", member.getIsNullFlagName())
-              .ref(OpenApiUtilRefs.TRISTATE);
+              .ref(OpenApiUtilRefs.tristate(settings));
     }
 
-    static Function<JavaPojoMember, Writer> autoWrapList() {
+    static Function<JavaPojoMember, Writer> autoWrapList(PojoSettings settings) {
       return member -> {
         if (member.isRequiredAndNotNullable()) {
           return wrapListNotNecessary().apply(member);
         } else if (member.isRequiredAndNullable() || member.isOptionalAndNotNullable()) {
           return wrapOptionalList().apply(member);
         } else {
-          return wrapTristateList().apply(member);
+          return wrapTristateList(settings).apply(member);
         }
       };
     }

@@ -1,7 +1,7 @@
 emailValidator=[
 .
 .
-package com.github.muehmar.openapi.util;
+package com.github.muehmar.util;
 
 import static java.util.regex.Pattern.CASE_INSENSITIVE;
 

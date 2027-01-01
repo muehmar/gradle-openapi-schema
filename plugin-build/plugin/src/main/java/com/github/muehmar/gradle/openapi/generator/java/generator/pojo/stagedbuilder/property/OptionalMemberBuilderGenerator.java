@@ -24,21 +24,21 @@ public class OptionalMemberBuilderGenerator {
           .type(SetterBuilderImpl.SetterType.DEFAULT)
           .includeInBuilder(ignore -> true)
           .typeFormat("%s")
-          .addRefs(writer -> writer)
+          .addRefs((writer, settings) -> writer)
           .build();
   private static final Setter OPTIONAL_SETTER =
       fullSetterBuilder()
           .type(SetterBuilderImpl.SetterType.DEFAULT)
           .includeInBuilder(ms -> ms.getMember().isNotNullable())
           .typeFormat("Optional<%s>")
-          .addRefs(writer -> writer.ref(JavaRefs.JAVA_UTIL_OPTIONAL))
+          .addRefs((writer, settings) -> writer.ref(JavaRefs.JAVA_UTIL_OPTIONAL))
           .build();
   private static final Setter TRISTATE_SETTER =
       fullSetterBuilder()
           .type(SetterBuilderImpl.SetterType.DEFAULT)
           .includeInBuilder(ms -> ms.getMember().isNullable())
           .typeFormat("Tristate<%s>")
-          .addRefs(writer -> writer.ref(OpenApiUtilRefs.TRISTATE))
+          .addRefs((writer, settings) -> writer.ref(OpenApiUtilRefs.tristate(settings)))
           .build();
 
   private OptionalMemberBuilderGenerator() {}

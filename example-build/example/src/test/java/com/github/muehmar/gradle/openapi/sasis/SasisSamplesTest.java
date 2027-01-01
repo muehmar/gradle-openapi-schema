@@ -2,9 +2,9 @@ package com.github.muehmar.gradle.openapi.sasis;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.github.muehmar.gradle.openapi.sasis.util.Tristate;
 import com.github.muehmar.gradle.openapi.util.JsonMapper;
 import com.github.muehmar.gradle.openapi.util.MapperFactory;
-import com.github.muehmar.openapi.util.Tristate;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
