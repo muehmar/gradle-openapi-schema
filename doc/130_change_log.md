@@ -7,8 +7,8 @@
       [Migration Guide](120_migration_guides.md#migrating-from-v4x-to-5x)
     * [#438](https://github.com/muehmar/gradle-openapi-schema/issues/438) - Fail the generation with a message
       naming the colliding properties when a DTO would declare the same getter or field twice, e.g. for the properties
-      `name` and `nameJson`, `propertyName` and `PropertyName` or a property named `propertyCount`. Previously such a
-      DTO was generated but did not compile. The message shows how to resolve the collision with a
+      `name` and `nameJson`, `propertyName` and `PropertyName` or a property named `propertyCount`. Previously most
+      of these DTOs were generated but did not compile. The message shows how to resolve the collision with a
       `propertyNameMapping`. See [Name Collisions](115_name_collisions.md#colliding-property-names)
     * [#443](https://github.com/muehmar/gradle-openapi-schema/issues/443) - Add the `propertyNameMapping`, which maps
       a property of a DTO to a different Java name while its JSON name stays the name in the specification. Every
@@ -30,12 +30,12 @@
       by `work`. Previously one of the required constraints was silently dropped; declare the required properties in
       the referenced schema itself or use distinct schemas for these properties. See
       [Name Collisions](115_name_collisions.md#two-schemas-with-the-same-dto-name)
-    * [#437](https://github.com/muehmar/gradle-openapi-schema/issues/437) - Reject a nullable discriminator property
-      with a descriptive error instead of generating a DTO for it. The OpenAPI specification requires the
-      discriminator property to be listed in `required`, and a `null` value can never resolve the schema of the
-      composition, so such a schema was never usable. Previously it generated silently and reconstructed an absent
-      discriminator as present-and-null when converting between composed DTOs. A spec with a `nullable` discriminator
-      now fails generation and has to drop the nullability
+    * [#437](https://github.com/muehmar/gradle-openapi-schema/issues/437) - **Breaking:** Reject a nullable
+      discriminator property with a descriptive error instead of generating a DTO for it. The OpenAPI specification
+      requires the discriminator property to be listed in `required`, and a `null` value can never resolve the schema of
+      the composition. Previously it generated silently and reconstructed an absent discriminator as present-and-null when
+      converting between composed DTOs. A spec with a `nullable` discriminator now fails generation and has to drop the
+      nullability. See the [migration guide](120_migration_guides.md#breaking-changes)
     * [#437](https://github.com/muehmar/gradle-openapi-schema/issues/437) - Make the getter of the discriminator
       property public on a generated oneOf/anyOf composition DTO. Unlike any other flat property of such a DTO, the
       discriminator is guaranteed to be present on every variant, so reading the tag no longer requires
@@ -44,11 +44,12 @@
       builders with `@JsonAutoDetect` and switch Jackson's auto-detection off, instead of annotating every method
       which must not be serialized with `@JsonIgnore`. Every serialized member carries an explicit annotation
       already, so only the explicitly annotated members take part in the (de)serialisation. The serialized JSON is
-      unchanged; a DTO simply carries far fewer Jackson annotations
+      unchanged, apart from the order of the properties; a DTO simply carries far fewer Jackson annotations
     * [#415](https://github.com/muehmar/gradle-openapi-schema/issues/415) - Serialize every property through a
       dedicated JSON getter instead of through the public getter where its shape allowed it. The public getter no
       longer takes part in the (de)serialisation, hence adding a type mapping to a property no longer relocates
-      `@JsonProperty` between getters. The serialized JSON is unchanged, except for two edge cases: a required
+      `@JsonProperty` between getters. The order of the serialized properties is not defined and may change. Apart
+      from that, the serialized JSON is unchanged, except for two edge cases: a required
       not-nullable property holding `null` — a state only reachable through an invalid DTO — is now uniformly omitted
       (previously it was either omitted or serialized as `null`, depending on the property's container shape and type
       mapping), and a required not-nullable `date-time` property is now serialized as an ISO-8601 string like all
