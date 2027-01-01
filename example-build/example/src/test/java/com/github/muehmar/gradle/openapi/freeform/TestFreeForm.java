@@ -3,9 +3,9 @@ package com.github.muehmar.gradle.openapi.freeform;
 import static com.github.muehmar.gradle.openapi.util.ValidationUtil.validate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.github.muehmar.gradle.openapi.freeform.util.Tristate;
 import com.github.muehmar.gradle.openapi.util.JsonMapper;
 import com.github.muehmar.gradle.openapi.util.MapperFactory;
-import com.github.muehmar.openapi.util.Tristate;
 import java.util.HashMap;
 import java.util.Set;
 import org.junit.jupiter.api.Test;

@@ -5,15 +5,25 @@ import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMem
 import com.github.muehmar.gradle.openapi.generator.java.model.name.QualifiedClassName;
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaType;
 import com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs;
+import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
 import io.github.muehmar.codegenerator.writer.Writer;
 import java.util.Optional;
+import java.util.function.Function;
 
 public class RefsGenerator {
   private RefsGenerator() {}
 
   public static <A, B> Generator<A, B> ref(String ref) {
     return (f, s, w) -> w.ref(ref);
+  }
+
+  /**
+   * Adds the reference to a helper class in the util package, e.g. {@code
+   * utilRef(OpenApiUtilRefs::tristate)}.
+   */
+  public static <A> Generator<A, PojoSettings> utilRef(Function<PojoSettings, String> ref) {
+    return (f, s, w) -> w.ref(ref.apply(s));
   }
 
   public static <A, B> Generator<A, B> ref(Optional<String> ref) {

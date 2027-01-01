@@ -3,4 +3,9 @@ ErrorMessageDto
 PatientDto
 TestErrorMessage
 TestPropertyCountValidation
+util.AdditionalProperty
+util.EmailValidator
+util.JacksonNullContainer
+util.NullableAdditionalProperty
+util.Tristate
 ]

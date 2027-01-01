@@ -3,9 +3,9 @@ package com.github.muehmar.gradle.openapi.promotion;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
+import com.github.muehmar.gradle.openapi.promotion.util.Tristate;
 import com.github.muehmar.gradle.openapi.util.JsonMapper;
 import com.github.muehmar.gradle.openapi.util.MapperFactory;
-import com.github.muehmar.openapi.util.Tristate;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;

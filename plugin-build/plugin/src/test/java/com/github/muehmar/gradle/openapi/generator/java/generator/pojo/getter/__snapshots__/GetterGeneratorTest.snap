@@ -790,8 +790,8 @@ private boolean isOptionalMap_FullyMappedNotNull() {
 pojoMembers[optionalNullableListWithNullableItemsAllOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -821,8 +821,8 @@ private Object getOptionalNullableListWithNullableItemsAllOfJson() {
 pojoMembers[optionalNullableListWithNullableItemsAnyOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -849,8 +849,8 @@ private Object getOptionalNullableListWithNullableItemsAnyOfJson() {
 pojoMembers[optionalNullableListWithNullableItems]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -889,8 +889,8 @@ com.custom.CustomList
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 
@@ -921,8 +921,8 @@ com.custom.CustomList
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 
@@ -950,8 +950,8 @@ com.custom.CustomList
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 javax.validation.constraints.Pattern
@@ -988,8 +988,8 @@ pojoMembers[optionalNullableListWithNullableItems_ListMappedAllOf]=[
 com.custom.CustomList
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -1020,8 +1020,8 @@ pojoMembers[optionalNullableListWithNullableItems_ListMappedAnyOf]=[
 com.custom.CustomList
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -1049,8 +1049,8 @@ pojoMembers[optionalNullableListWithNullableItems_ListMapped]=[
 com.custom.CustomList
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -1088,8 +1088,8 @@ pojoMembers[optionalNullableListWithNullableItems_StringMappedAllOf]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -1120,8 +1120,8 @@ pojoMembers[optionalNullableListWithNullableItems_StringMappedAnyOf]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -1149,8 +1149,8 @@ pojoMembers[optionalNullableListWithNullableItems_StringMapped]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -1187,8 +1187,8 @@ private List<@Pattern(regexp="Hello") String> getOptionalNullableListWithNullabl
 pojoMembers[optionalNullableMapAllOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.Map
 java.util.function.Function
 
@@ -1217,8 +1217,8 @@ private Object getOptionalNullableMapAllOfJson() {
 pojoMembers[optionalNullableMapAnyOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.Map
 java.util.function.Function
 
@@ -1244,8 +1244,8 @@ private Object getOptionalNullableMapAnyOfJson() {
 pojoMembers[optionalNullableMap]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.Map
 java.util.function.Function
 javax.validation.constraints.NotNull
@@ -1282,8 +1282,8 @@ com.custom.CustomMap
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.Map
 java.util.function.Function
 
@@ -1314,8 +1314,8 @@ com.custom.CustomMap
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.Map
 java.util.function.Function
 
@@ -1343,8 +1343,8 @@ com.custom.CustomMap
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.Map
 java.util.function.Function
 javax.validation.constraints.NotNull
@@ -1379,8 +1379,8 @@ private Map<String, @NotNull @Pattern(regexp="Hello") String> getOptionalNullabl
 pojoMembers[optionalNullableStringListAllOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.function.Function
 
@@ -1409,8 +1409,8 @@ private Object getOptionalNullableStringListAllOfJson() {
 pojoMembers[optionalNullableStringListAnyOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.function.Function
 
@@ -1436,8 +1436,8 @@ private Object getOptionalNullableStringListAnyOfJson() {
 pojoMembers[optionalNullableStringList]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.function.Function
 javax.validation.constraints.NotNull
@@ -1476,8 +1476,8 @@ com.custom.CustomList
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.function.Function
 
@@ -1508,8 +1508,8 @@ com.custom.CustomList
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.function.Function
 
@@ -1537,8 +1537,8 @@ com.custom.CustomList
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.function.Function
 javax.validation.constraints.NotNull
@@ -1575,8 +1575,8 @@ private List<@NotNull @Pattern(regexp="Hello") String> getOptionalNullableString
 pojoMembers[optionalNullableStringValAllOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 
 /**
  * OptionalNullableStringVal
@@ -1597,8 +1597,8 @@ private Object getOptionalNullableStringValAllOfJson() {
 pojoMembers[optionalNullableStringValAnyOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 
 Tristate<String> getOptionalNullableStringValAnyOf() {
   return Tristate.ofNullableAndNullFlag(optionalNullableStringValAnyOf, isOptionalNullableStringValAnyOfNull);
@@ -1616,8 +1616,8 @@ private Object getOptionalNullableStringValAnyOfJson() {
 pojoMembers[optionalNullableStringVal]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 javax.validation.constraints.Pattern
 
 /**
@@ -1645,8 +1645,8 @@ pojoMembers[optionalNullableStringVal_FullyMappedAllOf]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 
 /**
  * OptionalNullableStringVal
@@ -1668,8 +1668,8 @@ pojoMembers[optionalNullableStringVal_FullyMappedAnyOf]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 
 Tristate<CustomString> getOptionalNullableStringVal_FullyMappedAnyOf() {
   return Tristate.ofNullableAndNullFlag(optionalNullableStringVal_FullyMappedAnyOf, isOptionalNullableStringVal_FullyMappedAnyOfNull).map(value -> CustomString.fromString(value));
@@ -1688,8 +1688,8 @@ pojoMembers[optionalNullableStringVal_FullyMapped]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 javax.validation.constraints.Pattern
 
 /**
@@ -1716,8 +1716,8 @@ private String getOptionalNullableStringVal_FullyMapped_() {
 pojoMembers[optionalNullableStringVal_ListMappedAllOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 
 /**
  * OptionalNullableStringVal
@@ -1738,8 +1738,8 @@ private Object getOptionalNullableStringVal_ListMappedAllOfJson() {
 pojoMembers[optionalNullableStringVal_ListMappedAnyOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 
 Tristate<String> getOptionalNullableStringVal_ListMappedAnyOf() {
   return Tristate.ofNullableAndNullFlag(optionalNullableStringVal_ListMappedAnyOf, isOptionalNullableStringVal_ListMappedAnyOfNull);
@@ -1757,8 +1757,8 @@ private Object getOptionalNullableStringVal_ListMappedAnyOfJson() {
 pojoMembers[optionalNullableStringVal_ListMapped]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 javax.validation.constraints.Pattern
 
 /**
@@ -1786,8 +1786,8 @@ pojoMembers[optionalNullableStringVal_StringMappedAllOf]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 
 /**
  * OptionalNullableStringVal
@@ -1809,8 +1809,8 @@ pojoMembers[optionalNullableStringVal_StringMappedAnyOf]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 
 Tristate<CustomString> getOptionalNullableStringVal_StringMappedAnyOf() {
   return Tristate.ofNullableAndNullFlag(optionalNullableStringVal_StringMappedAnyOf, isOptionalNullableStringVal_StringMappedAnyOfNull).map(value -> CustomString.fromString(value));
@@ -1829,8 +1829,8 @@ pojoMembers[optionalNullableStringVal_StringMapped]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 javax.validation.constraints.Pattern
 
 /**
@@ -2497,8 +2497,8 @@ private boolean isOptionalStringVal_StringMappedNotNull() {
 pojoMembers[point_]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 
 /**
  * Point
@@ -3068,7 +3068,7 @@ private Map<String, @NotNull @Pattern(regexp="Hello") String> getRequiredMap_Ful
 pojoMembers[requiredNullableListWithNullableItemsAllOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3113,7 +3113,7 @@ private Object getRequiredNullableListWithNullableItemsAllOfJson() {
 pojoMembers[requiredNullableListWithNullableItemsAnyOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3144,7 +3144,7 @@ boolean getIsRequiredNullableListWithNullableItemsAnyOfPresent() {
 pojoMembers[requiredNullableListWithNullableItems]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3204,7 +3204,7 @@ com.custom.CustomList
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3251,7 +3251,7 @@ com.custom.CustomList
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 
@@ -3283,7 +3283,7 @@ com.custom.CustomList
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3342,7 +3342,7 @@ pojoMembers[requiredNullableListWithNullableItems_ListMappedAllOf]=[
 com.custom.CustomList
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3388,7 +3388,7 @@ pojoMembers[requiredNullableListWithNullableItems_ListMappedAnyOf]=[
 com.custom.CustomList
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3420,7 +3420,7 @@ pojoMembers[requiredNullableListWithNullableItems_ListMapped]=[
 com.custom.CustomList
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3479,7 +3479,7 @@ pojoMembers[requiredNullableListWithNullableItems_StringMappedAllOf]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3525,7 +3525,7 @@ pojoMembers[requiredNullableListWithNullableItems_StringMappedAnyOf]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3557,7 +3557,7 @@ pojoMembers[requiredNullableListWithNullableItems_StringMapped]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3615,7 +3615,7 @@ private boolean isRequiredNullableListWithNullableItems_StringMappedPresent() {
 pojoMembers[requiredNullableMapAllOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Map
 java.util.Optional
 java.util.function.Function
@@ -3654,7 +3654,7 @@ private Object getRequiredNullableMapAllOfJson() {
 pojoMembers[requiredNullableMapAnyOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Map
 java.util.Optional
 java.util.function.Function
@@ -3685,7 +3685,7 @@ boolean getIsRequiredNullableMapAnyOfPresent() {
 pojoMembers[requiredNullableMap]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Map
 java.util.Optional
 java.util.function.Function
@@ -3738,7 +3738,7 @@ com.custom.CustomMap
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Map
 java.util.Optional
 java.util.function.Function
@@ -3785,7 +3785,7 @@ com.custom.CustomMap
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Map
 java.util.Optional
 java.util.function.Function
@@ -3818,7 +3818,7 @@ com.custom.CustomMap
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Map
 java.util.Optional
 java.util.function.Function
@@ -3875,7 +3875,7 @@ private boolean isRequiredNullableMap_FullyMappedPresent() {
 pojoMembers[requiredNullableStringListAllOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3914,7 +3914,7 @@ private Object getRequiredNullableStringListAllOfJson() {
 pojoMembers[requiredNullableStringListAnyOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -3945,7 +3945,7 @@ boolean getIsRequiredNullableStringListAnyOfPresent() {
 pojoMembers[requiredNullableStringList]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -4000,7 +4000,7 @@ com.custom.CustomList
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -4047,7 +4047,7 @@ com.custom.CustomList
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -4080,7 +4080,7 @@ com.custom.CustomList
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 java.util.Optional
 java.util.function.Function
@@ -4139,7 +4139,7 @@ private boolean isRequiredNullableStringList_FullyMappedPresent() {
 pojoMembers[requiredNullableStringValAllOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Optional
 
 /**
@@ -4170,7 +4170,7 @@ private Object getRequiredNullableStringValAllOfJson() {
 pojoMembers[requiredNullableStringValAnyOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Optional
 
 Optional<String> getRequiredNullableStringValAnyOf() {
@@ -4193,7 +4193,7 @@ boolean getIsRequiredNullableStringValAnyOfPresent() {
 pojoMembers[requiredNullableStringVal]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Optional
 javax.validation.constraints.AssertTrue
 javax.validation.constraints.Pattern
@@ -4237,7 +4237,7 @@ pojoMembers[requiredNullableStringVal_FullyMappedAllOf]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Optional
 
 /**
@@ -4269,7 +4269,7 @@ pojoMembers[requiredNullableStringVal_FullyMappedAnyOf]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Optional
 
 Optional<CustomString> getRequiredNullableStringVal_FullyMappedAnyOf() {
@@ -4293,7 +4293,7 @@ pojoMembers[requiredNullableStringVal_FullyMapped]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Optional
 javax.validation.constraints.AssertTrue
 javax.validation.constraints.Pattern
@@ -4336,7 +4336,7 @@ private boolean isRequiredNullableStringVal_FullyMappedPresent() {
 pojoMembers[requiredNullableStringVal_ListMappedAllOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Optional
 
 /**
@@ -4367,7 +4367,7 @@ private Object getRequiredNullableStringVal_ListMappedAllOfJson() {
 pojoMembers[requiredNullableStringVal_ListMappedAnyOf]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Optional
 
 Optional<String> getRequiredNullableStringVal_ListMappedAnyOf() {
@@ -4390,7 +4390,7 @@ boolean getIsRequiredNullableStringVal_ListMappedAnyOfPresent() {
 pojoMembers[requiredNullableStringVal_ListMapped]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Optional
 javax.validation.constraints.AssertTrue
 javax.validation.constraints.Pattern
@@ -4434,7 +4434,7 @@ pojoMembers[requiredNullableStringVal_StringMappedAllOf]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Optional
 
 /**
@@ -4466,7 +4466,7 @@ pojoMembers[requiredNullableStringVal_StringMappedAnyOf]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Optional
 
 Optional<CustomString> getRequiredNullableStringVal_StringMappedAnyOf() {
@@ -4490,7 +4490,7 @@ pojoMembers[requiredNullableStringVal_StringMapped]=[
 com.custom.CustomString
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.Optional
 javax.validation.constraints.AssertTrue
 javax.validation.constraints.Pattern
@@ -4964,8 +4964,8 @@ private String getStringVal_StringMapped_() {
 pojoMembers[switch_]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.JacksonNullContainer
+com.github.muehmar.util.Tristate
 
 /**
  * Switch

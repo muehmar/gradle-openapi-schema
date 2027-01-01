@@ -7,9 +7,9 @@ import static com.github.muehmar.gradle.openapi.util.ViolationFormatter.formatVi
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.github.muehmar.gradle.openapi.issues.issue248.util.Tristate;
 import com.github.muehmar.gradle.openapi.util.JsonMapper;
 import com.github.muehmar.gradle.openapi.util.MapperFactory;
-import com.github.muehmar.openapi.util.Tristate;
 import java.util.Collections;
 import java.util.Optional;
 import java.util.Set;

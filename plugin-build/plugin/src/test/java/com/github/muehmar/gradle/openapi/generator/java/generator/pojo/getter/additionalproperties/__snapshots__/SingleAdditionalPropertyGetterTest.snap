@@ -55,7 +55,7 @@ public Optional<CustomString> getAdditionalProperty(String key) {
 
 
 nullableAnyType=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Optional
 
 /**
@@ -76,7 +76,7 @@ public Tristate<Object> getAdditionalProperty(String key) {
 
 
 nullableContainerValuePojoType=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 /**
  * Returns the additional property with {@code key} where the {@link Tristate}
@@ -94,7 +94,7 @@ public Tristate<UserPropertyDto> getAdditionalProperty(String key) {
 
 
 nullableObjectType=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 /**
  * Returns the additional property with {@code key} where the {@link Tristate}
@@ -113,7 +113,7 @@ public Tristate<ObjectDto> getAdditionalProperty(String key) {
 
 nullableStringTypeWithMapping=[
 com.custom.CustomString
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 /**
  * Returns the additional property with {@code key} where the {@link Tristate}

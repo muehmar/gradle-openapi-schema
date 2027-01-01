@@ -5,6 +5,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMem
 import com.github.muehmar.gradle.openapi.generator.java.model.member.TechnicalPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.JavaName;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.WriteableParameterizedClassName;
+import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.java.MethodGen;
 import io.github.muehmar.codegenerator.writer.Writer;
 import java.util.Map;
@@ -126,5 +127,5 @@ abstract class WitherMethod {
   /** */
   abstract Map<JavaName, StringOrWriter> propertyNameReplacementForConstructorCall();
 
-  abstract Writer addRefs(Writer writer);
+  abstract Writer addRefs(Writer writer, PojoSettings settings);
 }

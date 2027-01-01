@@ -1,13 +1,14 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.builder.definition;
 
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.ref;
+import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.utilRef;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.builder.definition.SetterGeneratorSetting.S_NULLABLE_CONTAINER_VALUE;
 import static com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs.JAVA_UTIL_OPTIONAL;
-import static com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs.TRISTATE;
 
 import ch.bluecare.commons.data.PList;
 import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.builder.setter.FlagAssignments;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
+import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
 import lombok.Value;
@@ -54,7 +55,7 @@ public class SetterGeneratorSettings {
 
   private Generator<JavaPojoMember, PojoSettings> wrapperTypeRef() {
     if (isTristateSetter()) {
-      return ref(TRISTATE);
+      return utilRef(OpenApiUtilRefs::tristate);
     } else if (isOptionalSetter()) {
       return ref(JAVA_UTIL_OPTIONAL);
     } else {

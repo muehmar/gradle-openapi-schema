@@ -1,14 +1,14 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.shared.validation.email;
 
-import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
+import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
 
 public class EmailValidatorGenerator {
   private EmailValidatorGenerator() {}
 
-  public static <A, B> Generator<A, B> emailValidatorGenerator() {
-    return Generator.<A, B>emptyGen()
-        .append(w -> w.println("package %s;", OpenApiUtilRefs.OPENAPI_UTIL_PACKAGE))
+  public static <A> Generator<A, PojoSettings> emailValidatorGenerator() {
+    return Generator.<A, PojoSettings>emptyGen()
+        .append((data, settings, w) -> w.println("package %s;", settings.getUtilPackageName()))
         .appendSingleBlankLine()
         .append(
             w ->

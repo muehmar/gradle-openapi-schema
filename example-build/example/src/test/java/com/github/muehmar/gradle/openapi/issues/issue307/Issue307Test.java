@@ -2,8 +2,8 @@ package com.github.muehmar.gradle.openapi.issues.issue307;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.github.muehmar.gradle.openapi.issues.issue307.util.AdditionalProperty;
 import com.github.muehmar.gradle.openapi.typemappingwithconversion.CustomString;
-import com.github.muehmar.openapi.util.AdditionalProperty;
 import java.util.Collections;
 import java.util.List;
 import org.junit.jupiter.api.Test;

@@ -13,6 +13,15 @@ import org.junit.jupiter.api.Test;
 class PojoSettingsTest {
 
   @Test
+  void getUtilPackageName_when_called_then_utilSubPackageOfDtoPackage() {
+    final PojoSettings settings =
+        TestPojoSettings.defaultTestSettings()
+            .withPackageName(PackageName.fromString("com.example.api.model"));
+
+    assertEquals("com.example.api.model.util", settings.getUtilPackageName().getName());
+  }
+
+  @Test
   void pojoNameMapping_when_called_then_mappingAppliedInOrder() {
     final PojoSettings settings =
         TestPojoSettings.defaultTestSettings()

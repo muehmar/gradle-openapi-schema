@@ -13,5 +13,5 @@ public interface Setter {
 
   String argumentType(SetterMember member);
 
-  Writer addRefs(Writer writer);
+  Writer addRefs(Writer writer, PojoSettings settings);
 }

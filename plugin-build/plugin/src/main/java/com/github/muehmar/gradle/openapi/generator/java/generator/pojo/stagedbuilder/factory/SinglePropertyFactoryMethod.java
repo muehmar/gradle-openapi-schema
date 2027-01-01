@@ -103,7 +103,8 @@ class SinglePropertyFactoryMethod {
         "Optional<%s>", RefsGenerator.optionalRef(), SinglePropertyPojo::shouldHaveOptionalMethod),
     TRISTATE(
         "Tristate<%s>",
-        RefsGenerator.ref(OpenApiUtilRefs.TRISTATE), SinglePropertyPojo::shouldHaveTriStateMethod);
+        RefsGenerator.utilRef(OpenApiUtilRefs::tristate),
+        SinglePropertyPojo::shouldHaveTriStateMethod);
     private final String format;
     private final Generator<SinglePropertyPojo, PojoSettings> ref;
     private final Predicate<SinglePropertyPojo> filter;

@@ -2,16 +2,17 @@ package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter.a
 
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.javaTypeRefs;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.ref;
+import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.utilRef;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ConversionGenerationMode.NO_NULL_CHECK;
 import static com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties.additionalPropertiesName;
 import static com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs.JAVA_UTIL_OPTIONAL;
-import static com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs.TRISTATE;
 import static io.github.muehmar.codegenerator.Generator.constant;
 import static io.github.muehmar.codegenerator.java.JavaModifier.PUBLIC;
 
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ToApiTypeConversionRenderer;
 import com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
+import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
 import io.github.muehmar.codegenerator.java.JavaDocGenerator;
@@ -82,7 +83,7 @@ class SingleAdditionalPropertyGetter {
             .append(constant(".map(Tristate::ofValue)"), 2)
             .append(constant(".orElseGet(Tristate::ofNull);"), 2)
             .append(ref(JAVA_UTIL_OPTIONAL))
-            .append(ref(TRISTATE))
+            .append(utilRef(OpenApiUtilRefs::tristate))
             .filter(JavaAdditionalProperties::isValueAnyType);
     final Generator<JavaAdditionalProperties, PojoSettings> specificTypeConversion =
         Generator.<JavaAdditionalProperties, PojoSettings>of(
@@ -99,7 +100,7 @@ class SingleAdditionalPropertyGetter {
         .append(constant("} else {"))
         .append(constant("return Tristate.ofAbsent();"), 1)
         .append(constant("}"))
-        .append(ref(TRISTATE))
+        .append(utilRef(OpenApiUtilRefs::tristate))
         .filter(props -> props.getType().getNullability().isNullable());
   }
 

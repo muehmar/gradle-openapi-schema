@@ -5,8 +5,8 @@ import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.writer.Writer;
 import io.github.muehmar.pojobuilder.annotations.BuildMethod;
 import io.github.muehmar.pojobuilder.annotations.PojoBuilder;
+import java.util.function.BiFunction;
 import java.util.function.Predicate;
-import java.util.function.UnaryOperator;
 import lombok.Value;
 
 @PojoBuilder(builderName = "SetterBuilder")
@@ -15,7 +15,7 @@ public class SetterBuilderImpl {
   SetterType type;
   Predicate<SetterMember> includeInBuilder;
   String typeFormat;
-  UnaryOperator<Writer> addRefs;
+  BiFunction<Writer, PojoSettings, Writer> addRefs;
 
   public enum SetterType {
     DEFAULT,
@@ -73,8 +73,8 @@ public class SetterBuilderImpl {
       }
 
       @Override
-      public Writer addRefs(Writer writer) {
-        return setter.addRefs.apply(writer);
+      public Writer addRefs(Writer writer, PojoSettings settings) {
+        return setter.addRefs.apply(writer, settings);
       }
     };
   }

@@ -1,6 +1,5 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.shared.jackson;
 
-import static com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs.OPENAPI_UTIL_PACKAGE;
 import static com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs.ZONED_DATE_TIME_DESERIALIZER_CLASSNAME;
 import static io.github.muehmar.codegenerator.java.JavaModifier.PUBLIC;
 
@@ -30,7 +29,7 @@ public class JacksonZonedDateTimeDeserializerGenerator {
   }
 
   private static Generator<Void, PojoSettings> packageDeclaration() {
-    return (data, settings, writer) -> writer.println("package %s;", OPENAPI_UTIL_PACKAGE);
+    return (data, settings, writer) -> writer.println("package %s;", settings.getUtilPackageName());
   }
 
   private static Generator<Void, PojoSettings> imports() {

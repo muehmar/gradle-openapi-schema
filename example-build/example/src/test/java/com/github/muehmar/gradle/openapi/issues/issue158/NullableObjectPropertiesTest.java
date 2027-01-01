@@ -8,10 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.github.muehmar.gradle.openapi.issues.issue158.util.NullableAdditionalProperty;
+import com.github.muehmar.gradle.openapi.issues.issue158.util.Tristate;
 import com.github.muehmar.gradle.openapi.util.JsonMapper;
 import com.github.muehmar.gradle.openapi.util.MapperFactory;
-import com.github.muehmar.openapi.util.NullableAdditionalProperty;
-import com.github.muehmar.openapi.util.Tristate;
 import java.lang.reflect.Field;
 import java.util.Collections;
 import java.util.Comparator;

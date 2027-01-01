@@ -205,7 +205,7 @@ class ConstraintConditions {
                 email ->
                     writer
                         .print("EmailValidator.isValid(%s)", propertyValue.getAccessor())
-                        .ref(OpenApiUtilRefs.EMAIL_VALIDATOR))
+                        .ref(OpenApiUtilRefs.emailValidator(settings)))
             .filter(ignore -> isSupportedConstraint(propertyValue, EMAIL, settings))
             .orElse(writer);
   }

@@ -8,4 +8,9 @@ InvoiceDto
 ReportDto
 ReportInvoicesAllOfDto
 ReportInvoicesDto
+util.AdditionalProperty
+util.EmailValidator
+util.JacksonNullContainer
+util.NullableAdditionalProperty
+util.Tristate
 ]

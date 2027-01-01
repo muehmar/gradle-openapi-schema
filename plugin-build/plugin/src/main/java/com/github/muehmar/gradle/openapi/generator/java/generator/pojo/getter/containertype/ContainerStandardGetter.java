@@ -24,7 +24,7 @@ public class ContainerStandardGetter {
         .methodName(JavaPojoMember::getGetterNameWithSuffix)
         .noArguments()
         .doesNotThrow()
-        .content((member, s, w) -> w.append(ContainerRendering.returnMappedContainer(member)))
+        .content((member, s, w) -> w.append(ContainerRendering.returnMappedContainer(member, s)))
         .build();
   }
 }

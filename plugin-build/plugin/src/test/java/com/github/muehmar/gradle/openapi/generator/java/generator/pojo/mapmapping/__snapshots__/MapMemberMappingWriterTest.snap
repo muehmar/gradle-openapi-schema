@@ -38,7 +38,7 @@ mapMap(
 autoMapped[optionalNullableMapWithFullMapping]=[
 com.custom.CustomMap
 com.custom.CustomString
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.function.Function
 
 mapMap(
@@ -52,7 +52,7 @@ mapMap(
 
 
 autoMapped[optionalNullableMap]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.function.Function
 
 mapMap(
@@ -154,7 +154,7 @@ mapMap(
 
 
 wrapTristateMap=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.function.Function
 
 mapMap(

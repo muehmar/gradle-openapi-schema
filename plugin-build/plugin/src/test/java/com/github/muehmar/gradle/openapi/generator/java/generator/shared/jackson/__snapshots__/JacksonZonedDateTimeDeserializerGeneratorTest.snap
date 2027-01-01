@@ -1,5 +1,5 @@
 zonedDateTimeDeserializerJackson2=[
-package com.github.muehmar.openapi.util;
+package com.github.muehmar.util;
 
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
@@ -18,7 +18,7 @@ public class ZonedDateTimeDeserializer extends JsonDeserializer<ZonedDateTime> {
 
 
 zonedDateTimeDeserializerJackson3=[
-package com.github.muehmar.openapi.util;
+package com.github.muehmar.util;
 
 import java.time.ZonedDateTime;
 import tools.jackson.core.JsonParser;

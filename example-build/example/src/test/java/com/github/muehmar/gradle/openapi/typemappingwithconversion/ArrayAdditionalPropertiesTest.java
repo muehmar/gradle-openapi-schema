@@ -5,9 +5,9 @@ import static com.github.muehmar.gradle.openapi.typemappingwithconversion.Custom
 import static com.github.muehmar.gradle.openapi.typemappingwithconversion.CustomStrings.customString;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.github.muehmar.gradle.openapi.typemappingwithconversion.util.AdditionalProperty;
 import com.github.muehmar.gradle.openapi.util.JsonMapper;
 import com.github.muehmar.gradle.openapi.util.MapperFactory;
-import com.github.muehmar.openapi.util.AdditionalProperty;
 import java.util.Collections;
 import java.util.List;
 import org.junit.jupiter.api.Test;

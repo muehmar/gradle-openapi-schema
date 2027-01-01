@@ -9,11 +9,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.github.muehmar.openapi.util.Tristate;
 import com.github.muehmar.openapischema.spring.rest.ControllerUnitTest;
 import openapischema.springboot2example.api.v1.model.AdminAndOrUserDto;
 import openapischema.springboot2example.api.v1.model.AdminDto;
 import openapischema.springboot2example.api.v1.model.UserDto;
+import openapischema.springboot2example.api.v1.model.util.Tristate;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;

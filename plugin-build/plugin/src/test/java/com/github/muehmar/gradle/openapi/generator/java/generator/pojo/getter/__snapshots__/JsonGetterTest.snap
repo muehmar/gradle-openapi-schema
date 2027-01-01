@@ -29,7 +29,7 @@ private List<String> getOptionalListWithNullableItemsJson() {
 members[optionalNullableListWithNullableItems]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 
 @JsonProperty("optionalNullableListWithNullableItems")
@@ -43,7 +43,7 @@ private Object getOptionalNullableListWithNullableItemsJson() {
 members[optionalNullableStringVal]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 
 @JsonProperty("optionalNullableStringVal")
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -81,7 +81,7 @@ private List<String> getRequiredListWithNullableItemsJson() {
 members[requiredNullableListWithNullableItems]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 java.util.List
 
 @JsonProperty("requiredNullableListWithNullableItems")
@@ -95,7 +95,7 @@ private Object getRequiredNullableListWithNullableItemsJson() {
 members[requiredNullableStringVal]=[
 com.fasterxml.jackson.annotation.JsonInclude
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.JacksonNullContainer
+com.github.muehmar.util.JacksonNullContainer
 
 @JsonProperty("requiredNullableStringVal")
 @JsonInclude(JsonInclude.Include.NON_NULL)

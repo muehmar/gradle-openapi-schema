@@ -18,6 +18,8 @@ import lombok.With;
 @With
 @PojoBuilder
 public class PojoSettings implements Serializable {
+  private static final String UTIL_SUB_PACKAGE = "util";
+
   JsonSupport jsonSupport;
   XmlSupport xmlSupport;
   PackageName packageName;
@@ -41,6 +43,11 @@ public class PojoSettings implements Serializable {
   PojoNameMappings pojoNameMappings;
 
   TaskIdentifier taskIdentifier;
+
+  /** The package into which the helper classes like {@code Tristate} are generated. */
+  public PackageName getUtilPackageName() {
+    return packageName.subPackage(UTIL_SUB_PACKAGE);
+  }
 
   public boolean isJacksonJson() {
     return jsonSupport.getGroup().equals(JsonSupportGroup.JACKSON) || isJacksonXml();

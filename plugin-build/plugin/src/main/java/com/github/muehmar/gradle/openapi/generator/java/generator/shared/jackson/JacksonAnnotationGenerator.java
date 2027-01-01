@@ -6,6 +6,7 @@ import static com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRe
 
 import ch.bluecare.commons.data.NonEmptyList;
 import ch.bluecare.commons.data.PList;
+import com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMember;
 import com.github.muehmar.gradle.openapi.generator.java.model.member.JavaPojoMemberXml;
 import com.github.muehmar.gradle.openapi.generator.java.model.name.QualifiedClassNames;
@@ -123,7 +124,7 @@ public class JacksonAnnotationGenerator {
                 writer.println(
                     "@JsonDeserialize(using = %s.class)", ZONED_DATE_TIME_DESERIALIZER_CLASSNAME))
         .append(JacksonRefs.generator(JacksonRefs::jsonDeserializeRef))
-        .append(w -> w.ref(OpenApiUtilRefs.ZONED_DATE_TIME_DESERIALIZER))
+        .append(RefsGenerator.utilRef(OpenApiUtilRefs::zonedDateTimeDeserializer))
         .filter(
             member ->
                 member

@@ -2,7 +2,7 @@ allNecessityAndNullabilityVariants=[
 com.fasterxml.jackson.annotation.JsonAnySetter
 com.fasterxml.jackson.annotation.JsonAutoDetect
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.HashMap
 java.util.List
 java.util.Map
@@ -678,7 +678,7 @@ public static final class Builder {
 
 
 allNecessityAndNullabilityVariantsDisabledJackson=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.HashMap
 java.util.List
 java.util.Map
@@ -1236,7 +1236,7 @@ allNecessityAndNullabilityVariantsDisabledStagedBuilder=[
 com.fasterxml.jackson.annotation.JsonAnySetter
 com.fasterxml.jackson.annotation.JsonAutoDetect
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.HashMap
 java.util.List
 java.util.Map
@@ -1957,7 +1957,7 @@ nestedRequiredAdditionalPropertiesInAllOfSubPojos=[
 com.fasterxml.jackson.annotation.JsonAnySetter
 com.fasterxml.jackson.annotation.JsonAutoDetect
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.time.LocalDate
 java.util.HashMap
 java.util.Map
@@ -2105,7 +2105,7 @@ oneOfPojo=[
 com.fasterxml.jackson.annotation.JsonAnySetter
 com.fasterxml.jackson.annotation.JsonAutoDetect
 com.fasterxml.jackson.annotation.JsonProperty
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.time.LocalDate
 java.util.HashMap
 java.util.Map

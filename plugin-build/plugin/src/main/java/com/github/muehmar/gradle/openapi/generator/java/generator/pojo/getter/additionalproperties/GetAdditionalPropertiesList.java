@@ -1,13 +1,12 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter.additionalproperties;
 
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.ref;
+import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.utilRef;
 import static com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ConversionGenerationMode.NO_NULL_CHECK;
 import static com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties.additionalPropertiesName;
 import static com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs.JAVA_UTIL_LIST;
 import static com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs.JAVA_UTIL_STREAM_COLLECTORS;
 import static com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs.JAVA_UTIL_STREAM_STREAM;
-import static com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs.ADDITIONAL_PROPERTY;
-import static com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs.NULLABLE_ADDITIONAL_PROPERTY;
 import static io.github.muehmar.codegenerator.Generator.constant;
 import static io.github.muehmar.codegenerator.java.JavaModifier.PUBLIC;
 
@@ -16,6 +15,7 @@ import com.github.muehmar.gradle.openapi.generator.java.generator.shared.additio
 import com.github.muehmar.gradle.openapi.generator.java.generator.shared.apitype.ToApiTypeConversionRenderer;
 import com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
+import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
 import io.github.muehmar.codegenerator.java.JavaGenerators;
@@ -61,7 +61,7 @@ class GetAdditionalPropertiesList {
         Generator.<JavaAdditionalProperties, PojoSettings>constant(
                 ".map(entry -> %s.ofNullable(entry.getKey(), entry.getValue()))",
                 NullableAdditionalPropertyClassGenerator.CLASSNAME)
-            .append(ref(NULLABLE_ADDITIONAL_PROPERTY))
+            .append(utilRef(OpenApiUtilRefs::nullableAdditionalProperty))
             .filter(JavaAdditionalProperties::isValueAnyType);
 
     final Generator<JavaAdditionalProperties, PojoSettings> specificTypeMap =
@@ -80,7 +80,7 @@ class GetAdditionalPropertiesList {
                     NullableAdditionalPropertyClassGenerator.CLASSNAME),
                 6)
             .append(constant(".onAbsent(Stream::empty))"), 6)
-            .append(ref(NULLABLE_ADDITIONAL_PROPERTY))
+            .append(utilRef(OpenApiUtilRefs::nullableAdditionalProperty))
             .append(ref(JAVA_UTIL_STREAM_STREAM))
             .filter(JavaAdditionalProperties::isNotValueAnyType);
 
@@ -98,7 +98,7 @@ class GetAdditionalPropertiesList {
         Generator.<JavaAdditionalProperties, PojoSettings>constant(
                 ".map(entry -> new %s<>(entry.getKey(), entry.getValue()))",
                 AdditionalPropertyClassGenerator.CLASSNAME)
-            .append(ref(ADDITIONAL_PROPERTY))
+            .append(utilRef(OpenApiUtilRefs::additionalProperty))
             .filter(JavaAdditionalProperties::isValueAnyType);
 
     final Generator<JavaAdditionalProperties, PojoSettings> specificTypeMap =
@@ -113,7 +113,7 @@ class GetAdditionalPropertiesList {
                 6)
             .append(constant(".map(Stream::of)"), 6)
             .append(constant(".orElseGet(Stream::empty))"), 6)
-            .append(ref(ADDITIONAL_PROPERTY))
+            .append(utilRef(OpenApiUtilRefs::additionalProperty))
             .append(ref(JAVA_UTIL_STREAM_STREAM))
             .filter(JavaAdditionalProperties::isNotValueAnyType);
 

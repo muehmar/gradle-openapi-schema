@@ -9,4 +9,9 @@ User1
 User1OrUser2
 User1OrUser2AnyOfContainer
 User2
+util.AdditionalProperty
+util.EmailValidator
+util.JacksonNullContainer
+util.NullableAdditionalProperty
+util.Tristate
 ]

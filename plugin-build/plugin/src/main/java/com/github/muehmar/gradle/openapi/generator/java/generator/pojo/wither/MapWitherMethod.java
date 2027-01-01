@@ -12,6 +12,7 @@ import com.github.muehmar.gradle.openapi.generator.java.model.name.WriteablePara
 import com.github.muehmar.gradle.openapi.generator.java.model.type.JavaMapType;
 import com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs;
 import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
+import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.writer.Writer;
 import java.util.HashMap;
 import java.util.Map;
@@ -96,7 +97,7 @@ class MapWitherMethod extends WitherMethod {
   }
 
   @Override
-  Writer addRefs(Writer writer) {
+  Writer addRefs(Writer writer, PojoSettings settings) {
     final boolean optionalRef =
         (pojoMember.isRequiredAndNullable() || pojoMember.isOptionalAndNotNullable())
             && witherMapType == WitherMapType.OVERLOADED;
@@ -106,7 +107,7 @@ class MapWitherMethod extends WitherMethod {
 
     return writer
         .refs(optionalRef ? singletonList(JavaRefs.JAVA_UTIL_OPTIONAL) : emptyList())
-        .refs(tristateMap ? singletonList(OpenApiUtilRefs.TRISTATE) : emptyList());
+        .refs(tristateMap ? singletonList(OpenApiUtilRefs.tristate(settings)) : emptyList());
   }
 
   @Override

@@ -25,7 +25,7 @@ public class ContainerOptionalGetter {
         .methodName(JavaPojoMember::getGetterNameWithSuffix)
         .noArguments()
         .doesNotThrow()
-        .content((member, s, w) -> w.append(ContainerRendering.returnMappedContainer(member)))
+        .content((member, s, w) -> w.append(ContainerRendering.returnMappedContainer(member, s)))
         .build()
         .append(w -> w.ref(JavaRefs.JAVA_UTIL_OPTIONAL));
   }

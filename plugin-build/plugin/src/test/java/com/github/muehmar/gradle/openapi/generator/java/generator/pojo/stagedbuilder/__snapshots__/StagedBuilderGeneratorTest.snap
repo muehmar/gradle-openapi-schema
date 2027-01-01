@@ -1,5 +1,5 @@
 enabledStagedBuilder=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Map
 java.util.Optional

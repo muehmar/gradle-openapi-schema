@@ -2,7 +2,7 @@ allNecessityAndNullabilityVariantsFullyTypeMapped[FULL]=[
 com.custom.CustomList
 com.custom.CustomMap
 com.custom.CustomString
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Map
 java.util.Optional
@@ -251,7 +251,7 @@ allNecessityAndNullabilityVariantsFullyTypeMapped[STANDARD]=[
 com.custom.CustomList
 com.custom.CustomMap
 com.custom.CustomString
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Map
 java.util.Optional
@@ -497,7 +497,7 @@ public static final class OptPropertyBuilder7 {
 
 
 allNecessityAndNullabilityVariants[FULL]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Map
 java.util.Optional
@@ -743,7 +743,7 @@ public static final class FullOptPropertyBuilder7 {
 
 
 allNecessityAndNullabilityVariants[STANDARD]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.List
 java.util.Map
 java.util.Optional

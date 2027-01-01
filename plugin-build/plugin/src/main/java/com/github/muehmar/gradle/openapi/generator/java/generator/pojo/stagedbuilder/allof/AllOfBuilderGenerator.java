@@ -50,7 +50,7 @@ public class AllOfBuilderGenerator {
             .type(SetterType.DEFAULT)
             .includeInBuilder(ignore -> true)
             .typeFormat("%s")
-            .addRefs(writer -> writer)
+            .addRefs((writer, settings) -> writer)
             .build();
     return Generator.<AllOfBuilderStage, PojoSettings>emptyGen()
         .appendOptional(
@@ -65,7 +65,7 @@ public class AllOfBuilderGenerator {
             .type(SetterType.DEFAULT)
             .includeInBuilder(AllOfBuilderGenerator::isJavaOptional)
             .typeFormat("Optional<%s>")
-            .addRefs(writer -> writer.ref(JavaRefs.JAVA_UTIL_OPTIONAL))
+            .addRefs((writer, settings) -> writer.ref(JavaRefs.JAVA_UTIL_OPTIONAL))
             .build();
     return Generator.<AllOfBuilderStage, PojoSettings>emptyGen()
         .appendOptional(
@@ -80,7 +80,7 @@ public class AllOfBuilderGenerator {
             .type(SetterType.DEFAULT)
             .includeInBuilder(m -> m.getMember().isOptionalAndNullable())
             .typeFormat("Tristate<%s>")
-            .addRefs(writer -> writer.ref(OpenApiUtilRefs.TRISTATE))
+            .addRefs((writer, settings) -> writer.ref(OpenApiUtilRefs.tristate(settings)))
             .build();
     return Generator.<AllOfBuilderStage, PojoSettings>emptyGen()
         .appendOptional(

@@ -1,5 +1,5 @@
 genericType=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 /**
  * List
@@ -11,7 +11,7 @@ public Tristate<List<String>> getRequiredStringList() {
 
 
 mappedString=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 /**
  * OptionalNullableStringVal
@@ -23,7 +23,7 @@ public Tristate<CustomString> getOptionalNullableStringVal() {
 
 
 visibility[PACKAGE_PRIVATE]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 Tristate<String> getOptionalNullableStringVal() {
   return Tristate.ofNullableAndNullFlag(optionalNullableStringVal, isOptionalNullableStringValNull);
@@ -32,7 +32,7 @@ Tristate<String> getOptionalNullableStringVal() {
 
 
 visibility[PUBLIC]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 
 /**
  * OptionalNullableStringVal

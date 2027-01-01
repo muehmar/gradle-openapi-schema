@@ -1,13 +1,14 @@
 package com.github.muehmar.gradle.openapi.generator.java.generator.pojo.getter.additionalproperties;
 
 import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.ref;
+import static com.github.muehmar.gradle.openapi.generator.java.generator.pojo.RefsGenerator.utilRef;
 import static com.github.muehmar.gradle.openapi.generator.java.ref.JavaRefs.JAVA_UTIL_OPTIONAL;
-import static com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs.TRISTATE;
 import static io.github.muehmar.codegenerator.Generator.constant;
 import static io.github.muehmar.codegenerator.java.JavaModifier.PRIVATE;
 
 import com.github.muehmar.gradle.openapi.generator.java.model.JavaAdditionalProperties;
 import com.github.muehmar.gradle.openapi.generator.java.model.pojo.JavaObjectPojo;
+import com.github.muehmar.gradle.openapi.generator.java.ref.OpenApiUtilRefs;
 import com.github.muehmar.gradle.openapi.generator.settings.PojoSettings;
 import io.github.muehmar.codegenerator.Generator;
 import io.github.muehmar.codegenerator.java.MethodGen;
@@ -69,7 +70,7 @@ public class AdditionalPropertiesCastMethod {
         .doesNotThrow()
         .content(castNullableAdditionalPropertyMethodContent())
         .build()
-        .append(ref(TRISTATE))
+        .append(utilRef(OpenApiUtilRefs::tristate))
         .filter(props -> props.getType().getNullability().isNullable());
   }
 
@@ -89,6 +90,6 @@ public class AdditionalPropertiesCastMethod {
         .append(constant("} catch (ClassCastException e) {"))
         .append(constant("return Tristate.ofAbsent();"), 1)
         .append(constant("}"))
-        .append(ref(TRISTATE));
+        .append(utilRef(OpenApiUtilRefs::tristate));
   }
 }

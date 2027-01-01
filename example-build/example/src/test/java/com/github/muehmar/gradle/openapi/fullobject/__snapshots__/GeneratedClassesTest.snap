@@ -7,4 +7,9 @@ MemberDto
 NestedFullObjectAnyOfContainerDto
 NestedFullObjectDto
 UserDto
+util.AdditionalProperty
+util.EmailValidator
+util.JacksonNullContainer
+util.NullableAdditionalProperty
+util.Tristate
 ]

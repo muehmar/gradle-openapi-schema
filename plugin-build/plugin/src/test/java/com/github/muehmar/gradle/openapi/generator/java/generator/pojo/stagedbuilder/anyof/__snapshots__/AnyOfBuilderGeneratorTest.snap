@@ -314,7 +314,7 @@ public static final class AnyOfBuilder1 {
 
 
 anyOfPojoWithoutRequiredProperties[FULL]=[
-com.github.muehmar.openapi.util.Tristate
+com.github.muehmar.util.Tristate
 java.util.Map
 
 public static final class FullAnyOfBuilder0 {
