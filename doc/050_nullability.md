@@ -21,8 +21,9 @@ nullable are wrapped into a `java.util.Optional`. Optional properties which are 
 
 ### Tristate class
 
-The special `Tristate` class is used for optional properties which are nullable. The `Tristate` class offers a compiler
-enforced chain of methods to handle all possible cases:
+The special `Tristate` class is used for optional properties which are nullable. It is generated together with the
+DTOs into the sub-package `util` of the configured `packageName`, e.g. `com.example.api.model.util.Tristate`. The
+`Tristate` class offers a compiler enforced chain of methods to handle all possible cases:
 
 ```java
   String result = dto.getOptionalNullableProperty()
