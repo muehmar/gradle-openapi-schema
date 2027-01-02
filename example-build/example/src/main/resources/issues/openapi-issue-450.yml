@@ -1,0 +1,31 @@
+openapi: "3.0.0"
+info: { }
+
+paths: { }
+
+components:
+  schemas:
+    # The hyphen is escaped in the class name Class_NameDto. The colliding
+    # property is mapped with the name of the class.
+    Class-Name:
+      type: object
+      required:
+        - name
+        - Name
+      properties:
+        name:
+          type: string
+        Name:
+          type: string
+
+    # The colliding property is mapped with the unescaped name Schema-NameDto.
+    Schema-Name:
+      type: object
+      required:
+        - name
+        - Name
+      properties:
+        name:
+          type: string
+        Name:
+          type: string

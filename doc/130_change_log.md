@@ -1,5 +1,8 @@
 ## Change Log
 
+* next
+    * [#450](https://github.com/muehmar/gradle-openapi-schema/issues/450) - Fix property name mappings for escaped DTO
+      names
 * 5.0.0
     * [#444](https://github.com/muehmar/gradle-openapi-schema/issues/444) - Generate the helper classes into the
       sub-package `util` of the DTO package
