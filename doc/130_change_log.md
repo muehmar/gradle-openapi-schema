@@ -1,6 +1,8 @@
 ## Change Log
 
 * next
+    * [#453](https://github.com/muehmar/gradle-openapi-schema/issues/453) - Fix exception in the validation of an anyOf
+      with discriminator
     * [#452](https://github.com/muehmar/gradle-openapi-schema/issues/452) - Support specifications with an unquoted
       version
     * [#451](https://github.com/muehmar/gradle-openapi-schema/issues/451) - Reject an empty suffix for the validation

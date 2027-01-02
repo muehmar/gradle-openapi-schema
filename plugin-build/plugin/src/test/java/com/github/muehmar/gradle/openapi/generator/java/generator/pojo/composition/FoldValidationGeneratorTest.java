@@ -83,6 +83,17 @@ class FoldValidationGeneratorTest {
   }
 
   @Test
+  @SnapshotName("AnyOfWithDiscriminator")
+  void generate_when_anyOfWithDiscriminator_then_correctOutput() {
+    final Generator<JavaObjectPojo, PojoSettings> generator = foldValidationGenerator();
+    final Writer writer =
+        generator.generate(
+            JavaPojos.anyOfPojoWithDiscriminator(), defaultTestSettings(), javaWriter());
+
+    expect.toMatchSnapshot(writerSnapshot(writer));
+  }
+
+  @Test
   @SnapshotName("AnyOfProtectedAndDeprecatedSettings")
   void generate_when_anyOfProtectedAndDeprecatedSettings_then_correctOutput() {
     final Generator<JavaObjectPojo, PojoSettings> generator = foldValidationGenerator();

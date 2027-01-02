@@ -136,7 +136,8 @@ def issueNumbers = [
         '437',
         '443',
         '450',
-        '452']
+        '452',
+        '453']
 
 def jacksonMajorVersions = ['jackson2', 'jackson3']
 

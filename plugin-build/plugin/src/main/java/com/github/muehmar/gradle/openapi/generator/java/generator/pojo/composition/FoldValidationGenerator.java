@@ -61,7 +61,7 @@ public class FoldValidationGenerator {
                     "return %s(%s%s);",
                     foldCompositionMethodName(composition.getType()),
                     composition.getPojos().map(name -> "dto -> dto").toPList().mkString(", "),
-                    additionalFoldArguments(composition.getType())));
+                    additionalFoldArguments(composition)));
   }
 
   private static String getCountCondition(
@@ -69,7 +69,13 @@ public class FoldValidationGenerator {
     return composition.validateExactlyOneMatch(settings) ? "!= 1" : "== 0";
   }
 
-  private static String additionalFoldArguments(DiscriminatableJavaComposition.Type type) {
-    return type.equals(ONE_OF) ? ", () -> null" : "";
+  /**
+   * The composition may not be valid against the schema described by the discriminator although it
+   * is valid against another one. This violation is reported by a dedicated validation method.
+   */
+  private static String additionalFoldArguments(DiscriminatableJavaComposition composition) {
+    final boolean isFoldedToSingleResult =
+        composition.getType().equals(ONE_OF) || composition.hasDiscriminator();
+    return isFoldedToSingleResult ? ", () -> null" : "";
   }
 }
