@@ -174,6 +174,12 @@ public class PojoSettings implements Serializable {
               jsonSupport.getValue(), xmlSupport.getValue()));
     }
 
+    if (enableValidation && validationMethods.getGetterSuffix().isEmpty()) {
+      throw new IllegalArgumentException(
+          "The getterSuffix of the validationMethods must not be empty: the validation getter of a "
+              + "property needs another name than its public getter.");
+    }
+
     classTypeMappings.forEach(
         classTypeMapping -> {
           if (not(classTypeMapping.getTypeConversion().isPresent())

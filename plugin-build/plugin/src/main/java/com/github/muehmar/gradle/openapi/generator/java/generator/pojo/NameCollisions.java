@@ -75,9 +75,7 @@ public class NameCollisions {
    * The api getter, the json getter if a json or xml library is used, and, if the property carries
    * its own constraints and validation is enabled, its validation getter and the
    * {@code @AssertTrue} method of its presence flag, otherwise the package-private getter of its
-   * presence flag. Mirrors the getters chosen by {@code GetterGroupsDefinition}. An empty
-   * validation getter suffix lets the validation getter take the name of the api getter, which is
-   * left to the compiler.
+   * presence flag. Mirrors the getters chosen by {@code GetterGroupsDefinition}.
    */
   private static PList<JavaName> memberGetters(JavaPojoMember member, PojoSettings settings) {
     final AccessorProfile profile = AccessorProfile.of(member);
@@ -86,12 +84,8 @@ public class NameCollisions {
             ? PList.single(member.getGetterName().append("Json"))
             : PList.empty();
     final boolean validated = settings.isEnableValidation() && profile.hasOwnConstraints();
-    final boolean hasValidationGetterSuffix =
-        !settings.getValidationMethods().getGetterSuffix().isEmpty();
     final PList<JavaName> validationGetter =
-        validated && hasValidationGetterSuffix
-            ? PList.single(member.getValidationGetterName(settings))
-            : PList.empty();
+        validated ? PList.single(member.getValidationGetterName(settings)) : PList.empty();
     final PList<JavaName> flagGetter;
     if (validated && profile.hasPresenceFlag()) {
       flagGetter = PList.single(FlagValidationGetter.flagName(member));

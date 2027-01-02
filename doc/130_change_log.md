@@ -1,6 +1,8 @@
 ## Change Log
 
 * next
+    * [#451](https://github.com/muehmar/gradle-openapi-schema/issues/451) - Reject an empty suffix for the validation
+      getters
     * [#450](https://github.com/muehmar/gradle-openapi-schema/issues/450) - Fix property name mappings for escaped DTO
       names
 * 5.0.0
