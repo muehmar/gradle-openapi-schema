@@ -1,0 +1,15 @@
+# The version is not quoted on purpose, it is a number in YAML
+openapi: 3.0
+info: { }
+
+paths: { }
+
+components:
+  schemas:
+    User:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string

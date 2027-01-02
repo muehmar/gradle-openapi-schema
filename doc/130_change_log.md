@@ -1,6 +1,8 @@
 ## Change Log
 
 * next
+    * [#452](https://github.com/muehmar/gradle-openapi-schema/issues/452) - Support specifications with an unquoted
+      version
     * [#451](https://github.com/muehmar/gradle-openapi-schema/issues/451) - Reject an empty suffix for the validation
       getters
     * [#450](https://github.com/muehmar/gradle-openapi-schema/issues/450) - Fix property name mappings for escaped DTO
