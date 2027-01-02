@@ -1,6 +1,6 @@
 ## Change Log
 
-* next
+* 5.0.0
     * [#444](https://github.com/muehmar/gradle-openapi-schema/issues/444) - Generate the helper classes into the
       sub-package `util` of the DTO package
     * [#443](https://github.com/muehmar/gradle-openapi-schema/issues/443) - Map a property to a different Java name

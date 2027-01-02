@@ -41,7 +41,7 @@ Add the plugin section in your `build.gradle`:
 
 ```groovy
 plugins {
-    id 'com.github.muehmar.openapischema' version '4.0.2'
+    id 'com.github.muehmar.openapischema' version '5.0.0'
 }
 ```
 
