@@ -73,6 +73,24 @@ class SwaggerSpecificationParserTest {
   }
 
   @Test
+  void parse_when_unquotedVersionOfMainSpec_then_parsedAndVersionInheritedForSchemaOnlyFile() {
+    final String mainSpec = MAIN_SPEC_V30.replace("\"3.0.0\"", "3.1");
+    final SwaggerSpecificationParser parser =
+        parserWithFiles(files("main.yml", mainSpec, "schemas.yml", SCHEMA_ONLY_SPEC));
+
+    final ParsedSpecification parsedMain = parser.parse(MAIN_DIRECTORY, spec("main.yml"));
+    final ParsedSpecification parsed = parser.parse(MAIN_DIRECTORY, spec("schemas.yml"));
+
+    assertEquals(1, parsedMain.getPojoSchemas().size());
+    assertEquals(
+        PList.of(SpecVersion.V31, SpecVersion.V31),
+        parsed
+            .getPojoSchemas()
+            .map(PojoSchema::getSchema)
+            .map(schema -> schema.getDelegateSchema().getSpecVersion()));
+  }
+
+  @Test
   void parse_when_mainSpecIsV31_then_specVersionV31InheritedForSchemaOnlyFile() {
     final String mainSpecV31 = MAIN_SPEC_V30.replace("\"3.0.0\"", "\"3.1.0\"");
     final SwaggerSpecificationParser parser =

@@ -4,6 +4,7 @@ import static com.github.muehmar.gradle.openapi.generator.model.name.PojoNames.p
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.github.muehmar.gradle.openapi.generator.model.name.PojoName;
 import java.util.stream.Collectors;
@@ -38,6 +39,31 @@ class PojoSettingsTest {
     final PojoName mappedPojoName = pojoNameMapping.map(pojoName);
 
     assertEquals("PersonDto", mappedPojoName.asString());
+  }
+
+  @Test
+  void validate_when_emptyValidationGetterSuffix_then_throws() {
+    final PojoSettings settings =
+        TestPojoSettings.defaultTestSettings()
+            .withEnableValidation(true)
+            .withValidationMethods(
+                TestPojoSettings.defaultValidationMethods().withGetterSuffix(""));
+
+    final IllegalArgumentException exception =
+        assertThrows(IllegalArgumentException.class, settings::validate);
+
+    assertTrue(exception.getMessage().contains("getterSuffix"), exception.getMessage());
+  }
+
+  @Test
+  void validate_when_emptyValidationGetterSuffixAndValidationDisabled_then_doesNotThrow() {
+    final PojoSettings settings =
+        TestPojoSettings.defaultTestSettings()
+            .withEnableValidation(false)
+            .withValidationMethods(
+                TestPojoSettings.defaultValidationMethods().withGetterSuffix(""));
+
+    assertDoesNotThrow(settings::validate);
   }
 
   // Mixing Jackson generations would require the conflicting dialects

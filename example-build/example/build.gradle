@@ -134,7 +134,10 @@ def issueNumbers = [
         '412',
         '421',
         '437',
-        '443']
+        '443',
+        '450',
+        '452',
+        '453']
 
 def jacksonMajorVersions = ['jackson2', 'jackson3']
 
@@ -152,6 +155,10 @@ def propertyNameMappings = [
                 [dtoName: "FlagsDto", propertyName: "Value", javaName: "valueUpper"],
                 [dtoName: "FlagsDto", propertyName: "nullableRequired", javaName: "mandatory"],
                 [dtoName: "StatusDto", propertyName: "Status", javaName: "statusList"]
+        ],
+        Issue450: [
+                [dtoName: "Class_NameDto", propertyName: "Name", javaName: "nameUpper"],
+                [dtoName: "Schema-NameDto", propertyName: "Name", javaName: "nameUpper"]
         ]
 ]
 

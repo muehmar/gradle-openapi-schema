@@ -247,7 +247,7 @@ validationMethods {
 
 | Key                  | Data Type | Default | Description                                                                                          |
 |----------------------|-----------|:--------|:-----------------------------------------------------------------------------------------------------|
-| getterSuffix         | String    | _       | Suffix which is added to properties of getters which are only used for validation. It determines the property path of constraint violations and is applied to every property. |
+| getterSuffix         | String    | _       | Suffix which is added to properties of getters which are only used for validation. It determines the property path of constraint violations and is applied to every property. Must not be empty. |
 | modifier             | String    | private | Modifier for validation methods. Can be one of `public`, `protected`, `package-private` or `private` |
 | deprecatedAnnotation | boolean   | false   | Determines if the validation methods should be annotated with deprecated.                            |
 
@@ -403,7 +403,9 @@ violation (e.g. `mandatory is required but it is not present` for a property map
 enum of the property is named after the Java name as well (`PropertyNameUpperEnum`).
 
 The `dtoName` is the name of the default DTO class of the schema including the suffix, i.e. the final name after any
-[Schema Name Mappings](#schema-name-mappings) - not the name of its `Request` or `Response` variant. A property
+[Schema Name Mappings](#schema-name-mappings) - not the name of its `Request` or `Response` variant. If the schema name
+contains characters which are not allowed in a class name, e.g. `my-User`, both the name of the generated class
+(`My_UserDto`) and the unescaped name (`My-UserDto`) can be used. A property
 declared by a member of an `allOf` composition is mapped in the DTO of that member, not in the composed DTO. A mapping
 matching no property is silently ignored, without an error or a warning.
 

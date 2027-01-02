@@ -1577,7 +1577,7 @@ public class AnyOfPojo1Dto {
     if (getAnyOfValidCount() == 0) {
       return null;
     }
-    return foldAnyOf(dto -> dto, dto -> dto);
+    return foldAnyOf(dto -> dto, dto -> dto, () -> null);
   }
 
   @AssertTrue(message = "Not valid against the schema described by the anyOf-discriminator")

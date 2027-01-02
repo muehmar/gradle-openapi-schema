@@ -29,6 +29,19 @@ protected Object getAnyOf() {
 ]
 
 
+AnyOfWithDiscriminator=[
+javax.validation.Valid
+
+@Valid
+private Object getAnyOf() {
+  if (getAnyOfValidCount() == 0) {
+    return null;
+  }
+  return foldAnyOf(dto -> dto, dto -> dto, () -> null);
+}
+]
+
+
 oneOf=[
 javax.validation.Valid
 

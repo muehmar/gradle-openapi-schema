@@ -79,7 +79,7 @@ public class SwaggerSpecificationParser implements SpecificationParser {
       MainDirectory mainDirectory, OpenApiSpec spec, String specString, ObjectNode root) {
     final Optional<String> documentVersion =
         Optional.ofNullable(root.get(OPENAPI_FIELD))
-            .filter(JsonNode::isTextual)
+            .filter(version -> version.isTextual() || version.isNumber())
             .map(JsonNode::asText);
 
     return documentVersion
