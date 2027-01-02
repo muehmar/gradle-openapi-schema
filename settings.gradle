@@ -3,14 +3,23 @@ pluginManagement {
         gradlePluginPortal()
     }
 
-    includeBuild('build-logic')
+    // See below why the nested build of the release plugin is excluded
+    if (gradle.parent == null) {
+        includeBuild('build-logic')
+    }
 }
 
 rootProject.name = 'openapi-schema'
 
 // This build owns no projects of its own; it aggregates the composite so that
-// `./gradlew build` and the release plugin still act on everything.
-includeBuild('plugin-build')
-includeBuild('example-build')
+// `./gradlew build` still acts on everything.
+//
+// The `release` task runs its steps in a nested build of this project (a
+// GradleBuild task), for which Gradle does not support included builds. These
+// steps only handle the version and git, hence they don't need them.
+if (gradle.parent == null) {
+    includeBuild('plugin-build')
+    includeBuild('example-build')
+}
 
 apply from: 'gradle/shared-catalogs.settings.gradle'

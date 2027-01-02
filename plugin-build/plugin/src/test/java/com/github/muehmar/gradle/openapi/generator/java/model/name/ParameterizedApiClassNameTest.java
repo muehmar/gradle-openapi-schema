@@ -129,4 +129,25 @@ class ParameterizedApiClassNameTest {
         Optional.of("CustomString"),
         parameterizedApiClassName.map(ParameterizedApiClassName::asString));
   }
+
+  @Test
+  void asString_when_nestedArrayTypeWithMappedString_then_typeParametersOfNestedTypeRendered() {
+    final ArrayType arrayType =
+        ArrayType.ofItemType(
+            ArrayType.ofItemType(
+                ArrayType.ofItemType(StringType.noFormat(), NOT_NULLABLE), NOT_NULLABLE),
+            NOT_NULLABLE);
+    final JavaArrayType javaArrayType =
+        JavaArrayType.wrap(
+            arrayType,
+            TypeMappings.ofSingleClassTypeMapping(
+                ClassTypeMappings.STRING_MAPPING_WITH_CONVERSION));
+
+    final Optional<ParameterizedApiClassName> parameterizedApiClassName =
+        ParameterizedApiClassName.fromJavaType(javaArrayType);
+
+    assertEquals(
+        Optional.of("List<List<List<CustomString>>>"),
+        parameterizedApiClassName.map(ParameterizedApiClassName::asString));
+  }
 }

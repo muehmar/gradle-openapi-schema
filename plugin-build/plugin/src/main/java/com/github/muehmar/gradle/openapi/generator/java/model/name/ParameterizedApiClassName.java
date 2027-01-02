@@ -16,12 +16,12 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode
 public class ParameterizedApiClassName implements WriteableParameterizedClassName {
   private final QualifiedClassName qualifiedClassName;
-  private final PList<QualifiedClassName> genericTypes;
+  private final PList<JavaType> genericTypes;
   private final Optional<JavaType> genericValueType;
 
   private ParameterizedApiClassName(
       QualifiedClassName qualifiedClassName,
-      PList<QualifiedClassName> genericTypes,
+      PList<JavaType> genericTypes,
       Optional<JavaType> genericValueType) {
     this.qualifiedClassName = qualifiedClassName;
     this.genericTypes = genericTypes;
@@ -84,7 +84,7 @@ public class ParameterizedApiClassName implements WriteableParameterizedClassNam
       QualifiedClassName qualifiedClassName, PList<JavaType> genericTypes) {
     return new ParameterizedApiClassName(
         qualifiedClassName,
-        genericTypes.reverse().drop(1).reverse().map(ParameterizedApiClassName::mapJavaType),
+        genericTypes.reverse().drop(1).reverse(),
         genericTypes.reverse().headOption());
   }
 
@@ -96,7 +96,8 @@ public class ParameterizedApiClassName implements WriteableParameterizedClassNam
   }
 
   public PList<QualifiedClassName> getAllQualifiedClassNames() {
-    return PList.single(qualifiedClassName).concat(genericTypes);
+    return PList.single(qualifiedClassName)
+        .concat(genericTypes.map(ParameterizedApiClassName::mapJavaType));
   }
 
   @Override
@@ -119,16 +120,22 @@ public class ParameterizedApiClassName implements WriteableParameterizedClassNam
                               && type.getNullability().isNullable()
                           ? "Optional<%s>"
                           : "%s";
-                  return String.format(typeFormat, mapJavaType(type).getClassName()).trim();
+                  return String.format(typeFormat, renderGenericType(type)).trim();
                 })
             .map(Name::ofString);
 
     return qualifiedClassName
         .getClassNameWithGenerics(
             genericTypes
-                .map(QualifiedClassName::getClassName)
+                .map(ParameterizedApiClassName::renderGenericType)
+                .map(Name::ofString)
                 .concat(PList.fromOptional(renderedGenericValueType)))
         .asString();
+  }
+
+  /** The type parameters of a generic type are rendered too, e.g. for a list of lists. */
+  private static String renderGenericType(JavaType javaType) {
+    return javaType.getWriteableParameterizedClassName().asString();
   }
 
   @Override

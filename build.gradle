@@ -4,28 +4,37 @@ plugins {
 }
 
 // This build owns no projects; aggregate the included builds so `build` still
-// covers everything and the release plugin has the task it expects.
+// covers everything. The nested build of the release plugin has no included
+// builds (see settings.gradle), there these tasks do nothing.
+def isNestedReleaseBuild = gradle.parent != null
 def pluginBuildProjects = [':plugin', ':java-snapshot']
 def exampleBuildProjects = [':example', ':example-jakarta-3', ':springboot2-example',
                             ':springboot3-example', ':springboot4-example',
                             ':mapper:api', ':mapper:jackson2', ':mapper:jackson3']
 
-task build {
-    pluginBuildProjects.each {
-        dependsOn gradle.includedBuild('plugin-build').task("${it}:build")
-    }
-    exampleBuildProjects.each {
-        dependsOn gradle.includedBuild('example-build').task("${it}:build")
+def dependOnIncludedBuilds = { aggregateTask, taskName ->
+    if (!isNestedReleaseBuild) {
+        pluginBuildProjects.each {
+            aggregateTask.dependsOn gradle.includedBuild('plugin-build').task("${it}:${taskName}")
+        }
+        exampleBuildProjects.each {
+            aggregateTask.dependsOn gradle.includedBuild('example-build').task("${it}:${taskName}")
+        }
     }
 }
 
+task build {
+    dependOnIncludedBuilds(it, 'build')
+}
+
 task clean {
-    pluginBuildProjects.each {
-        dependsOn gradle.includedBuild('plugin-build').task("${it}:clean")
-    }
-    exampleBuildProjects.each {
-        dependsOn gradle.includedBuild('example-build').task("${it}:clean")
-    }
+    dependOnIncludedBuilds(it, 'clean')
+}
+
+// The release plugin would run `build` within its nested build, where it does
+// nothing: run the actual build before any step of the release.
+tasks.named('release') {
+    dependsOn build
 }
 
 release {
